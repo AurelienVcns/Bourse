@@ -26,6 +26,9 @@ import {
   Target,
   TrendingUp,
   Waves,
+  BookOpen,
+  Compass,
+  GraduationCap,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
@@ -34,6 +37,8 @@ import { exportJson, importJson } from '../../lib/io';
 import { cn } from '../../lib/math';
 import { usePlayback } from '../../state/playback';
 import { useAppStore, type AnalysisTab } from '../../state/store';
+import { openLesson, useLearnNav } from '../../state/learnNav';
+import { ALL_LESSONS } from '../../content/lessons';
 import { toast } from '../../state/toast';
 
 interface PaletteState {
@@ -243,6 +248,9 @@ export function CommandPalette() {
       { id: 'tab-compare', group: 'Navigation', title: 'Comparer — quel scénario choisir ?', icon: <GitCompareArrows className="h-4 w-4" />, kbd: '2', run: () => goTab('compare') },
       { id: 'tab-table', group: 'Navigation', title: 'Détail — année par année', icon: <Table2 className="h-4 w-4" />, kbd: '4', run: () => goTab('table') },
       { id: 'tab-goal', group: 'Navigation', title: 'Objectif — combien épargner ?', icon: <Target className="h-4 w-4" />, kbd: '3', run: () => goTab('goal') },
+      { id: 'tab-learn', group: 'Navigation', title: 'Apprendre — leçons et glossaire', icon: <GraduationCap className="h-4 w-4" />, kbd: '5', run: () => { useLearnNav.getState().setLesson(null); goTab('learn'); } },
+      { id: 'wizard', group: 'Navigation', title: 'Premiers pas — définir mon plan (débutant)', icon: <Compass className="h-4 w-4" />, run: () => useLearnNav.getState().setWizard(true) },
+      ...ALL_LESSONS.map((l) => ({ id: `lesson-${l.id}`, group: 'Leçons', title: l.title, subtitle: l.summary, icon: <BookOpen className="h-4 w-4" />, run: () => openLesson(l.id) })),
       ...profiles.map<Command>((p) => ({
         id: `profile-${p.id}`,
         group: 'Mes profils',
@@ -378,7 +386,7 @@ export function CommandPalette() {
                         <span
                           className={cn(
                             'relative grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors',
-                            isActive ? 'bg-volt text-ink-950' : 'bg-white/[0.05] text-mute',
+                            isActive ? 'bg-volt text-on-volt' : 'bg-white/[0.05] text-mute',
                           )}
                         >
                           {c.icon}

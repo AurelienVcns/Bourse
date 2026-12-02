@@ -272,7 +272,7 @@ export function PrecisionSlider({
             className="absolute left-1/2 top-[29.5px] h-[15px] w-[15px] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background: 'var(--color-ink-900)',
-              boxShadow: `0 0 0 2px ${accent}, 0 0 0 5px rgb(0 0 0 / 0.5), 0 4px 14px rgb(0 0 0 / 0.6)`,
+              boxShadow: `0 0 0 2px ${accent}, 0 0 0 5px var(--thumb-halo), 0 4px 14px var(--thumb-shadow)`,
             }}
             animate={{ scale: dragging ? 1.25 : focused ? 1.12 : 1 }}
             transition={{ type: 'spring', stiffness: 500, damping: 26 }}

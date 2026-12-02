@@ -27,6 +27,7 @@ export interface SceneProps {
   playing: boolean;
   reducedMotion: boolean;
   active: boolean;
+  theme?: 'light' | 'dark';
 }
 
 const BASE_DIR = new Vector3(0.78, 0.52, 1).normalize();
@@ -170,14 +171,23 @@ function StrataLabels({ layout, exploded, values }: { layout: TowerLayout; explo
   );
 }
 
-function Lights() {
+/** Keeps the renderer's clear colour in sync with the theme. */
+function ClearColor({ color }: { color: string }) {
+  const gl = useThree((st) => st.gl);
+  useEffect(() => {
+    gl.setClearColor(color, 1);
+  }, [gl, color]);
+  return null;
+}
+
+function Lights({ light }: { light: boolean }) {
   return (
     <>
-      <ambientLight intensity={0.2} />
-      <hemisphereLight args={['#dfe9ff', '#1a1208', 0.38]} />
+      <ambientLight intensity={light ? 0.32 : 0.2} />
+      <hemisphereLight args={light ? ['#ffffff', '#b8c0cc', 0.62] : ['#dfe9ff', '#1a1208', 0.38]} />
       <directionalLight
         position={[5, 9, 4]}
-        intensity={1.55}
+        intensity={light ? 1.5 : 1.55}
         color="#fff4e2"
         castShadow
         shadow-mapSize={[1024, 1024]}
@@ -189,8 +199,8 @@ function Lights() {
         shadow-camera-far={30}
         shadow-bias={-0.0004}
       />
-      <directionalLight position={[-6, 4, -5]} intensity={0.9} color="#7fc9ff" />
-      <pointLight position={[0, 1.2, 3.5]} intensity={3.5} distance={9} color="#c8f05a" />
+      <directionalLight position={[-6, 4, -5]} intensity={light ? 0.6 : 0.9} color="#7fc9ff" />
+      {!light && <pointLight position={[0, 1.2, 3.5]} intensity={3.5} distance={9} color="#c8f05a" />}
     </>
   );
 }
@@ -207,7 +217,10 @@ export function WealthScene({
   playing,
   reducedMotion,
   active,
+  theme = 'dark',
 }: SceneProps) {
+  const light = theme === 'light';
+  const clear = light ? '#eef1f5' : '#07080b';
   const frameHeight = Math.max(finalHeight, layout.height, 1.2);
   const explodedHeight = layout.strata.reduce((acc, s) => Math.max(acc, s.base + s.height), 0);
   const focusY = exploded ? explodedHeight * 0.45 : frameHeight * 0.42;
@@ -237,24 +250,26 @@ export function WealthScene({
       frameloop={active ? 'always' : 'never'}
       camera={{ position: initialPos, fov: 32, near: 0.1, far: 80 }}
       gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
-      onCreated={({ gl }) => gl.setClearColor('#07080b', 1)}
+      onCreated={({ gl }) => gl.setClearColor(clear, 1)}
       aria-label="Visualisation 3D du patrimoine"
     >
-      <fog attach="fog" args={['#07080b', 14, 34]} />
-      <Lights />
-      <LabFloor playing={playing} />
+      <ClearColor color={clear} />
+      <fog attach="fog" args={[clear, 14, 34]} />
+      <Lights light={light} />
+      <LabFloor playing={playing} light={light} />
       <ShadowCatcher />
-      <FootprintBrackets size={layout.footprint} />
+      <FootprintBrackets size={layout.footprint} light={light} />
       <VoxelTower layout={layout} volatility={volatility} exploded={exploded} reducedMotion={reducedMotion} />
       {halo && (
         <ProbabilityHalo
           {...halo}
           width={layout.footprint}
+          light={light}
           visible={!exploded && halo.h90 - halo.h10 > PITCH * 0.5}
         />
       )}
       <StrataLabels layout={layout} exploded={exploded} values={classValues} />
-      <Dust speed={playing ? 3 : 1} />
+      <Dust speed={playing ? 3 : 1} light={light} />
       <OrbitControls
         makeDefault
         enableDamping
@@ -270,8 +285,8 @@ export function WealthScene({
       />
       <CameraRig focusY={focusY} baseDistance={baseDistance} playing={playing} />
       <EffectComposer multisampling={4} enableNormalPass={false}>
-        <Bloom mipmapBlur intensity={0.85} luminanceThreshold={0.78} luminanceSmoothing={0.18} radius={0.68} />
-        <Vignette offset={0.28} darkness={0.72} />
+        <Bloom mipmapBlur intensity={light ? 0.35 : 0.85} luminanceThreshold={light ? 0.96 : 0.78} luminanceSmoothing={0.18} radius={0.68} />
+        <Vignette offset={0.28} darkness={light ? 0.28 : 0.72} />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
     </Canvas>

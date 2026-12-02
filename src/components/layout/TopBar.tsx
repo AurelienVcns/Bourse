@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownToLine, ArrowUpFromLine, Bookmark, Check, CloudOff, Command, Loader2, Moon, Plus, Sun, Trash2 } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, Bookmark, Check, CloudOff, Command, Loader2, Moon, Plus, Sun, Trash2, Compass
+} from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { exportJson, importJson } from '../../lib/io';
 import { formatEuroCompact } from '../../lib/format';
+import { useLearnNav } from '../../state/learnNav';
 import { cn } from '../../lib/math';
 import { finalSnapshot } from '../../lib/finance/engine';
 import { saveChannel, useAppStore } from '../../state/store';
@@ -115,7 +117,7 @@ function ProfilesMenu() {
         <Bookmark className="h-4 w-4" />
         <span className="hidden sm:inline">Profils</span>
         {profiles.length > 0 && (
-          <span className="tnum grid h-[18px] min-w-[18px] place-items-center rounded-full bg-volt px-1 font-mono text-[10px] font-semibold text-ink-950">
+          <span className="tnum grid h-[18px] min-w-[18px] place-items-center rounded-full bg-volt px-1 font-mono text-[10px] font-semibold text-on-volt">
             {profiles.length}
           </span>
         )}
@@ -239,6 +241,17 @@ export function TopBar() {
               <span className="kbd">K</span>
             </span>
           </button>
+          <Tip label="Premiers pas : définir mon plan" align="end">
+            <button
+              type="button"
+              className="btn max-xl:!w-[34px] max-xl:!px-0 text-volt"
+              aria-label="Premiers pas : définir mon plan"
+              onClick={() => useLearnNav.getState().setWizard(true)}
+            >
+              <Compass className="h-4 w-4" />
+              <span className="hidden text-[12.5px] xl:inline">Premiers pas</span>
+            </button>
+          </Tip>
           <ThemeToggle />
           <ProfilesMenu />
           <Tip label="Exporter (JSON)" align="end">

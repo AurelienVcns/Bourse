@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import {
   AdditiveBlending,
+  NormalBlending,
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
@@ -84,7 +85,7 @@ const floorFragment = /* glsl */ `
   }
 `;
 
-export function LabFloor({ playing }: { playing: boolean }) {
+export function LabFloor({ playing, light = false }: { playing: boolean; light?: boolean }) {
   const material = useMemo(
     () =>
       new ShaderMaterial({
@@ -95,11 +96,11 @@ export function LabFloor({ playing }: { playing: boolean }) {
         uniforms: {
           uTime: { value: 0 },
           uScan: { value: 0 },
-          uInk: { value: new Color('#ece8df') },
-          uAccent: { value: new Color('#c8f05a') },
+          uInk: { value: new Color(light ? '#1b2230' : '#ece8df') },
+          uAccent: { value: new Color(light ? '#059669' : '#c8f05a') },
         },
       }),
-    [],
+    [light],
   );
   const scan = useRef(0);
   useFrame((state, delta) => {
@@ -133,7 +134,7 @@ export function ShadowCatcher() {
  * Corner brackets framing the footprint — "crop marks" of the lab bench.
  * ──────────────────────────────────────────────────────────────────────────── */
 
-export function FootprintBrackets({ size }: { size: number }) {
+export function FootprintBrackets({ size, light = false }: { size: number; light?: boolean }) {
   const group = useRef<Group>(null);
   const target = useRef(size);
   target.current = size;
@@ -164,7 +165,7 @@ export function FootprintBrackets({ size }: { size: number }) {
   return (
     <group ref={group} position-y={0.004} scale={[size / 2, 1, size / 2]}>
       <lineSegments geometry={geometry}>
-        <lineBasicMaterial color="#ece8df" transparent opacity={0.55} />
+        <lineBasicMaterial color={light ? '#1b2230' : '#ece8df'} transparent opacity={light ? 0.6 : 0.55} />
       </lineSegments>
     </group>
   );
@@ -183,6 +184,7 @@ interface HaloProps {
   h90: number;
   width: number;
   visible: boolean;
+  light?: boolean;
 }
 
 function ringGeometry(): BufferGeometry {
@@ -194,7 +196,9 @@ function ringGeometry(): BufferGeometry {
   return g;
 }
 
-export function ProbabilityHalo({ p10, p50, p90, h10, h50, h90, width, visible }: HaloProps) {
+export function ProbabilityHalo({ p10, p50, p90, h10, h50, h90, width, visible, light = false }: HaloProps) {
+  const accent = light ? '#059669' : '#c8f05a';
+  const ink = light ? '#1b2230' : '#ece8df';
   const prism = useRef<Mesh>(null);
   const rings = useRef<(Group | null)[]>([]);
   const fade = useRef(0);
@@ -202,24 +206,24 @@ export function ProbabilityHalo({ p10, p50, p90, h10, h50, h90, width, visible }
   const geo = useMemo(ringGeometry, []);
   const mats = useMemo(
     () => [
-      new LineBasicMaterial({ color: '#c8f05a', transparent: true, opacity: 0.5 }),
-      new LineBasicMaterial({ color: '#ece8df', transparent: true, opacity: 0.7 }),
-      new LineBasicMaterial({ color: '#c8f05a', transparent: true, opacity: 0.5 }),
+      new LineBasicMaterial({ color: accent, transparent: true, opacity: 0.6 }),
+      new LineBasicMaterial({ color: ink, transparent: true, opacity: 0.7 }),
+      new LineBasicMaterial({ color: accent, transparent: true, opacity: 0.6 }),
     ],
-    [],
+    [accent, ink],
   );
   const loops = useMemo(() => mats.map((m) => new LineLoop(geo, m)), [geo, mats]);
   const prismMat = useMemo(
     () =>
       new MeshBasicMaterial({
-        color: '#c8f05a',
+        color: accent,
         transparent: true,
         opacity: 0.05,
         depthWrite: false,
         side: DoubleSide,
-        blending: AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
       }),
-    [],
+    [accent, light],
   );
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const labelFade = useRef([0, 0, 0]);
@@ -322,7 +326,7 @@ function dotTexture(): CanvasTexture {
   return new CanvasTexture(c);
 }
 
-export function Dust({ count = 420, speed = 1 }: { count?: number; speed?: number }) {
+export function Dust({ count = 420, speed = 1, light = false }: { count?: number; speed?: number; light?: boolean }) {
   const { points, positions, seeds } = useMemo(() => {
     const positions = new Float32Array(count * 3);
     const seeds = new Float32Array(count);
@@ -339,15 +343,15 @@ export function Dust({ count = 420, speed = 1 }: { count?: number; speed?: numbe
     const material = new PointsMaterial({
       size: 0.05,
       map: dotTexture(),
-      color: '#dfe6c8',
+      color: light ? '#4b5563' : '#dfe6c8',
       transparent: true,
-      opacity: 0.5,
+      opacity: light ? 0.28 : 0.5,
       depthWrite: false,
-      blending: AdditiveBlending,
+      blending: light ? NormalBlending : AdditiveBlending,
       sizeAttenuation: true,
     });
     return { points: new Points(geometry, material), positions, seeds };
-  }, [count]);
+  }, [count, light]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05) * speed;

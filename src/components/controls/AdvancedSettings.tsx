@@ -1,3 +1,5 @@
+import { InfoHint } from '../ui/InfoHint';
+import type { HintKey } from '../../content/hints';
 import { Banknote, CalendarClock, Landmark, Percent, TrendingDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { LIMITS, PEA_LOCK_YEARS } from '../../lib/finance/defaults';
@@ -12,13 +14,14 @@ import { SegmentedControl } from '../ui/SegmentedControl';
 const inflationScale = linearScale(0, 6);
 const feeScale = linearScale(0, LIMITS.feeRate.max);
 
-function Block({ icon, title, children, aside }: { icon: ReactNode; title: string; children: ReactNode; aside?: ReactNode }) {
+function Block({ icon, title, children, aside, hint }: { icon: ReactNode; title: string; children: ReactNode; aside?: ReactNode; hint?: HintKey }) {
   return (
     <div className="panel-flat space-y-3 p-3.5">
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-[12.5px] font-medium text-bone">
           <span className="text-mute">{icon}</span>
           {title}
+          {hint && <InfoHint id={hint} />}
         </p>
         {aside}
       </div>
@@ -44,7 +47,7 @@ export function AdvancedSettings() {
     <div className="space-y-2.5 pt-3">
       <Block
         icon={<TrendingDown className="h-3.5 w-3.5" />}
-        title="Inflation"
+        title="Inflation" hint="inflation"
         aside={
           <NumberField
             size="sm"
@@ -92,7 +95,7 @@ export function AdvancedSettings() {
         </p>
       </Block>
 
-      <Block icon={<Landmark className="h-3.5 w-3.5" />} title="Fiscalité à la sortie">
+      <Block icon={<Landmark className="h-3.5 w-3.5" />} title="Fiscalité à la sortie" hint="tax">
         <SegmentedControl<TaxMode>
           id="tax-mode"
           label="Régime fiscal"
@@ -146,7 +149,7 @@ export function AdvancedSettings() {
 
       <Block
         icon={<Percent className="h-3.5 w-3.5" />}
-        title="Frais annuels"
+        title="Frais annuels" hint="fees"
         aside={
           <NumberField
             size="sm"
@@ -187,7 +190,7 @@ export function AdvancedSettings() {
       </Block>
 
       <div className="grid grid-cols-1 gap-2.5">
-        <Block icon={<CalendarClock className="h-3.5 w-3.5" />} title="Capitalisation">
+        <Block icon={<CalendarClock className="h-3.5 w-3.5" />} title="Capitalisation" hint="compounding">
           <SegmentedControl<Compounding>
             id="compounding"
             label="Fréquence de capitalisation"
@@ -209,6 +212,7 @@ export function AdvancedSettings() {
         <Block
           icon={<Banknote className="h-3.5 w-3.5" />}
           title="Taux de retrait (rente)"
+          hint="income"
           aside={
             <NumberField
               size="sm"

@@ -1,3 +1,5 @@
+import { InfoHint } from '../ui/InfoHint';
+import type { HintKey } from '../../content/hints';
 import { motion } from 'framer-motion';
 import { CalendarClock, Check, Coins, Crosshair, ShieldCheck, Target } from 'lucide-react';
 import { useDeferredValue, useMemo, type ReactNode } from 'react';
@@ -58,12 +60,13 @@ function ProbabilityGauge({ value }: { value: number }) {
   );
 }
 
-function ResultTile({ icon, label, children, sub, accent }: { icon: ReactNode; label: string; children: ReactNode; sub?: ReactNode; accent?: boolean }) {
+function ResultTile({ icon, label, children, sub, accent, hint }: { icon: ReactNode; label: string; children: ReactNode; sub?: ReactNode; accent?: boolean; hint?: HintKey }) {
   return (
-    <div className={cn('panel-flat p-4', accent && 'shadow-[inset_0_0_0_1px_rgb(200_240_90/0.25)] !bg-volt/[0.04]')}>
+    <div className={cn('panel-flat p-4', accent && 'shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-volt)_25%,transparent)] !bg-volt/[0.04]')}>
       <p className="flex items-center gap-2 text-[11.5px] text-faint">
         <span className="text-mute">{icon}</span>
         {label}
+        {hint && <InfoHint id={hint} />}
       </p>
       <div className="mt-2 text-[24px] font-light leading-none tracking-tight text-bone">{children}</div>
       {sub && <p className="mt-2 text-[11.5px] leading-relaxed text-faint">{sub}</p>}
@@ -167,7 +170,7 @@ export function GoalView() {
                 key={g}
                 type="button"
                 onClick={() => setUi({ goalTarget: g })}
-                className={cn('chip tnum !h-[26px] font-mono !text-[11.5px]', goal === g && '!bg-bone !text-ink-950')}
+                className={cn('chip tnum !h-[26px] font-mono !text-[11.5px]', goal === g && '!bg-volt !text-on-volt !shadow-none')}
               >
                 {formatEuroCompact(g)}
               </button>
@@ -184,7 +187,7 @@ export function GoalView() {
         <div className="panel-flat flex items-center gap-4 p-4">
           <ProbabilityGauge value={probNow} />
           <div>
-            <p className="text-[12.5px] font-medium text-bone">Probabilité avec vos réglages actuels</p>
+            <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-bone">Probabilité avec vos réglages actuels <InfoHint id="probability" /></p>
             <p className="mt-1 text-[11.5px] leading-relaxed text-faint">
               Part des {mc.paths} trajectoires Monte Carlo qui atteignent l’objectif à {formatEuro(params.monthlyContribution)}/mois.
             </p>
@@ -231,6 +234,7 @@ export function GoalView() {
             accent
             icon={<Crosshair className="h-3.5 w-3.5" />}
             label="Effort mensuel requis"
+            hint="requiredMonthly"
             sub={
               monthly.kind === 'value' ? (
                 <>
@@ -261,6 +265,7 @@ export function GoalView() {
           <ResultTile
             icon={<ShieldCheck className="h-3.5 w-3.5" />}
             label="Effort prudent (80 % de réussite)"
+            hint="probability"
             sub="Versement qui atteint l’objectif dans 4 scénarios de marché sur 5."
           >
             {solved(

@@ -8,6 +8,7 @@ import { CompareView } from './CompareView';
 import { GoalView } from './GoalView';
 import { ProjectionView } from './ProjectionView';
 import { TableView } from './TableView';
+import { LearnView } from '../learn/LearnView';
 
 const TITLES: Record<AnalysisTab, ReactNode> = {
   projection: (
@@ -28,6 +29,11 @@ const TITLES: Record<AnalysisTab, ReactNode> = {
   goal: (
     <>
       Calcul <em className="text-volt">inversé</em>
+    </>
+  ),
+  learn: (
+    <>
+      L’école de <em className="text-volt">l’investissement</em>
     </>
   ),
 };
@@ -56,7 +62,7 @@ export function AnalysisPanel() {
             </motion.h2>
           </AnimatePresence>
         </div>
-        {tab !== 'projection' && (
+        {tab !== 'projection' && tab !== 'learn' && (
           <p className="tnum flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-faint">
             <span>
               Scénario actuel : <span className="font-mono text-bone">{formatEuro(final.net)}</span> en {CURRENT_YEAR + params.years}
@@ -81,6 +87,7 @@ export function AnalysisPanel() {
           {tab === 'compare' && <CompareView />}
           {tab === 'table' && <TableView />}
           {tab === 'goal' && <GoalView />}
+          {tab === 'learn' && <LearnView />}
         </motion.div>
       </AnimatePresence>
     </section>

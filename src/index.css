@@ -34,6 +34,9 @@
   --color-gold-bright: #f3b54a;
   --color-signal: #e8605b;
   --color-good: #5fc48a;
+  --color-pill: #ece8df;
+  --color-pill-fg: #050608;
+  --color-on-volt: #0b0d06;
 
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -84,6 +87,15 @@
     --hairline: rgb(var(--ink) / 0.07);
     --hairline-strong: rgb(var(--ink) / 0.12);
     --panel-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
+    --pill-shadow: 0 2px 10px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.6);
+    --stage-scrim: rgb(7 8 11 / 0.82);
+    --stage-scrim-soft: rgb(7 8 11 / 0.5);
+    --on-eq: #0b0d06;
+    --on-sv: #05141c;
+    --thumb-halo: rgb(0 0 0 / 0.5);
+    --thumb-shadow: rgb(0 0 0 / 0.6);
+    --dock-shadow: 0 18px 50px rgb(0 0 0 / 0.55);
+    --popover-shadow: 0 24px 60px rgb(0 0 0 / 0.6);
   }
 
   html {
@@ -325,110 +337,135 @@
 
 /* ────────────────────────────────────────────────────────────────────────────────
    Light theme — "paper instrument": cool porcelain surfaces, graphite ink, and the
-   accents deepened so every hue keeps AA contrast on white. The 3D stage stays a dark
-   screen in both themes (.stage-dark re-declares the dark tokens for its subtree).
+   accents deepened so every hue keeps AA contrast on white. The 3D stage becomes a
+   bright "studio" with the same instruments drawn in graphite.
    ──────────────────────────────────────────────────────────────────────────────── */
 :root[data-theme='light'] {
   color-scheme: light;
-  --color-ink-950: #eceef1;
-  --color-ink-900: #f3f4f6;
-  --color-ink-850: #fcfcfd;
+  --color-ink-950: #f4f5f7;
+  --color-ink-900: #f7f8fa;
+  --color-ink-850: #ffffff;
   --color-ink-800: #ffffff;
-  --color-ink-750: #f4f5f7;
+  --color-ink-750: #f6f7f9;
   --color-ink-700: #ffffff;
-  --color-ink-600: #d3d8df;
-  --color-ink-500: #b6bcc6;
+  --color-ink-600: #dfe3e8;
+  --color-ink-500: #c3c9d1;
 
-  --color-bone: #12151a;
-  --color-bone-dim: #363b44;
-  --color-mute: #5a606a;
-  --color-faint: #767c86;
-  --color-ghost: #9aa0a9;
+  --color-bone: #0f1729;
+  --color-bone-dim: #334055;
+  --color-mute: #5b6577;
+  --color-faint: #7d8696;
+  --color-ghost: #a9b0bc;
 
-  --color-volt: #4f7f05;
-  --color-volt-deep: #3d6403;
-  --color-eq: #5e8f00;
-  --color-sv: #1683b2;
-  --color-bd: #6845c4;
-  --color-gold: #a8650a;
-  --color-gold-bright: #b46d08;
-  --color-signal: #cf3c36;
-  --color-good: #17895a;
+  --color-volt: #047857;
+  --color-volt-deep: #065f46;
+  --color-eq: #65a30d;
+  --color-sv: #0284c7;
+  --color-bd: #7c3aed;
+  --color-gold: #b45309;
+  --color-gold-bright: #c2620a;
+  --color-signal: #dc2626;
+  --color-good: #059669;
 
-  --color-white: #11151c;
-  --color-black: #9aa3b2;
+  --color-pill: #ffffff;
+  --color-pill-fg: #0f1729;
+  --color-on-volt: #ffffff;
+  --color-white: #0f1729;
+  --color-black: #cdd5e0;
 
-  --surface: #fcfcfd;
-  --tint: 17 21 28;
-  --ink: 17 21 28;
+  --surface: #ffffff;
+  --tint: 15 23 41;
+  --ink: 15 23 41;
   --on-volt: #ffffff;
-  --hairline: rgb(17 21 28 / 0.08);
-  --hairline-strong: rgb(17 21 28 / 0.14);
-  --panel-shadow: 0 1px 2px rgb(17 21 28 / 0.04), 0 18px 40px -24px rgb(17 21 28 / 0.18);
+  --hairline: rgb(15 23 41 / 0.08);
+  --hairline-strong: rgb(15 23 41 / 0.13);
+  --panel-shadow: 0 1px 2px rgb(15 23 41 / 0.04), 0 10px 30px -14px rgb(15 23 41 / 0.12);
+  --pill-shadow: 0 1px 2px rgb(15 23 41 / 0.1), 0 2px 8px -2px rgb(15 23 41 / 0.12), inset 0 0 0 1px rgb(15 23 41 / 0.06);
+  --stage-scrim: rgb(255 255 255 / 0.85);
+  --stage-scrim-soft: rgb(255 255 255 / 0.55);
+  --on-eq: #ffffff;
+  --on-sv: #ffffff;
+  --thumb-halo: rgb(255 255 255 / 0.95);
+  --thumb-shadow: rgb(15 23 41 / 0.18);
+  --dock-shadow: 0 18px 40px rgb(15 23 41 / 0.16);
+  --popover-shadow: 0 20px 50px rgb(15 23 41 / 0.16), 0 2px 6px rgb(15 23 41 / 0.06);
 }
 
+:root[data-theme='light'] body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(16 185 129 / 0.07), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgb(14 165 233 / 0.06), transparent 60%),
+    var(--color-ink-950);
+  background-attachment: fixed;
+}
+:root[data-theme='light'] .panel {
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgb(15 23 41 / 0.07),
+    var(--panel-shadow);
+}
+:root[data-theme='light'] .panel-flat {
+  background: #f8f9fb;
+  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.06);
+}
+:root[data-theme='light'] .chip {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.1);
+}
+:root[data-theme='light'] .chip:hover {
+  background: #f3f5f7;
+}
+:root[data-theme='light'] .btn,
+:root[data-theme='light'] .icon-btn {
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgb(15 23 41 / 0.06),
+    inset 0 0 0 1px rgb(15 23 41 / 0.11);
+}
+:root[data-theme='light'] .btn:hover,
+:root[data-theme='light'] .icon-btn:hover {
+  background: #f3f5f7;
+}
+:root[data-theme='light'] .btn-volt {
+  background: var(--color-volt);
+  color: #ffffff;
+  box-shadow:
+    0 1px 2px rgb(4 120 87 / 0.3),
+    0 8px 20px -8px rgb(4 120 87 / 0.55);
+}
+:root[data-theme='light'] .btn-volt:hover {
+  background: #036b4d;
+}
+:root[data-theme='light'] .icon-btn[data-active='true'] {
+  background: var(--color-volt);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgb(4 120 87 / 0.6);
+}
 :root[data-theme='light'] .field {
-  background: rgb(17 21 28 / 0.035);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.12), 0 1px 2px rgb(15 23 41 / 0.04);
+}
+:root[data-theme='light'] .field:hover {
+  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.22);
 }
 :root[data-theme='light'] .field:focus-within,
 :root[data-theme='light'] .field:focus {
   background: #ffffff;
   box-shadow:
-    inset 0 0 0 1px rgb(79 127 5 / 0.6),
-    0 0 0 4px rgb(79 127 5 / 0.1);
+    inset 0 0 0 1px rgb(4 120 87 / 0.7),
+    0 0 0 4px rgb(4 120 87 / 0.12);
 }
 :root[data-theme='light'] .kbd {
+  background: #f3f5f7;
   box-shadow:
-    inset 0 -1px 0 rgb(17 21 28 / 0.12),
+    inset 0 -1px 0 rgb(15 23 41 / 0.12),
     inset 0 0 0 1px var(--hairline-strong);
 }
 :root[data-theme='light'] .grain {
   display: none;
 }
 :root[data-theme='light'] ::selection {
-  background: rgb(79 127 5 / 0.18);
-}
-
-/* Dark "screen" inside the light page (3D stage). */
-:root[data-theme='light'] .stage-dark {
-  color-scheme: dark;
-  --color-ink-950: #050608;
-  --color-ink-900: #08090c;
-  --color-ink-850: #0c0e12;
-  --color-ink-800: #111419;
-  --color-ink-750: #161a20;
-  --color-ink-700: #1c2028;
-  --color-ink-600: #272c35;
-  --color-ink-500: #363c47;
-  --color-bone: #ece8df;
-  --color-bone-dim: #c9c5bc;
-  --color-mute: #9a9ea7;
-  --color-faint: #6a6f79;
-  --color-ghost: #464b55;
-  --color-volt: #c8f05a;
-  --color-volt-deep: #9fd12b;
-  --color-eq: #7db20d;
-  --color-sv: #37acd9;
-  --color-bd: #7453cc;
-  --color-gold: #d38e22;
-  --color-gold-bright: #f3b54a;
-  --color-signal: #e8605b;
-  --color-good: #5fc48a;
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --surface: #0c0e12;
-  --tint: 255 255 255;
-  --ink: 236 232 223;
-  --on-volt: #0b0d06;
-  --hairline: rgb(236 232 223 / 0.07);
-  --hairline-strong: rgb(236 232 223 / 0.12);
-  color: var(--color-bone);
-}
-:root[data-theme='light'] .stage-dark.panel {
-  background: #0a0c10;
-  box-shadow:
-    inset 0 0 0 1px rgb(17 21 28 / 0.2),
-    0 24px 50px -24px rgb(17 21 28 / 0.45);
+  background: rgb(4 120 87 / 0.16);
 }
 
 /* Film grain overlay */

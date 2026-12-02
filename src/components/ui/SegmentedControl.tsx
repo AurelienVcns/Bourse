@@ -57,13 +57,13 @@ export function SegmentedControl<T extends string>({
               'relative z-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] font-medium transition-colors disabled:opacity-35',
               size === 'sm' ? 'h-[26px] px-2.5 text-[11.5px]' : 'h-[30px] px-3 text-[12.5px]',
               stretch && 'flex-1',
-              active ? 'text-ink-950' : 'text-mute hover:text-bone',
+              active ? 'text-pill-fg' : 'text-mute hover:text-bone',
             )}
           >
             {active && (
               <motion.span
                 layoutId={`seg-${id}`}
-                className="absolute inset-0 -z-10 rounded-[9px] bg-bone shadow-[0_2px_10px_rgb(0_0_0/0.35),inset_0_1px_0_rgb(255_255_255/0.6)]"
+                className="absolute inset-0 -z-10 rounded-[9px] bg-pill shadow-[var(--pill-shadow)]"
                 transition={{ type: 'spring', stiffness: 520, damping: 38 }}
               />
             )}

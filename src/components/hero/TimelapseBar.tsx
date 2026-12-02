@@ -37,7 +37,7 @@ export function TimelapseBar() {
           whileTap={{ scale: 0.9 }}
           onClick={() => toggle(horizon)}
           aria-label={playing ? 'Mettre en pause le time-lapse' : 'Lancer le time-lapse'}
-          className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-volt text-ink-950 shadow-[0_0_30px_-6px_rgb(200_240_90/0.8)]"
+          className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-volt text-on-volt shadow-[0_0_30px_-6px_color-mix(in_oklab,var(--color-volt)_80%,transparent)]"
         >
           {playing ? <Pause className="h-4 w-4" fill="currentColor" /> : <Play className="ml-0.5 h-4 w-4" fill="currentColor" />}
           {playing && <span className="absolute inset-0 animate-ping rounded-xl bg-volt/30 [animation-duration:1.6s]" />}
@@ -108,7 +108,7 @@ export function TimelapseBar() {
           ) : null,
         )}
         <span
-          className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink-900 shadow-[0_0_0_2px_var(--color-volt),0_0_18px_rgb(200_240_90/0.6)]"
+          className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink-900 shadow-[0_0_0_2px_var(--color-volt),0_0_18px_color-mix(in_oklab,var(--color-volt)_60%,transparent)]"
           style={{ left: `${progress * 100}%` }}
         />
       </div>
@@ -123,7 +123,7 @@ export function TimelapseBar() {
             onClick={() => setSpeed(s)}
             className={cn(
               'tnum h-6 rounded-md px-1.5 font-mono text-[10.5px] transition-colors',
-              speed === s ? 'bg-bone text-ink-950' : 'text-faint hover:text-bone',
+              speed === s ? 'bg-pill text-pill-fg shadow-[var(--pill-shadow)]' : 'text-faint hover:text-bone',
             )}
           >
             {s === 0.5 ? '½' : s}×

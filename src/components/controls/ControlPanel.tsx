@@ -1,3 +1,4 @@
+import { InfoHint } from '../ui/InfoHint';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, PieChart, PiggyBank, Plus, RotateCcw, Settings2, SlidersHorizontal } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -219,7 +220,7 @@ export function ControlPanel() {
           <div className="panel-flat space-y-2 px-3 pb-2 pt-3">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[12.5px] font-medium text-bone">Augmentation annuelle</p>
+                <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-bone">Augmentation annuelle <InfoHint id="contributionGrowth" /></p>
                 <p className="text-[11.5px] text-faint">Suit l’évolution de vos revenus</p>
               </div>
               <NumberField
@@ -301,7 +302,7 @@ export function ControlPanel() {
 
           {tab === 'allocation' && (
             <Section>
-              <SectionLabel index="Σ" right={<span className="eyebrow">= 100 %</span>}>
+              <SectionLabel index="Σ" hint="allocation" right={<span className="eyebrow">= 100 %</span>}>
                 Répartition du portefeuille
               </SectionLabel>
               <AllocationControl />

@@ -11,7 +11,7 @@ import { NumberField } from '../ui/NumberField';
 import { Tip } from '../ui/primitives';
 
 const BAR_ORDER: AssetKey[] = ['equities', 'bonds', 'savings'];
-const TEXT_ON: Record<AssetKey, string> = { equities: '#0b0d06', savings: '#05141c', bonds: '#ffffff' };
+const TEXT_ON: Record<AssetKey, string> = { equities: 'var(--on-eq)', savings: 'var(--on-sv)', bonds: '#ffffff' };
 
 const ALLOCATION_PRESETS: { label: string; w: Record<AssetKey, number> }[] = [
   { label: 'Prudent', w: { equities: 20, bonds: 50, savings: 30 } },
@@ -152,7 +152,7 @@ function AssetRow({ k }: { k: AssetKey }) {
             aria-label={locked ? `Déverrouiller ${meta.short}` : `Verrouiller ${meta.short}`}
             className={cn(
               'grid h-[28px] w-[28px] place-items-center rounded-[8px] transition-colors',
-              locked ? 'bg-bone text-ink-950' : 'text-faint hover:bg-white/5 hover:text-bone',
+              locked ? 'bg-pill text-pill-fg shadow-[var(--pill-shadow)]' : 'text-faint hover:bg-white/5 hover:text-bone',
             )}
           >
             {locked ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
@@ -231,7 +231,7 @@ export function AllocationControl() {
                   },
                 })
               }
-              className={cn('chip !h-[24px] !text-[11.5px]', active && '!bg-bone !text-ink-950')}
+              className={cn('chip !h-[24px] !text-[11.5px]', active && '!bg-pill !text-pill-fg !shadow-[var(--pill-shadow)]')}
             >
               {p.label}
             </button>

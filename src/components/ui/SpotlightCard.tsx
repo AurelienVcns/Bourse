@@ -20,7 +20,7 @@ interface SpotlightCardProps {
 export function SpotlightCard({
   children,
   className,
-  glow = 'rgb(200 240 90 / 0.09)',
+  glow = 'color-mix(in oklab, var(--color-volt) 9%, transparent)',
   tilt = 2.2,
   style,
   as = 'div',
@@ -69,7 +69,7 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
         style={{
           background:
-            'radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(200 240 90 / 0.5), rgb(236 232 223 / 0.08) 45%, transparent 70%)',
+            'radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-volt) 50%, transparent), rgb(var(--ink) / 0.08) 45%, transparent 70%)',
           WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
           WebkitMaskComposite: 'xor',
           maskComposite: 'exclude',

@@ -1,3 +1,5 @@
+import { InfoHint } from './InfoHint';
+import type { HintKey } from '../../content/hints';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Info, TriangleAlert, X } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -150,12 +152,13 @@ export function Toaster() {
 
 /* ── Section heading used throughout the lab ───────────────────────────────── */
 
-export function SectionLabel({ index, children, right }: { index?: string; children: ReactNode; right?: ReactNode }) {
+export function SectionLabel({ index, children, right, hint }: { index?: string; children: ReactNode; right?: ReactNode; hint?: HintKey }) {
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5">
         {index && <span className="font-mono text-[10px] text-volt/80">{index}</span>}
         <span className="eyebrow !text-mute">{children}</span>
+        {hint && <InfoHint id={hint} />}
       </div>
       {right}
     </div>

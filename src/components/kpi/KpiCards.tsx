@@ -19,16 +19,19 @@ import { useDisplaySnapshot, useDisplayTime, useSimulation } from '../../state/s
 import { useAppStore } from '../../state/store';
 import { Sparkline } from '../charts/Sparkline';
 import { Odometer } from '../ui/Odometer';
+import { InfoHint } from '../ui/InfoHint';
 import { SpotlightCard } from '../ui/SpotlightCard';
+import type { HintKey } from '../../content/hints';
 
-function CardHeader({ icon, title, right }: { icon: ReactNode; title: string; right?: ReactNode }) {
+function CardHeader({ icon, title, right, hint }: { icon: ReactNode; title: string; right?: ReactNode; hint?: HintKey }) {
   return (
     <div className="flex items-start justify-between gap-3">
       <p className="eyebrow flex min-w-0 items-center gap-2 whitespace-nowrap !text-mute">
-        <span className="grid h-6 w-6 place-items-center rounded-lg bg-white/[0.05] text-bone-dim shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors group-hover/spot:bg-volt group-hover/spot:text-ink-950">
+        <span className="grid h-6 w-6 place-items-center rounded-lg bg-white/[0.05] text-bone-dim shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors group-hover/spot:bg-volt group-hover/spot:text-on-volt">
           {icon}
         </span>
-        {title}
+        <span className="truncate">{title}</span>
+        {hint && <InfoHint id={hint} />}
       </p>
       {right}
     </div>
@@ -72,6 +75,7 @@ export function FinalWealthCard({ className, delay = 0 }: { className?: string; 
         <CardHeader
           icon={<Gem className="h-3.5 w-3.5" />}
           title="Patrimoine final estimé"
+          hint="finalWealth"
           right={
             delta !== null ? (
               <span
@@ -91,27 +95,27 @@ export function FinalWealthCard({ className, delay = 0 }: { className?: string; 
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2 text-[11.5px]">
           <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
-            <dt className="text-faint">Rendement net annualisé</dt>
+            <dt className="flex items-center gap-1.5 text-faint">Rendement net annualisé <InfoHint id="irr" /></dt>
             <dd className="tnum mt-0.5 font-mono text-[13px] text-bone">
               {irr === null ? '—' : <Odometer value={irr} live={playing} decimals={2} suffix={"\u00a0%"} />}
             </dd>
           </div>
           <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
-            <dt className="text-faint">{params.valueMode === 'real' ? 'En euros courants' : 'En euros d’aujourd’hui'}</dt>
+            <dt className="flex items-center gap-1.5 text-faint">{params.valueMode === 'real' ? 'En euros courants' : 'En euros d’aujourd’hui'} <InfoHint id="realEuros" /></dt>
             <dd className="tnum mt-0.5 font-mono text-[13px] text-bone">{formatEuroCompact(other)}</dd>
           </div>
         </dl>
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <div className="space-y-1 text-[11.5px] text-faint">
             {params.taxMode !== 'gross' ? (
-              <p className="tnum">
-                Brut {formatEuroCompact(snap.gross)} · fiscalité <span className="text-signal">−{formatEuroCompact(snap.tax)}</span>
+              <p className="tnum flex items-center gap-1.5">
+                <InfoHint id="tax" /> Brut {formatEuroCompact(snap.gross)} · fiscalité <span className="text-signal">−{formatEuroCompact(snap.tax)}</span>
               </p>
             ) : (
-              <p>Avant fiscalité de sortie</p>
+              <p className="flex items-center gap-1.5"><InfoHint id="tax" /> Avant fiscalité de sortie</p>
             )}
-            <p className="tnum">
-              Frais cumulés <span className="text-bone-dim">−{formatEuroCompact(snap.fees)}</span>
+            <p className="tnum flex items-center gap-1.5">
+              <InfoHint id="fees" /> Frais cumulés <span className="text-bone-dim">−{formatEuroCompact(snap.fees)}</span>
             </p>
           </div>
           <Sparkline values={net} color="var(--color-gold-bright)" marker={snap.live ? null : snap.t} width={120} height={44} />
@@ -142,6 +146,7 @@ export function GainsCard({ className, delay = 0 }: { className?: string; delay?
         <CardHeader
           icon={<Sprout className="h-3.5 w-3.5" />}
           title="Plus-value générée"
+          hint="gains"
           right={
             <span className="tnum rounded-full bg-gold/15 px-2 py-0.5 font-mono text-[12px] text-gold-bright shadow-[inset_0_0_0_1px_rgb(211_142_34/0.3)]">
               <Odometer value={multiple} live={playing} decimals={1} prefix="×" />
@@ -152,7 +157,7 @@ export function GainsCard({ className, delay = 0 }: { className?: string; delay?
           <Odometer value={gains} live={playing} signed suffix="€" suffixClassName="ml-1.5 text-[0.55em] text-mute" />
         </div>
         <div className="mt-5 rounded-lg bg-gold/[0.06] px-3 py-2.5 shadow-[inset_0_0_0_1px_rgb(211_142_34/0.18)]">
-          <p className="text-[11.5px] text-faint">Rythme des intérêts, année {yearIdx}</p>
+          <p className="flex items-center gap-1.5 text-[11.5px] text-faint">Rythme des intérêts, année {yearIdx} <InfoHint id="interestPace" /></p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-bone">
             <span className="tnum font-mono text-[15px] text-gold-bright">
               {interestThisYear >= 0 ? '+' : '−'}
@@ -241,12 +246,13 @@ export function TippingCard({ className, delay = 0 }: { className?: string; dela
         <CardHeader
           icon={<Waypoints className="h-3.5 w-3.5" />}
           title="Point de bascule"
+          hint="tippingPoint"
           right={
             tipping.kind === 'year' && !live ? (
               <span
                 className={cn(
                   'rounded-full px-2 py-0.5 font-mono text-[10.5px] transition-colors',
-                  reached ? 'bg-volt text-ink-950' : 'bg-white/5 text-faint',
+                  reached ? 'bg-volt text-on-volt' : 'bg-white/5 text-faint',
                 )}
               >
                 {reached ? 'franchi' : 'en approche'}
@@ -296,7 +302,7 @@ export function IncomeCard({ className, delay = 0 }: { className?: string; delay
   return (
     <Appear delay={delay} className={className}>
       <SpotlightCard className="flex h-full flex-col p-5">
-        <CardHeader icon={<Banknote className="h-3.5 w-3.5" />} title="Rente mensuelle" />
+        <CardHeader icon={<Banknote className="h-3.5 w-3.5" />} title="Rente mensuelle" hint="income" />
         <div className="mt-4 text-[34px] font-light leading-none tracking-[-0.03em] text-bone">
           <Odometer value={snap.income} live={playing} suffix="€" suffixClassName="ml-1 text-[0.5em] text-mute" />
           <span className="ml-1 text-[13px] text-faint">/mois</span>
@@ -349,6 +355,7 @@ export function ConeCard({ className, delay = 0 }: { className?: string; delay?:
         <CardHeader
           icon={<Activity className="h-3.5 w-3.5" />}
           title="Cône de probabilités"
+          hint="cone"
           right={<span className="tnum shrink-0 whitespace-nowrap font-mono text-[10.5px] text-faint">{mc.paths} tirages</span>}
         />
         {deterministic ? (
@@ -374,7 +381,7 @@ export function ConeCard({ className, delay = 0 }: { className?: string; delay?:
             <div className="relative mt-4 h-6" aria-hidden>
               <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/10" />
               <motion.div
-                className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-volt/25 shadow-[inset_0_0_0_1px_rgb(200_240_90/0.4)]"
+                className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-volt/25 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-volt)_40%,transparent)]"
                 animate={{ left: pos(p10), width: `calc(${pos(p90)} - ${pos(p10)})` }}
                 transition={{ type: 'spring', stiffness: 200, damping: 28 }}
               />
@@ -396,13 +403,13 @@ export function ConeCard({ className, delay = 0 }: { className?: string; delay?:
         )}
         <div className="mt-auto grid grid-cols-2 gap-2 pt-3 text-[11.5px]">
           <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
-            <p className="text-faint">Risque de perte</p>
+            <p className="flex items-center gap-1.5 text-faint">Risque de perte <InfoHint id="lossRisk" /></p>
             <p className={cn('tnum mt-0.5 font-mono text-[13px]', mc.probLoss > 0.1 ? 'text-signal' : 'text-bone')}>
               {formatPercent(mc.probLoss * 100)}
             </p>
           </div>
           <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
-            <p className="text-faint">Volatilité</p>
+            <p className="flex items-center gap-1.5 text-faint">Volatilité <InfoHint id="volatility" /></p>
             <p className="tnum mt-0.5 font-mono text-[13px] text-bone">{formatPercent(mc.portfolioVol)}</p>
           </div>
         </div>

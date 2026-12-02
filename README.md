@@ -21,7 +21,7 @@ Prérequis : Node 20+ et un navigateur compatible WebGL 2. Sans WebGL, une visua
 
 ## Organisation
 
-L’application s’organise autour de quatre questions, accessibles en haut de l’écran (ou avec les touches <kbd>1</kbd> à <kbd>4</kbd>) :
+L’application s’organise autour de cinq questions, accessibles en haut de l’écran (ou avec les touches <kbd>1</kbd> à <kbd>5</kbd>) :
 
 | Vue        | Question                 | Contenu                                                     |
 | ---------- | ------------------------ | ----------------------------------------------------------- |
@@ -29,10 +29,25 @@ L’application s’organise autour de quatre questions, accessibles en haut de 
 | Comparer   | Quel scénario choisir ?  | Scénarios A/B superposés ou côte à côte, écarts, jalons     |
 | Objectif   | Combien épargner ?       | Calcul inversé, probabilité de réussite, application en un clic |
 | Détail     | Année par année          | Tableau filtrable et export CSV                             |
+| Apprendre  | Comprendre l’investissement | 21 leçons en 6 modules, glossaire de 35 termes, progression |
 
 Les paramètres restent à gauche, regroupés en trois onglets : **Épargne** (capital, versements, horizon), **Allocation** et **Avancé** (inflation, fiscalité, frais, retrait).
 
-**Thèmes** : clair par défaut, sombre en option (bouton lune/soleil, touche <kbd>T</kbd> ou palette ⌘K). La scène 3D reste un écran sombre dans les deux thèmes.
+**Thèmes** : clair par défaut, sombre en option (bouton lune/soleil, touche <kbd>T</kbd> ou palette ⌘K). La scène 3D suit le thème : « studio » lumineux en clair, laboratoire nocturne en sombre.
+
+## Pour les débutants
+
+- **Premiers pas** : un assistant s’ouvre à la première visite (et via le bouton « Premiers pas »). Il demande l’objectif, l’horizon, l’épargne de précaution, les montants et la réaction face à une baisse de 30 %. Il propose ensuite une allocation prudente, équilibrée ou dynamique, plafonnée selon l’horizon. Le récapitulatif affiche le résultat, la fourchette P10–P90, la probabilité d’atteindre l’objectif et l’effort mensuel nécessaire pour 70 % de chances. Le plan s’applique en un clic.
+- **Explications « ? »** : chaque statistique (patrimoine, TRI, frais, fiscalité, plus-value, point de bascule, rente, cône, risque de perte, volatilité, probabilité…) a une bulle d’explication en langage simple, avec un repère et un lien vers la leçon correspondante.
+- **Apprendre** : 6 modules :
+  - les bases ;
+  - les placements ;
+  - les ETF ;
+  - risque et rendement ;
+  - les enveloppes fiscales (PEA, assurance-vie, CTO, PER) ;
+  - la méthode (DCA, frais, rééquilibrage, règle des 4 %, erreurs de débutant).
+
+  Les leçons proposent des chiffres clés, des encadrés et des boutons « Essayer » qui appliquent l’exemple au simulateur. La vue comprend aussi un glossaire avec recherche, et la progression est enregistrée. Ce contenu est pédagogique : il ne constitue pas un conseil en investissement, et les règles fiscales sont à vérifier sur service-public.fr.
 
 ## Fonctionnalités
 
@@ -129,7 +144,7 @@ Les paramètres, le scénario A, les profils nommés (24 maximum) et les préfé
 | <kbd>Espace</kbd>          | Lancer / mettre en pause le time-lapse               |
 | <kbd>E</kbd>               | Vue éclatée                                          |
 | <kbd>O</kbd>               | Orbite automatique                                   |
-| <kbd>1</kbd>–<kbd>4</kbd>  | Vues Projection / Comparer / Objectif / Détail       |
+| <kbd>1</kbd>–<kbd>5</kbd>  | Vues Projection / Comparer / Objectif / Détail / Apprendre |
 | <kbd>T</kbd>               | Thème clair / sombre                                 |
 | <kbd>←</kbd> <kbd>→</kbd>  | Curseurs, graphiques (année par année), barre de lecture |
 | <kbd>⌘/Ctrl</kbd> + molette | Zoom de la scène 3D                                 |

@@ -53,7 +53,7 @@ export function Methodology() {
           <span className="font-mono tracking-[0.18em]">WEALTH LAB · v1.0</span>
           <span>
             Raccourcis : <span className="kbd">⌘K</span> commandes · <span className="kbd">Espace</span> time-lapse · <span className="kbd">E</span> vue
-            éclatée · <span className="kbd">O</span> orbite · <span className="kbd">1</span>–<span className="kbd">4</span> vues
+            éclatée · <span className="kbd">O</span> orbite · <span className="kbd">1</span>–<span className="kbd">5</span> vues · <span className="kbd">T</span> thème
           </span>
         </div>
       </div>

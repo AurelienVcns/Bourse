@@ -73,6 +73,7 @@ function SceneLoader() {
 export function HeroStage() {
   const sim = useSimulation();
   const snap = useDisplaySnapshot();
+  const theme = useAppStore((s) => s.ui.theme);
   const exploded = useAppStore((s) => s.ui.exploded);
   const autoOrbit = useAppStore((s) => s.ui.autoOrbit);
   const showCone = useAppStore((s) => s.ui.layers.cone);
@@ -134,7 +135,7 @@ export function HeroStage() {
       ref={stageRef}
       id="stage"
       aria-label="Visualiseur 3D du patrimoine"
-      className="panel stage-dark relative isolate min-h-[520px] scroll-mt-24 overflow-hidden lg:min-h-[600px]"
+      className="panel relative isolate min-h-[520px] scroll-mt-24 overflow-hidden lg:min-h-[600px]"
     >
       {/* Ambient aurora behind the canvas edges */}
       <div aria-hidden className="pointer-events-none absolute -inset-1/4 -z-10 animate-aurora opacity-60 blur-3xl">
@@ -158,6 +159,7 @@ export function HeroStage() {
                 playing={playing}
                 reducedMotion={reduce}
                 active={inView}
+                theme={theme}
               />
             </Suspense>
           </SceneBoundary>
@@ -250,7 +252,7 @@ export function HeroStage() {
       {/* Strata legend + voxel key (kept in the left column, clear of the tower) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-0 left-0 hidden h-[320px] w-[460px] max-w-full sm:block bg-[radial-gradient(ellipse_at_bottom_left,rgb(7_8_11/0.82)_0%,rgb(7_8_11/0.5)_38%,transparent_70%)]"
+        className="pointer-events-none absolute bottom-0 left-0 hidden h-[320px] w-[460px] max-w-full sm:block bg-[radial-gradient(ellipse_at_bottom_left,var(--stage-scrim)_0%,var(--stage-scrim-soft)_38%,transparent_70%)]"
       />
       <div className={cn(
           'pointer-events-none absolute bottom-[86px] left-5 z-40 hidden space-y-3 transition-opacity duration-500 sm:left-7 sm:block',

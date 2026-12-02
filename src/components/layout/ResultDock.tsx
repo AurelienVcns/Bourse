@@ -51,7 +51,7 @@ export function ResultDock() {
           <button
             type="button"
             onClick={() => document.getElementById('stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="mx-auto flex w-full max-w-[560px] items-center gap-3 rounded-2xl bg-ink-800/90 px-4 py-3 text-left shadow-[0_18px_50px_rgb(0_0_0/0.55),inset_0_0_0_1px_var(--hairline-strong)] backdrop-blur-xl"
+            className="mx-auto flex w-full max-w-[560px] items-center gap-3 rounded-2xl bg-ink-800/90 px-4 py-3 text-left shadow-[var(--dock-shadow),inset_0_0_0_1px_var(--hairline-strong)] backdrop-blur-xl"
             aria-label="Revenir à la visualisation 3D"
           >
             <span className="min-w-0 flex-1">

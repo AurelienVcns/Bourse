@@ -11,6 +11,8 @@ import { Methodology } from './components/layout/Methodology';
 import { ResultDock } from './components/layout/ResultDock';
 import { TopBar } from './components/layout/TopBar';
 import { Toaster } from './components/ui/primitives';
+import { OnboardingWizard } from './components/onboarding/OnboardingWizard';
+import { useLearnNav } from './state/learnNav';
 import { useHotkeys } from './hooks/useHotkeys';
 import { useTimelapseDriver } from './hooks/useTimelapse';
 import { SimulationProvider, useSimulation } from './state/simulation';
@@ -31,9 +33,19 @@ function useThemeAttribute() {
   }, [theme]);
 }
 
+/** First visit: offer the beginner walkthrough once the page has settled. */
+function useFirstVisit() {
+  useEffect(() => {
+    if (useAppStore.getState().ui.onboarded) return;
+    const id = window.setTimeout(() => useLearnNav.getState().setWizard(true), 900);
+    return () => window.clearTimeout(id);
+  }, []);
+}
+
 function Lab() {
   useHotkeys();
   useThemeAttribute();
+  useFirstVisit();
   const tab = useAppStore((s) => s.ui.activeTab);
   return (
     <>
@@ -74,6 +86,7 @@ function Lab() {
       <Methodology />
       <ResultDock />
       <CommandPalette />
+      <OnboardingWizard />
       <Toaster />
     </>
   );

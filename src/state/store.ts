@@ -6,7 +6,7 @@ import type { AssetKey, AssetClassParams, SimulationParams } from '../lib/financ
 import { clamp, uid } from '../lib/math';
 import { normalizeAllocation, sanitizeParams } from './sanitize';
 
-export type AnalysisTab = 'projection' | 'compare' | 'table' | 'goal';
+export type AnalysisTab = 'projection' | 'compare' | 'table' | 'goal' | 'learn';
 export type CompareMode = 'overlay' | 'split';
 export type TableFilter = 'yearly' | 'five';
 export type ControlsTab = 'savings' | 'allocation' | 'advanced';
@@ -37,6 +37,10 @@ export interface UiState {
   theme: ThemeMode;
   goalTarget: number;
   locks: Record<AssetKey, boolean>;
+  /** Lessons of the "Apprendre" view marked as read. */
+  learned: string[];
+  /** The beginner walkthrough has been completed or dismissed. */
+  onboarded: boolean;
 }
 
 export const DEFAULT_UI: UiState = {
@@ -50,6 +54,8 @@ export const DEFAULT_UI: UiState = {
   theme: 'light',
   goalTarget: 250_000,
   locks: { equities: false, savings: false, bonds: false },
+  learned: [],
+  onboarded: false,
 };
 
 export interface ExportPayload {
@@ -81,6 +87,16 @@ interface AppState {
   rebalanceEqually: () => void;
   resetParams: () => void;
   applyPreset: (preset: Preset) => void;
+  /** Applies a patch on top of the current parameters (lessons, onboarding). */
+  applyTry: (t: {
+    params: ParamsPatch;
+    tab?: AnalysisTab;
+    goal?: number;
+    compareA?: { label: string; params: ParamsPatch; labelB: string };
+    label?: string;
+    replace?: boolean;
+  }) => void;
+  toggleLearned: (id: string, value?: boolean) => void;
   freezeScenarioA: (label?: string) => void;
   clearScenarioA: () => void;
   swapScenarios: () => void;
@@ -296,6 +312,37 @@ export const useAppStore = create<AppState>()(
           return { params, ui, scenarioBLabel: preset.title };
         }),
 
+      applyTry: (t) =>
+        set((s) => {
+          const base = t.replace ? cloneParams(DEFAULT_PARAMS) : s.params;
+          const params = normalizeAllocation(applyPatch(base, t.params));
+          const ui: UiState = { ...s.ui, locks: { equities: false, savings: false, bonds: false } };
+          if (t.tab) ui.activeTab = t.tab;
+          if (t.goal) ui.goalTarget = t.goal;
+          if (t.compareA) {
+            ui.layers = { ...ui.layers, scenarioA: true };
+            return {
+              params,
+              ui,
+              scenarioA: {
+                label: t.compareA.label,
+                params: normalizeAllocation(applyPatch(base, { ...t.params, ...t.compareA.params, allocation: { ...t.params.allocation, ...t.compareA.params.allocation } })),
+                frozenAt: Date.now(),
+              },
+              scenarioBLabel: t.compareA.labelB,
+            };
+          }
+          return { params, ui, scenarioBLabel: t.label ?? s.scenarioBLabel };
+        }),
+
+      toggleLearned: (id, value) =>
+        set((s) => {
+          const has = s.ui.learned.includes(id);
+          const next = value ?? !has;
+          if (next === has) return {};
+          return { ui: { ...s.ui, learned: next ? [...s.ui.learned, id] : s.ui.learned.filter((x) => x !== id) } };
+        }),
+
       freezeScenarioA: (label) =>
         set((s) => ({
           scenarioA: { label: label ?? autoLabel(s.params), params: cloneParams(s.params), frozenAt: Date.now() },
@@ -406,7 +453,7 @@ export const useAppStore = create<AppState>()(
 function rehydrate(input: unknown): Pick<AppState, 'params' | 'scenarioA' | 'scenarioBLabel' | 'profiles' | 'ui'> {
   const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   const ui = (o.ui && typeof o.ui === 'object' ? o.ui : {}) as Partial<UiState>;
-  const tabs: AnalysisTab[] = ['projection', 'compare', 'table', 'goal'];
+  const tabs: AnalysisTab[] = ['projection', 'compare', 'table', 'goal', 'learn'];
   const sa = o.scenarioA as Partial<Scenario> | null | undefined;
   const profiles = Array.isArray(o.profiles) ? (o.profiles as Partial<Profile>[]) : [];
   return {
@@ -446,6 +493,8 @@ function rehydrate(input: unknown): Pick<AppState, 'params' | 'scenarioA' | 'sce
           ? clamp(ui.goalTarget, 1_000, 50_000_000)
           : DEFAULT_UI.goalTarget,
       locks: { ...DEFAULT_UI.locks, ...(ui.locks && typeof ui.locks === 'object' ? ui.locks : {}) },
+      learned: Array.isArray(ui.learned) ? ui.learned.filter((x): x is string => typeof x === 'string').slice(0, 100) : [],
+      onboarded: Boolean(ui.onboarded),
     },
   };
 }

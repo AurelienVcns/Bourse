@@ -3,7 +3,7 @@ import { useCommandPalette } from '../components/command/CommandPalette';
 import { usePlayback } from '../state/playback';
 import { useAppStore, type AnalysisTab } from '../state/store';
 
-const TAB_KEYS: Record<string, AnalysisTab> = { '1': 'projection', '2': 'compare', '3': 'goal', '4': 'table' };
+const TAB_KEYS: Record<string, AnalysisTab> = { '1': 'projection', '2': 'compare', '3': 'goal', '4': 'table', '5': 'learn' };
 
 function isTyping(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
