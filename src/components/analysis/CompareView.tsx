@@ -21,8 +21,8 @@ import { TimeSeriesChart, TipRow, type ChartLayer } from '../charts/TimeSeriesCh
 import { Odometer } from '../ui/Odometer';
 import { SegmentedControl } from '../ui/SegmentedControl';
 
-const COLOR_A = '#37acd9';
-const COLOR_B = '#f3b54a';
+const COLOR_A = 'var(--color-sv)';
+const COLOR_B = 'var(--color-gold-bright)';
 
 const VARIANTS: { label: string; patch: ParamsPatch | ((p: SimulationParams) => ParamsPatch) }[] = [
   { label: 'Démarrer 5 ans plus tôt', patch: (p) => ({ years: Math.min(40, p.years + 5) }) },
@@ -162,7 +162,7 @@ export function CompareView() {
     const upper = Array.from({ length: len }, (_, i) => Math.max(aNet[i], bNet[i]));
     const lower = Array.from({ length: len }, (_, i) => Math.min(aNet[i], bNet[i]));
     return [
-      { kind: 'area', id: 'gap', upper, lower, color: positive ? '#5fc48a' : '#e8605b', opacity: 0.16, flat: true },
+      { kind: 'area', id: 'gap', upper, lower, color: positive ? 'var(--color-good)' : 'var(--color-signal)', opacity: 0.16, flat: true },
       { kind: 'line', id: 'aInv', values: scenarioA.rows.map((r) => r.invested), color: COLOR_A, width: 1, dash: '2 4', opacity: 0.55 },
       { kind: 'line', id: 'bInv', values: rows.map((r) => r.invested), color: COLOR_B, width: 1, dash: '2 4', opacity: 0.55 },
       { kind: 'line', id: 'a', values: aNet, color: COLOR_A, width: 2, hover: true, endDot: true },
@@ -302,7 +302,7 @@ export function CompareView() {
                 <TimeSeriesChart
                   compact
                   layers={[
-                    { kind: 'area', id: 'inv', upper: s.data.map((r) => r.invested), color: '#c9c5bc', opacity: 0.14 },
+                    { kind: 'area', id: 'inv', upper: s.data.map((r) => r.invested), color: 'var(--color-bone-dim)', opacity: 0.14 },
                     {
                       kind: 'area',
                       id: 'g',

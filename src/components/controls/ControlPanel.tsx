@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { ChevronDown, Minus, Plus, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Minus, PieChart, PiggyBank, Plus, RotateCcw, Settings2, SlidersHorizontal } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { contributionForMonth } from '../../lib/finance/engine';
 import { LIMITS } from '../../lib/finance/defaults';
@@ -9,7 +9,9 @@ import { useAppStore } from '../../state/store';
 import { toast } from '../../state/toast';
 import { NumberField } from '../ui/NumberField';
 import { PrecisionSlider, linearScale, powerScale } from '../ui/PrecisionSlider';
-import { Collapse, SectionLabel } from '../ui/primitives';
+import { SectionLabel } from '../ui/primitives';
+import { SegmentedControl } from '../ui/SegmentedControl';
+import type { ControlsTab } from '../../state/store';
 import { AdvancedSettings } from './AdvancedSettings';
 import { AllocationControl } from './AllocationControl';
 
@@ -39,11 +41,17 @@ function Section({ children, className }: { children: ReactNode; className?: str
   return <section className={cn('space-y-3', className)}>{children}</section>;
 }
 
+const TAB_HINTS: Record<ControlsTab, string> = {
+  savings: 'Ce que vous placez : capital de départ, effort mensuel et durée.',
+  allocation: 'Où va l’argent : actions, obligations et livrets, avec leurs rendements.',
+  advanced: 'Ce qui grignote le résultat : inflation, fiscalité, frais et règle de retrait.',
+};
+
 export function ControlPanel() {
   const params = useAppStore((s) => s.params);
   const setParam = useAppStore((s) => s.setParam);
   const reset = useAppStore((s) => s.resetParams);
-  const advancedOpen = useAppStore((s) => s.ui.advancedOpen);
+  const tab = useAppStore((s) => s.ui.controlsTab);
   const setUi = useAppStore((s) => s.setUi);
 
   const lastMonthly = contributionForMonth(params, params.years * 12);
@@ -57,13 +65,13 @@ export function ControlPanel() {
 
   return (
     <aside aria-label="Paramètres de simulation" className="panel flex flex-col">
-      <header className="flex items-start justify-between gap-3 px-5 pb-4 pt-5">
+      <header className="flex items-start justify-between gap-3 px-5 pb-3 pt-5">
         <div>
           <p className="eyebrow flex items-center gap-2">
-            <SlidersHorizontal className="h-3 w-3" /> Protocole
+            <SlidersHorizontal className="h-3 w-3" /> Paramètres
           </p>
           <h2 className="mt-1.5 font-serif text-[26px] leading-none tracking-tight text-bone">
-            Vos <em className="text-volt">variables</em>
+            Votre <em className="text-volt">situation</em>
           </h2>
         </div>
         <button
@@ -79,9 +87,34 @@ export function ControlPanel() {
         </button>
       </header>
 
+      <div className="px-5 pb-4">
+        <SegmentedControl<ControlsTab>
+          id="controls-tab"
+          label="Groupe de paramètres"
+          stretch
+          value={tab}
+          onChange={(t) => setUi({ controlsTab: t })}
+          options={[
+            { value: 'savings', label: 'Épargne', icon: <PiggyBank className="h-3.5 w-3.5" /> },
+            { value: 'allocation', label: 'Allocation', icon: <PieChart className="h-3.5 w-3.5" /> },
+            { value: 'advanced', label: 'Avancé', icon: <Settings2 className="h-3.5 w-3.5" /> },
+          ]}
+        />
+        <p className="mt-2.5 text-[11.5px] leading-relaxed text-faint">{TAB_HINTS[tab]}</p>
+      </div>
       <div className="hairline-x" />
 
-      <div className="space-y-7 px-5 py-5">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={tab}
+          initial={{ opacity: 0, x: 10 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -10 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-6 px-5 py-5"
+        >
+          {tab === 'savings' && (
+            <>
         {/* 01 — Initial capital */}
         <Section>
           <SectionLabel
@@ -263,38 +296,21 @@ export function ControlPanel() {
           </p>
         </Section>
 
-        {/* 04 — Allocation */}
-        <Section>
-          <SectionLabel index="04" right={<span className="eyebrow">Σ = 100 %</span>}>
-            Allocation d’actifs
-          </SectionLabel>
-          <AllocationControl />
-        </Section>
+            </>
+          )}
 
-        {/* 05 — Advanced */}
-        <Section>
-          <button
-            type="button"
-            onClick={() => setUi({ advancedOpen: !advancedOpen })}
-            aria-expanded={advancedOpen}
-            className="group flex w-full items-center justify-between rounded-xl py-1 text-left"
-          >
-            <span className="flex items-center gap-2.5">
-              <span className="font-mono text-[10px] text-volt/80">05</span>
-              <span className="eyebrow !text-mute transition-colors group-hover:!text-bone">Paramètres avancés</span>
-            </span>
-            <span className="flex items-center gap-2 text-[11.5px] text-faint">
-              {!advancedOpen && <span>Inflation · fiscalité · frais</span>}
-              <motion.span animate={{ rotate: advancedOpen ? 180 : 0 }} transition={{ type: 'spring', stiffness: 400, damping: 28 }}>
-                <ChevronDown className="h-4 w-4" />
-              </motion.span>
-            </span>
-          </button>
-          <Collapse open={advancedOpen}>
-            <AdvancedSettings />
-          </Collapse>
-        </Section>
-      </div>
+          {tab === 'allocation' && (
+            <Section>
+              <SectionLabel index="Σ" right={<span className="eyebrow">= 100 %</span>}>
+                Répartition du portefeuille
+              </SectionLabel>
+              <AllocationControl />
+            </Section>
+          )}
+
+          {tab === 'advanced' && <AdvancedSettings />}
+        </motion.div>
+      </AnimatePresence>
     </aside>
   );
 }

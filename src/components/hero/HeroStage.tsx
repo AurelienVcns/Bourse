@@ -134,7 +134,7 @@ export function HeroStage() {
       ref={stageRef}
       id="stage"
       aria-label="Visualiseur 3D du patrimoine"
-      className="panel relative isolate min-h-[520px] scroll-mt-24 overflow-hidden lg:min-h-[600px]"
+      className="panel stage-dark relative isolate min-h-[520px] scroll-mt-24 overflow-hidden lg:min-h-[600px]"
     >
       {/* Ambient aurora behind the canvas edges */}
       <div aria-hidden className="pointer-events-none absolute -inset-1/4 -z-10 animate-aurora opacity-60 blur-3xl">

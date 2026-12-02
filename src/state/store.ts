@@ -9,6 +9,8 @@ import { normalizeAllocation, sanitizeParams } from './sanitize';
 export type AnalysisTab = 'projection' | 'compare' | 'table' | 'goal';
 export type CompareMode = 'overlay' | 'split';
 export type TableFilter = 'yearly' | 'five';
+export type ControlsTab = 'savings' | 'allocation' | 'advanced';
+export type ThemeMode = 'light' | 'dark';
 export type LayerKey = 'invested' | 'gains' | 'tax' | 'cone' | 'noFees' | 'scenarioA';
 
 export interface Scenario {
@@ -31,7 +33,8 @@ export interface UiState {
   layers: Record<LayerKey, boolean>;
   exploded: boolean;
   autoOrbit: boolean;
-  advancedOpen: boolean;
+  controlsTab: ControlsTab;
+  theme: ThemeMode;
   goalTarget: number;
   locks: Record<AssetKey, boolean>;
 }
@@ -43,7 +46,8 @@ export const DEFAULT_UI: UiState = {
   layers: { invested: true, gains: true, tax: true, cone: true, noFees: false, scenarioA: true },
   exploded: false,
   autoOrbit: true,
-  advancedOpen: false,
+  controlsTab: 'savings',
+  theme: 'light',
   goalTarget: 250_000,
   locks: { equities: false, savings: false, bonds: false },
 };
@@ -433,7 +437,10 @@ function rehydrate(input: unknown): Pick<AppState, 'params' | 'scenarioA' | 'sce
       layers: { ...DEFAULT_UI.layers, ...(ui.layers && typeof ui.layers === 'object' ? ui.layers : {}) },
       exploded: Boolean(ui.exploded),
       autoOrbit: ui.autoOrbit === undefined ? DEFAULT_UI.autoOrbit : Boolean(ui.autoOrbit),
-      advancedOpen: Boolean(ui.advancedOpen),
+      controlsTab: (['savings', 'allocation', 'advanced'] as const).includes(ui.controlsTab as ControlsTab)
+        ? (ui.controlsTab as ControlsTab)
+        : DEFAULT_UI.controlsTab,
+      theme: ui.theme === 'dark' ? 'dark' : 'light',
       goalTarget:
         typeof ui.goalTarget === 'number' && Number.isFinite(ui.goalTarget)
           ? clamp(ui.goalTarget, 1_000, 50_000_000)

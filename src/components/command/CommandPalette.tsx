@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Moon,
+  Sun,
   ArrowDownToLine,
   ArrowUpFromLine,
   Bookmark,
@@ -88,7 +90,7 @@ function score(cmd: Command, query: string): number {
 }
 
 function scrollToAnalysis() {
-  requestAnimationFrame(() => document.getElementById('analysis')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  requestAnimationFrame(() => document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 
 export function CommandPalette() {
@@ -194,6 +196,15 @@ export function CommandPalette() {
         },
       },
       {
+        id: 'theme',
+        group: 'Affichage',
+        title: ui.theme === 'light' ? 'Passer en thème sombre' : 'Passer en thème clair',
+        icon: ui.theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />,
+        kbd: 'T',
+        keywords: 'mode clair sombre dark light couleur apparence',
+        run: () => st().setUi({ theme: st().ui.theme === 'light' ? 'dark' : 'light' }),
+      },
+      {
         id: 'explode',
         group: 'Affichage',
         title: ui.exploded ? 'Rassembler les strates' : 'Vue éclatée des strates',
@@ -228,10 +239,10 @@ export function CommandPalette() {
         keywords: 'probabilites percentile volatilite',
         run: () => st().toggleLayer('cone'),
       },
-      { id: 'tab-projection', group: 'Navigation', title: 'Projection', icon: <LineChart className="h-4 w-4" />, kbd: '1', run: () => goTab('projection') },
-      { id: 'tab-compare', group: 'Navigation', title: 'Comparateur de scénarios', icon: <GitCompareArrows className="h-4 w-4" />, kbd: '2', run: () => goTab('compare') },
-      { id: 'tab-table', group: 'Navigation', title: 'Tableau année par année', icon: <Table2 className="h-4 w-4" />, kbd: '3', run: () => goTab('table') },
-      { id: 'tab-goal', group: 'Navigation', title: 'Objectif / calcul inversé', icon: <Target className="h-4 w-4" />, kbd: '4', run: () => goTab('goal') },
+      { id: 'tab-projection', group: 'Navigation', title: 'Projection — combien j’aurai ?', icon: <LineChart className="h-4 w-4" />, kbd: '1', run: () => goTab('projection') },
+      { id: 'tab-compare', group: 'Navigation', title: 'Comparer — quel scénario choisir ?', icon: <GitCompareArrows className="h-4 w-4" />, kbd: '2', run: () => goTab('compare') },
+      { id: 'tab-table', group: 'Navigation', title: 'Détail — année par année', icon: <Table2 className="h-4 w-4" />, kbd: '4', run: () => goTab('table') },
+      { id: 'tab-goal', group: 'Navigation', title: 'Objectif — combien épargner ?', icon: <Target className="h-4 w-4" />, kbd: '3', run: () => goTab('goal') },
       ...profiles.map<Command>((p) => ({
         id: `profile-${p.id}`,
         group: 'Mes profils',

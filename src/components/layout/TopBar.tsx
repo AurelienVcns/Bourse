@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownToLine, ArrowUpFromLine, Bookmark, Check, CloudOff, Command, Loader2, Plus, Trash2 } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, Bookmark, Check, CloudOff, Command, Loader2, Moon, Plus, Sun, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { exportJson, importJson } from '../../lib/io';
 import { formatEuroCompact } from '../../lib/format';
@@ -9,6 +9,7 @@ import { saveChannel, useAppStore } from '../../state/store';
 import { toast } from '../../state/toast';
 import { useCommandPalette } from '../command/CommandPalette';
 import { Tip } from '../ui/primitives';
+import { IntentNav } from './IntentNav';
 
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -19,7 +20,7 @@ export function LogoMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="#c8f05a" />
         </linearGradient>
       </defs>
-      <rect x="1" y="1" width="30" height="30" rx="9" fill="#0c0e12" stroke="rgb(236 232 223 / 0.16)" />
+      <rect x="1" y="1" width="30" height="30" rx="9" fill="#0c0e12" stroke="var(--hairline-strong)" />
       <rect x="7" y="20" width="18" height="4" rx="1.5" fill="#37acd9" />
       <rect x="9" y="14.5" width="14" height="4" rx="1.5" fill="#7453cc" />
       <rect x="11" y="9" width="10" height="4" rx="1.5" fill="url(#wl-top)" />
@@ -55,7 +56,7 @@ function SaveIndicator() {
           : 'Sauvegarde locale active';
   return (
     <Tip label="Sauvegarde automatique dans ce navigateur (localStorage)">
-      <span className="hidden items-center gap-2 rounded-full bg-white/[0.03] px-2.5 py-1 text-[11.5px] text-faint shadow-[inset_0_0_0_1px_var(--hairline)] md:inline-flex">
+      <span className="hidden items-center gap-2 rounded-full bg-white/[0.03] px-2.5 py-1 text-[11.5px] text-faint shadow-[inset_0_0_0_1px_var(--hairline)] 2xl:inline-flex">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={status.status}
@@ -213,16 +214,16 @@ export function TopBar() {
         scrolled ? 'bg-ink-950/75 shadow-[0_1px_0_var(--hairline)] backdrop-blur-xl' : 'bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6 xl:h-[72px]">
         <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="WEALTH LAB — accueil">
           <LogoMark className="h-8 w-8" />
           <span className="flex items-baseline gap-1.5">
             <span className="text-[14px] font-semibold tracking-[0.22em] text-bone">WEALTH</span>
             <span className="font-serif text-[20px] italic leading-none text-volt">Lab</span>
           </span>
-          <span className="hidden h-4 w-px bg-white/10 lg:block" />
-          <span className="hidden text-[12px] text-faint lg:block">Laboratoire de simulation patrimoniale</span>
         </a>
+        <IntentNav compact pillId="intent-lg" className="hidden lg:flex xl:hidden" />
+        <IntentNav pillId="intent-xl" className="hidden xl:flex" />
         <div className="flex items-center gap-1.5 sm:gap-2">
           <SaveIndicator />
           <button
@@ -232,12 +233,13 @@ export function TopBar() {
             aria-label="Ouvrir la palette de commandes"
           >
             <Command className="h-4 w-4" />
-            <span className="hidden text-[12.5px] text-faint group-hover:text-bone md:inline">Commandes & scénarios</span>
+            <span className="hidden text-[12.5px] text-faint group-hover:text-bone 2xl:inline">Commandes & scénarios</span>
             <span className="hidden items-center gap-0.5 sm:flex">
               <span className="kbd">{isMac ? '⌘' : 'Ctrl'}</span>
               <span className="kbd">K</span>
             </span>
           </button>
+          <ThemeToggle />
           <ProfilesMenu />
           <Tip label="Exporter (JSON)" align="end">
             <button type="button" className="icon-btn" aria-label="Exporter la simulation en JSON" onClick={exportJson}>
@@ -251,7 +253,39 @@ export function TopBar() {
           </Tip>
         </div>
       </div>
+      <div className="mx-auto max-w-[1680px] px-4 pb-2.5 sm:px-6 lg:hidden">
+        <IntentNav compact pillId="intent-sm" className="w-full [&>button]:flex-1 [&>button]:justify-center" />
+      </div>
     </header>
+  );
+}
+
+function ThemeToggle() {
+  const theme = useAppStore((s) => s.ui.theme);
+  const setUi = useAppStore((s) => s.setUi);
+  const light = theme === 'light';
+  return (
+    <Tip label={light ? 'Thème sombre' : 'Thème clair'} kbd="T">
+      <button
+        type="button"
+        className="icon-btn overflow-hidden"
+        aria-label={light ? 'Passer en thème sombre' : 'Passer en thème clair'}
+        onClick={() => setUi({ theme: light ? 'dark' : 'light' })}
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={theme}
+            initial={{ y: 14, opacity: 0, rotate: -40 }}
+            animate={{ y: 0, opacity: 1, rotate: 0 }}
+            exit={{ y: -14, opacity: 0, rotate: 40 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+            className="grid place-items-center"
+          >
+            {light ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          </motion.span>
+        </AnimatePresence>
+      </button>
+    </Tip>
   );
 }
 

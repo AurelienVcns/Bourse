@@ -1,20 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { GitCompareArrows, LineChart, Table2, Target } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { cn } from '../../lib/math';
+import { CURRENT_YEAR, formatEuro, formatNumber } from '../../lib/format';
+import { INTENTS } from '../layout/IntentNav';
 import { useSimulation } from '../../state/simulation';
 import { useAppStore, type AnalysisTab } from '../../state/store';
 import { CompareView } from './CompareView';
 import { GoalView } from './GoalView';
 import { ProjectionView } from './ProjectionView';
 import { TableView } from './TableView';
-
-const TABS: { id: AnalysisTab; label: string; icon: ReactNode; kbd: string }[] = [
-  { id: 'projection', label: 'Projection', icon: <LineChart className="h-4 w-4" />, kbd: '1' },
-  { id: 'compare', label: 'Comparateur', icon: <GitCompareArrows className="h-4 w-4" />, kbd: '2' },
-  { id: 'table', label: 'Tableau', icon: <Table2 className="h-4 w-4" />, kbd: '3' },
-  { id: 'goal', label: 'Objectif', icon: <Target className="h-4 w-4" />, kbd: '4' },
-];
 
 const TITLES: Record<AnalysisTab, ReactNode> = {
   projection: (
@@ -41,14 +34,15 @@ const TITLES: Record<AnalysisTab, ReactNode> = {
 
 export function AnalysisPanel() {
   const tab = useAppStore((s) => s.ui.activeTab);
-  const setUi = useAppStore((s) => s.setUi);
-  const { scenarioA } = useSimulation();
+  const { final, params } = useSimulation();
+  const intent = INTENTS.find((i) => i.id === tab) ?? INTENTS[0];
+  const multiple = final.invested > 0 ? final.net / final.invested : 1;
 
   return (
-    <section id="analysis" aria-label="Analyse" className="panel scroll-mt-24 p-4 sm:p-6">
+    <section id="analysis" aria-label={intent.label} className="panel scroll-mt-28 p-4 sm:p-6">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Analyse</p>
+          <p className="eyebrow">{intent.question}</p>
           <AnimatePresence mode="wait" initial={false}>
             <motion.h2
               key={tab}
@@ -62,49 +56,22 @@ export function AnalysisPanel() {
             </motion.h2>
           </AnimatePresence>
         </div>
-        <div
-          role="tablist"
-          aria-label="Vues d’analyse"
-          className="relative flex max-w-full overflow-x-auto rounded-2xl bg-black/30 p-1 shadow-[inset_0_0_0_1px_var(--hairline)]"
-        >
-          {TABS.map((t) => {
-            const active = t.id === tab;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-controls={`panel-${t.id}`}
-                onClick={() => setUi({ activeTab: t.id })}
-                className={cn(
-                  'relative z-0 flex h-9 shrink-0 items-center gap-2 rounded-xl px-3.5 text-[13px] font-medium transition-colors',
-                  active ? 'text-ink-950' : 'text-mute hover:text-bone',
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="analysis-tab"
-                    className="absolute inset-0 -z-10 rounded-xl bg-bone shadow-[0_4px_18px_rgb(0_0_0/0.4),inset_0_1px_0_rgb(255_255_255/0.7)]"
-                    transition={{ type: 'spring', stiffness: 480, damping: 36 }}
-                  />
-                )}
-                {t.icon}
-                <span>{t.label}</span>
-                {t.id === 'compare' && scenarioA && (
-                  <span className={cn('h-1.5 w-1.5 rounded-full', active ? 'bg-ink-950' : 'bg-sv')} aria-label="Scénario A actif" />
-                )}
-              </button>
-            );
-          })}
-        </div>
+        {tab !== 'projection' && (
+          <p className="tnum flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-faint">
+            <span>
+              Scénario actuel : <span className="font-mono text-bone">{formatEuro(final.net)}</span> en {CURRENT_YEAR + params.years}
+            </span>
+            <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[11px] text-bone shadow-[inset_0_0_0_1px_var(--hairline)]">
+              ×{formatNumber(multiple, 2)}
+            </span>
+          </p>
+        )}
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={tab}
           id={`panel-${tab}`}
-          role="tabpanel"
           initial={{ opacity: 0, y: 14, filter: 'blur(8px)', scale: 0.995 }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)', scale: 1 }}
           exit={{ opacity: 0, y: -10, filter: 'blur(8px)', scale: 0.995 }}

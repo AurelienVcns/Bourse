@@ -9,13 +9,13 @@ import { TimeSeriesChart, TipRow, type ChartLayer } from '../charts/TimeSeriesCh
 import { Swatch } from '../ui/primitives';
 
 const C = {
-  invested: '#c9c5bc',
-  gains: '#f3b54a',
-  net: '#f3b54a',
-  tax: '#e8605b',
-  cone: '#c8f05a',
-  noFees: '#ece8df',
-  a: '#37acd9',
+  invested: 'var(--color-bone-dim)',
+  gains: 'var(--color-gold-bright)',
+  net: 'var(--color-gold-bright)',
+  tax: 'var(--color-signal)',
+  cone: 'var(--color-volt)',
+  noFees: 'var(--color-bone)',
+  a: 'var(--color-sv)',
 };
 
 interface LegendItem {
@@ -100,8 +100,8 @@ export function ProjectionView() {
 
   const markers = useMemo(() => {
     const m: { x: number; label: string; color: string }[] = [];
-    if (tipping.kind === 'year' && tipping.withinHorizon) m.push({ x: tipping.year, label: 'Bascule', color: '#f3b54a' });
-    if (params.taxMode === 'pea' && params.years > PEA_LOCK_YEARS) m.push({ x: PEA_LOCK_YEARS, label: 'PEA 5 ans', color: '#e8605b' });
+    if (tipping.kind === 'year' && tipping.withinHorizon) m.push({ x: tipping.year, label: 'Bascule', color: 'var(--color-gold-bright)' });
+    if (params.taxMode === 'pea' && params.years > PEA_LOCK_YEARS) m.push({ x: PEA_LOCK_YEARS, label: 'PEA 5 ans', color: 'var(--color-signal)' });
     return m;
   }, [tipping, params.taxMode, params.years]);
 
@@ -191,7 +191,7 @@ export function ProjectionView() {
           { k: 'Intérêts composés', v: formatSignedEuro(totalInterest), c: C.gains },
           { k: 'Frais payés', v: `−${formatEuro(final.fees)}`, c: C.tax },
           inflationLoss !== null
-            ? { k: 'Érosion monétaire', v: `−${formatEuro(inflationLoss)}`, c: '#9a9ea7' }
+            ? { k: 'Érosion monétaire', v: `−${formatEuro(inflationLoss)}`, c: 'var(--color-mute)' }
             : { k: 'Fiscalité latente', v: `−${formatEuro(final.tax)}`, c: C.tax },
         ].map((s) => (
           <div key={s.k} className="panel-flat px-3.5 py-3">

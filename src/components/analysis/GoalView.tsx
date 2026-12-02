@@ -112,11 +112,11 @@ export function GoalView() {
         id: 'goal',
         upper: goalRows.map((r) => r.net),
         lower: goalRows.map((r) => r.invested),
-        color: '#c8f05a',
+        color: 'var(--color-volt)',
         opacity: 0.14,
       },
-      { kind: 'line', id: 'cur', values: currentRows.map((r) => r.net), color: '#c9c5bc', width: 1.5, dash: '3 4', hover: true, endDot: true },
-      { kind: 'line', id: 'req', values: goalRows.map((r) => r.net), color: '#c8f05a', width: 2.25, glow: true, hover: true, endDot: true },
+      { kind: 'line', id: 'cur', values: currentRows.map((r) => r.net), color: 'var(--color-bone-dim)', width: 1.5, dash: '3 4', hover: true, endDot: true },
+      { kind: 'line', id: 'req', values: goalRows.map((r) => r.net), color: 'var(--color-volt)', width: 2.25, glow: true, hover: true, endDot: true },
     ],
     [goalRows, currentRows],
   );
@@ -300,14 +300,14 @@ export function GoalView() {
             layers={layers}
             xMax={params.years}
             height={230}
-            refLines={[{ value: target, label: `Objectif ${formatEuroCompact(target)}`, color: '#c8f05a' }]}
+            refLines={[{ value: target, label: `Objectif ${formatEuroCompact(target)}`, color: 'var(--color-volt)' }]}
             renderTooltip={(y) => (
               <div>
                 <p className="mb-1 text-[12px] font-medium text-bone">
                   Année {y} · {CURRENT_YEAR + y}
                 </p>
-                <TipRow color="#c8f05a" shape="line" label="Trajectoire objectif" value={formatEuro(goalRows[y]?.net ?? 0)} strong />
-                <TipRow color="#c9c5bc" shape="line" label="Trajectoire actuelle" value={formatEuro(currentRows[y]?.net ?? 0)} />
+                <TipRow color="var(--color-volt)" shape="line" label="Trajectoire objectif" value={formatEuro(goalRows[y]?.net ?? 0)} strong />
+                <TipRow color="var(--color-bone-dim)" shape="line" label="Trajectoire actuelle" value={formatEuro(currentRows[y]?.net ?? 0)} />
               </div>
             )}
             ariaLabel={`Trajectoire nécessaire pour atteindre ${formatEuro(target)}`}

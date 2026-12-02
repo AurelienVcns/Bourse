@@ -19,6 +19,21 @@ Prérequis : Node 20+ et un navigateur compatible WebGL 2. Sans WebGL, une visua
 
 ---
 
+## Organisation
+
+L’application s’organise autour de quatre questions, accessibles en haut de l’écran (ou avec les touches <kbd>1</kbd> à <kbd>4</kbd>) :
+
+| Vue        | Question                 | Contenu                                                     |
+| ---------- | ------------------------ | ----------------------------------------------------------- |
+| Projection | Combien j’aurai ?        | Scène 3D, cartes KPI, courbe boule de neige                 |
+| Comparer   | Quel scénario choisir ?  | Scénarios A/B superposés ou côte à côte, écarts, jalons     |
+| Objectif   | Combien épargner ?       | Calcul inversé, probabilité de réussite, application en un clic |
+| Détail     | Année par année          | Tableau filtrable et export CSV                             |
+
+Les paramètres restent à gauche, regroupés en trois onglets : **Épargne** (capital, versements, horizon), **Allocation** et **Avancé** (inflation, fiscalité, frais, retrait).
+
+**Thèmes** : clair par défaut, sombre en option (bouton lune/soleil, touche <kbd>T</kbd> ou palette ⌘K). La scène 3D reste un écran sombre dans les deux thèmes.
+
 ## Fonctionnalités
 
 ### Scène 3D (React Three Fiber)
@@ -114,7 +129,8 @@ Les paramètres, le scénario A, les profils nommés (24 maximum) et les préfé
 | <kbd>Espace</kbd>          | Lancer / mettre en pause le time-lapse               |
 | <kbd>E</kbd>               | Vue éclatée                                          |
 | <kbd>O</kbd>               | Orbite automatique                                   |
-| <kbd>1</kbd>–<kbd>4</kbd>  | Onglets Projection / Comparateur / Tableau / Objectif |
+| <kbd>1</kbd>–<kbd>4</kbd>  | Vues Projection / Comparer / Objectif / Détail       |
+| <kbd>T</kbd>               | Thème clair / sombre                                 |
 | <kbd>←</kbd> <kbd>→</kbd>  | Curseurs, graphiques (année par année), barre de lecture |
 | <kbd>⌘/Ctrl</kbd> + molette | Zoom de la scène 3D                                 |
 

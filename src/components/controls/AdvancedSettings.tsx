@@ -171,9 +171,9 @@ export function AdvancedSettings() {
           step={0.05}
           scale={feeScale}
           minor={60}
-          ticks={[0, 0.2, 1, 1.8, 3]}
+          ticks={[0.2, 1, 1.8, 3]}
           magnets={[0.2, 0.5, 1, 1.8]}
-          formatTick={(v) => (v === 0.2 ? 'ETF' : v === 1.8 ? 'Pilotée' : `${formatPercent(v, v % 1 === 0 ? 0 : 1)}`)}
+          formatTick={(v) => (v === 0.2 ? 'ETF 0,2 %' : v === 1.8 ? 'Pilotée' : `${formatPercent(v, v % 1 === 0 ? 0 : 1)}`)}
           formatValue={(v) => `${formatPercent(v, 2)} / an`}
           accent="var(--color-signal)"
         />
