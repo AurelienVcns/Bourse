@@ -47,16 +47,20 @@ export function Tip({
   side = 'bottom',
   className,
   kbd,
+  align = 'center',
 }: {
   label: ReactNode;
   children: ReactNode;
   side?: 'top' | 'bottom' | 'left' | 'right';
   className?: string;
   kbd?: string;
+  /** Horizontal anchoring for top / bottom tooltips — use 'end' next to a right edge. */
+  align?: 'start' | 'center' | 'end';
 }) {
+  const horizontal = { start: 'left-0', center: 'left-1/2 -translate-x-1/2', end: 'right-0' }[align];
   const pos = {
-    top: 'bottom-full left-1/2 mb-2 -translate-x-1/2',
-    bottom: 'top-full left-1/2 mt-2 -translate-x-1/2',
+    top: `bottom-full mb-2 ${horizontal}`,
+    bottom: `top-full mt-2 ${horizontal}`,
     left: 'right-full top-1/2 mr-2 -translate-y-1/2',
     right: 'left-full top-1/2 ml-2 -translate-y-1/2',
   }[side];

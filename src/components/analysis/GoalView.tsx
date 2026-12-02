@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { CalendarClock, Check, Coins, Crosshair, ShieldCheck, Target } from 'lucide-react';
 import { useDeferredValue, useMemo, type ReactNode } from 'react';
 import { LIMITS } from '../../lib/finance/defaults';
-import { simulate, snapshotAt, yearlyRows } from '../../lib/finance/engine';
+import { simulate, yearlyRows } from '../../lib/finance/engine';
 import { probabilityAtLeast, runMonteCarlo } from '../../lib/finance/montecarlo';
 import {
   requiredContributionForProbability,
@@ -190,6 +190,39 @@ export function GoalView() {
             </p>
           </div>
         </div>
+
+        <div className="panel-flat space-y-3 p-4">
+          <p className="text-[12px] leading-relaxed text-faint">
+            {reachedNow ? (
+              <span className="text-good">
+                Votre trajectoire actuelle dépasse déjà l’objectif : <span className="tnum font-mono">{formatEuro(final.net)}</span>.
+              </span>
+            ) : (
+              <>
+                Projection actuelle : <span className="tnum font-mono text-bone-dim">{formatEuro(final.net)}</span> · manque{' '}
+                <span className="tnum font-mono text-signal">{formatEuro(target - final.net)}</span>
+              </>
+            )}
+          </p>
+          {(prudent.kind === 'value' || monthly.kind === 'value') && (
+            <div className="flex flex-wrap gap-2">
+              {monthly.kind === 'value' && (
+                <button type="button" className="btn btn-volt" onClick={() => apply(monthly.value)}>
+                  <Check className="h-4 w-4" /> Appliquer {formatEuro(Math.min(LIMITS.monthlyContribution.max, monthly.value))}/mois
+                </button>
+              )}
+              {prudent.kind === 'value' && (
+                <button type="button" className="btn" onClick={() => apply(prudent.value)}>
+                  <ShieldCheck className="h-4 w-4" /> Effort prudent · {formatEuro(Math.min(LIMITS.monthlyContribution.max, prudent.value))}
+                </button>
+              )}
+            </div>
+          )}
+          <p className="border-t border-white/[0.06] pt-3 text-[11px] leading-relaxed text-ghost">
+            Calcul inverse par dichotomie sur le moteur complet (capitalisation, frais, fiscalité, inflation). Valeur finale vérifiée :{' '}
+            <span className="tnum">{formatEuro(goalRows[goalRows.length - 1]?.net ?? 0)}</span>.
+          </p>
+        </div>
       </div>
 
       <div className="space-y-4">
@@ -280,35 +313,6 @@ export function GoalView() {
             ariaLabel={`Trajectoire nécessaire pour atteindre ${formatEuro(target)}`}
           />
         </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[12px] text-faint">
-            {reachedNow ? (
-              <span className="text-good">Votre trajectoire actuelle dépasse déjà l’objectif ({formatEuro(final.net)}).</span>
-            ) : (
-              <>
-                Projection actuelle : <span className="tnum text-bone-dim">{formatEuro(final.net)}</span> · manque{' '}
-                <span className="tnum text-signal">{formatEuro(target - final.net)}</span>
-              </>
-            )}
-          </p>
-          <div className="flex gap-2">
-            {prudent.kind === 'value' && (
-              <button type="button" className="btn" onClick={() => apply(prudent.value)}>
-                <ShieldCheck className="h-4 w-4" /> Appliquer l’effort prudent
-              </button>
-            )}
-            {monthly.kind === 'value' && (
-              <button type="button" className="btn btn-volt" onClick={() => apply(monthly.value)}>
-                <Check className="h-4 w-4" /> Appliquer {formatEuro(Math.min(LIMITS.monthlyContribution.max, monthly.value))}/mois
-              </button>
-            )}
-          </div>
-        </div>
-        <p className="text-[11px] text-ghost">
-          Calcul inverse par dichotomie sur le moteur complet (capitalisation, frais, fiscalité, inflation). Valeur finale vérifiée :{' '}
-          {formatEuro(snapshotAt(simulate(goalParams), goalParams, goalParams.years).net)}.
-        </p>
       </div>
     </div>
   );

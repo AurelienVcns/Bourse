@@ -151,3 +151,13 @@ describe('parsing', () => {
     expect(parseLooseNumber('abc')).toBeNull();
   });
 });
+
+describe('annualised return', () => {
+  it('recovers the effective rate of a single-asset plan', async () => {
+    const { annualizedReturn } = await import('../engine');
+    const p = applyPatch(base, { monthlyContribution: 200, years: 15, allocation: { savings: { rate: 6 } } });
+    const r = annualizedReturn(simulate(p), p);
+    expect(r).not.toBeNull();
+    expect(r!).toBeCloseTo((Math.pow(1.005, 12) - 1) * 100, 3);
+  });
+});

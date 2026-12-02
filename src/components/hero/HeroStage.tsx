@@ -13,7 +13,7 @@ import { useDisplaySnapshot, useSimulation } from '../../state/simulation';
 import { useAppStore } from '../../state/store';
 import { Odometer } from '../ui/Odometer';
 import { Tip } from '../ui/primitives';
-import { PITCH, computeTowerLayout, footprintSide } from '../scene/towerLayout';
+import { PITCH, computeTowerLayout, footprintSide, heightForValue } from '../scene/towerLayout';
 import { TimelapseBar } from './TimelapseBar';
 
 const WealthScene = lazy(() => import('../scene/WealthScene').then((m) => ({ default: m.WealthScene })));
@@ -95,7 +95,10 @@ export function HeroStage() {
   );
   const side = footprintSide(finalVoxels);
   const layout = useMemo(() => computeTowerLayout(snap.classes, unit, side), [snap.classes, unit, side]);
-  const finalHeight = Math.ceil(finalVoxels / (side * side)) * PITCH;
+  const towerHeight = Math.ceil(finalVoxels / (side * side)) * PITCH;
+  // Frame the camera so the optimistic (P90) ring stays in view, within reason.
+  const p90Height = showCone ? heightForValue(sim.mc.p90[sim.mc.p90.length - 1] ?? 0, unit, side * side) : 0;
+  const finalHeight = Math.min(Math.max(towerHeight, p90Height * 0.95), towerHeight * 1.7);
 
   const volatility = useMemo(
     () => ({
@@ -129,8 +132,9 @@ export function HeroStage() {
   return (
     <section
       ref={stageRef}
+      id="stage"
       aria-label="Visualiseur 3D du patrimoine"
-      className="panel relative isolate min-h-[520px] overflow-hidden lg:min-h-[600px]"
+      className="panel relative isolate min-h-[520px] scroll-mt-24 overflow-hidden lg:min-h-[600px]"
     >
       {/* Ambient aurora behind the canvas edges */}
       <div aria-hidden className="pointer-events-none absolute -inset-1/4 -z-10 animate-aurora opacity-60 blur-3xl">
@@ -181,7 +185,7 @@ export function HeroStage() {
           {sim.params.valueMode === 'real' && <span className="eyebrow !text-sv">· € constants</span>}
         </div>
         <div className="mt-3 flex items-baseline gap-1 text-[44px] font-light leading-none tracking-[-0.035em] text-bone sm:text-[64px] xl:text-[76px]">
-          <Odometer value={snap.net} rollOnMount suffix="€" suffixClassName="ml-2 text-[0.5em] text-mute" />
+          <Odometer value={snap.net} live={playing} rollOnMount suffix="€" suffixClassName="ml-2 text-[0.5em] text-mute" />
         </div>
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-mute">
           <span>
@@ -200,7 +204,7 @@ export function HeroStage() {
       </div>
 
       {/* Camera controls */}
-      <div className="absolute right-4 top-4 flex flex-col gap-1.5 sm:right-5 sm:top-5">
+      <div className="absolute right-4 top-4 z-40 flex flex-col gap-1.5 sm:right-5 sm:top-5">
         <Tip label="Vue éclatée" kbd="E" side="left">
           <button
             type="button"
@@ -243,8 +247,15 @@ export function HeroStage() {
         </Tip>
       </div>
 
-      {/* Strata legend */}
-      <div className="pointer-events-none absolute bottom-[86px] left-5 right-5 flex flex-wrap items-end justify-between gap-4 sm:left-7">
+      {/* Strata legend + voxel key (kept in the left column, clear of the tower) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 left-0 hidden h-[320px] w-[460px] max-w-full sm:block bg-[radial-gradient(ellipse_at_bottom_left,rgb(7_8_11/0.82)_0%,rgb(7_8_11/0.5)_38%,transparent_70%)]"
+      />
+      <div className={cn(
+          'pointer-events-none absolute bottom-[86px] left-5 z-40 hidden space-y-3 transition-opacity duration-500 sm:left-7 sm:block',
+          exploded && 'opacity-0',
+        )}>
         <ul className="space-y-1.5">
           {[...STRATA_ORDER].reverse().map((k) => {
             const v = snap.classes[k].value;
@@ -259,8 +270,8 @@ export function HeroStage() {
             );
           })}
         </ul>
-        <div className="hidden flex-col items-end gap-1.5 text-[11px] text-faint md:flex">
-          <span className="flex items-center gap-3">
+        <div className="hidden space-y-1.5 border-t border-white/[0.06] pt-2.5 text-[11px] text-faint md:block">
+          <p className="flex items-center gap-3">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-[2px] bg-bone/50" /> versé
             </span>
@@ -270,14 +281,14 @@ export function HeroStage() {
             <span className="flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-[2px] bg-signal" /> perte
             </span>
-          </span>
-          <span className="tnum font-mono">1 cube = {formatEuro(unit)}</span>
-          <span className="hidden lg:inline">Glisser pour pivoter · ⌘/Ctrl + molette pour zoomer</span>
+            <span className="tnum font-mono text-mute">1 cube = {formatEuro(unit)}</span>
+          </p>
+          <p className="hidden text-ghost lg:block">Glisser pour pivoter · ⌘/Ctrl + molette pour zoomer</p>
         </div>
       </div>
 
       {/* Transport */}
-      <div className="absolute inset-x-4 bottom-4 sm:inset-x-5">
+      <div className="absolute inset-x-4 bottom-4 z-40 sm:inset-x-5">
         <TimelapseBar />
       </div>
 

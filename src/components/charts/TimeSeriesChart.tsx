@@ -205,17 +205,20 @@ export function TimeSeriesChart({
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <line x1={pad.left} x2={width - pad.right} y1={y(t)} y2={y(t)} stroke="var(--hairline)" strokeWidth={1} />
-                  <text
-                    x={pad.left - 10}
-                    y={y(t)}
-                    dy="0.32em"
-                    textAnchor="end"
-                    className="tnum fill-faint font-mono"
-                    fontSize={compact ? 9.5 : 10.5}
-                  >
-                    {formatEuroCompact(t)}
-                  </text>
+                  {/* While the domain morphs, ticks outside the plot fade instead of spilling over the UI above. */}
+                  <g style={{ opacity: y(t) >= pad.top - 1 && y(t) <= height - pad.bottom + 1 ? 1 : 0, transition: 'opacity 160ms' }}>
+                    <line x1={pad.left} x2={width - pad.right} y1={y(t)} y2={y(t)} stroke="var(--hairline)" strokeWidth={1} />
+                    <text
+                      x={pad.left - 10}
+                      y={y(t)}
+                      dy="0.32em"
+                      textAnchor="end"
+                      className="tnum fill-faint font-mono"
+                      fontSize={compact ? 9.5 : 10.5}
+                    >
+                      {formatEuroCompact(t)}
+                    </text>
+                  </g>
                 </motion.g>
               ))}
             </AnimatePresence>

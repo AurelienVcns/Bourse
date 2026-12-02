@@ -214,7 +214,7 @@ export function TopBar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="#top" className="flex items-center gap-3" aria-label="WEALTH LAB — accueil">
+        <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="WEALTH LAB — accueil">
           <LogoMark className="h-8 w-8" />
           <span className="flex items-baseline gap-1.5">
             <span className="text-[14px] font-semibold tracking-[0.22em] text-bone">WEALTH</span>
@@ -223,28 +223,28 @@ export function TopBar() {
           <span className="hidden h-4 w-px bg-white/10 lg:block" />
           <span className="hidden text-[12px] text-faint lg:block">Laboratoire de simulation patrimoniale</span>
         </a>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <SaveIndicator />
           <button
             type="button"
             onClick={() => openPalette(true)}
-            className="btn group !pr-2 text-mute"
+            className="btn group max-sm:!w-[34px] max-sm:!px-0 sm:!pr-2 text-mute"
             aria-label="Ouvrir la palette de commandes"
           >
             <Command className="h-4 w-4" />
             <span className="hidden text-[12.5px] text-faint group-hover:text-bone md:inline">Commandes & scénarios</span>
-            <span className="flex items-center gap-0.5">
+            <span className="hidden items-center gap-0.5 sm:flex">
               <span className="kbd">{isMac ? '⌘' : 'Ctrl'}</span>
               <span className="kbd">K</span>
             </span>
           </button>
           <ProfilesMenu />
-          <Tip label="Exporter (JSON)">
+          <Tip label="Exporter (JSON)" align="end">
             <button type="button" className="icon-btn" aria-label="Exporter la simulation en JSON" onClick={exportJson}>
               <ArrowDownToLine className="h-4 w-4" />
             </button>
           </Tip>
-          <Tip label="Importer (JSON)">
+          <Tip label="Importer (JSON)" align="end">
             <button type="button" className="icon-btn" aria-label="Importer une simulation JSON" onClick={importJson}>
               <ArrowUpFromLine className="h-4 w-4" />
             </button>

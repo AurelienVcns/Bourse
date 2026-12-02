@@ -16,6 +16,7 @@ import {
   Points,
   PointsMaterial,
   ShaderMaterial,
+  Vector3,
 } from 'three';
 import { formatEuroCompact } from '../../lib/format';
 import { damp } from '../../lib/math';
@@ -221,8 +222,10 @@ export function ProbabilityHalo({ p10, p50, p90, h10, h50, h90, width, visible }
     [],
   );
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const labelFade = useRef([0, 0, 0]);
+  const probe = useMemo(() => new Vector3(), []);
 
-  useFrame((_, delta) => {
+  useFrame(({ camera, size }, delta) => {
     const k = damp(7, delta);
     const a = anim.current;
     a.h10 += (h10 - a.h10) * k;
@@ -241,8 +244,21 @@ export function ProbabilityHalo({ p10, p50, p90, h10, h50, h90, width, visible }
     mats.forEach((m, i) => {
       m.opacity = (i === 1 ? 0.75 : 0.55) * f;
     });
-    labelRefs.current.forEach((el) => {
-      if (el) el.style.opacity = String(f);
+    // Label declutter, in screen space: the median always wins; P10 / P90 only show when
+    // they are far enough from it, and every label steps aside from the bottom band of the
+    // hero where the time-lapse bar and legends live.
+    const screenY = heights.map((h) => {
+      probe.set(a.w * 0.5, h, a.w * 0.5).project(camera);
+      return ((1 - probe.y) / 2) * size.height;
+    });
+    const floorBand = size.height - Math.min(170, size.height * 0.3);
+    const minGap = 17;
+    labelRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const clearOfMedian = i === 1 || Math.abs(screenY[i] - screenY[1]) > minGap;
+      const show = clearOfMedian && screenY[i] < floorBand && screenY[i] > 24;
+      labelFade.current[i] += ((show ? 1 : 0) - labelFade.current[i]) * damp(10, delta);
+      el.style.opacity = String(f * labelFade.current[i]);
     });
     const p = prism.current;
     if (p) {

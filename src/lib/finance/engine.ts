@@ -321,3 +321,34 @@ export function portfolioReturn(p: SimulationParams): number {
     w.bonds * p.allocation.bonds.rate
   );
 }
+
+/**
+ * Money-weighted annualised return (IRR) of the plan: the constant yearly rate that turns
+ * every contribution, at its own date, into the final net value. In constant-euro mode the
+ * result is a real return (inflation removed).
+ */
+export function annualizedReturn(res: SimulationResult, p: SimulationParams, t: number = res.years): number | null {
+  const months = Math.min(res.months, Math.round(t * 12));
+  if (months <= 0) return null;
+  const fvNominal = snapshotAt(res, { ...p, valueMode: 'nominal' }, months / 12).net;
+  let paid = 0;
+  for (let m = 0; m <= months; m++) paid += res.contrib[m];
+  if (paid <= 0 || fvNominal <= 0) return null;
+  // Contribution m (m ≥ 1) is paid at the start of month m, i.e. it compounds for (months - m + 1) months.
+  const fv = (r: number) => {
+    let acc = res.contrib[0] * Math.pow(1 + r, months);
+    for (let m = 1; m <= months; m++) acc += res.contrib[m] * Math.pow(1 + r, months - m + 1);
+    return acc;
+  };
+  let lo = -0.08;
+  let hi = 0.08;
+  if (fv(lo) > fvNominal || fv(hi) < fvNominal) return null;
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+    if (fv(mid) < fvNominal) lo = mid;
+    else hi = mid;
+  }
+  const yearly = Math.pow(1 + (lo + hi) / 2, 12) - 1;
+  const real = p.valueMode === 'real' ? (1 + yearly) / (1 + p.inflation / 100) - 1 : yearly;
+  return real * 100;
+}

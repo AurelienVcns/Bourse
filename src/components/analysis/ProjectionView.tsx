@@ -60,8 +60,8 @@ export function ProjectionView() {
     const invested = rows.map((r) => r.invested);
     const out: ChartLayer[] = [];
     if (show.cone) {
-      out.push({ kind: 'area', id: 'c90', upper: Array.from(mc.p90), lower: Array.from(mc.p10), color: C.cone, opacity: 0.075, flat: true });
-      out.push({ kind: 'area', id: 'c75', upper: Array.from(mc.p75), lower: Array.from(mc.p25), color: C.cone, opacity: 0.1, flat: true });
+      out.push({ kind: 'area', id: 'c90', upper: Array.from(mc.p90), lower: Array.from(mc.p10), color: C.cone, opacity: 0.045, flat: true });
+      out.push({ kind: 'area', id: 'c75', upper: Array.from(mc.p75), lower: Array.from(mc.p25), color: C.cone, opacity: 0.06, flat: true });
     }
     if (show.invested) out.push({ kind: 'area', id: 'inv', upper: invested, color: C.invested, opacity: 0.16 });
     if (show.gains)
@@ -71,7 +71,7 @@ export function ProjectionView() {
         upper: net.map((v, i) => Math.max(v, invested[i])),
         lower: invested,
         color: C.gains,
-        opacity: 0.34,
+        opacity: 0.26,
       });
     out.push({
       kind: 'area',
@@ -83,6 +83,10 @@ export function ProjectionView() {
       flat: true,
     });
     if (show.tax) out.push({ kind: 'area', id: 'tax', upper: rows.map((r) => r.gross), lower: net, color: C.tax, opacity: 0.3, flat: true });
+    if (show.cone) {
+      out.push({ kind: 'line', id: 'p90', values: Array.from(mc.p90), color: C.cone, width: 1, opacity: 0.45 });
+      out.push({ kind: 'line', id: 'p10', values: Array.from(mc.p10), color: C.cone, width: 1, opacity: 0.45 });
+    }
     if (show.cone) out.push({ kind: 'line', id: 'p50', values: Array.from(mc.p50), color: C.cone, width: 1.25, dash: '4 4', opacity: 0.85, hover: true });
     if (show.invested) out.push({ kind: 'line', id: 'invL', values: invested, color: C.invested, width: 1.25, opacity: 0.7, hover: true });
     if (show.noFees) out.push({ kind: 'line', id: 'nofee', values: noFees, color: C.noFees, width: 1.25, dash: '2 4', opacity: 0.6 });

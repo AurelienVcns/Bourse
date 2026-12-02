@@ -30,8 +30,8 @@ export function TimelapseBar() {
   };
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-ink-950/70 p-2 pr-3 shadow-[inset_0_0_0_1px_var(--hairline-strong),0_20px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl">
-      <Tip label={playing ? 'Pause' : 'Lancer le time-lapse'} kbd="Espace" side="top">
+    <div className="flex items-center gap-2 rounded-2xl bg-ink-950/70 p-2 pr-2.5 sm:gap-3 sm:pr-3 shadow-[inset_0_0_0_1px_var(--hairline-strong),0_20px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl">
+      <Tip label={playing ? 'Pause' : 'Lancer le time-lapse'} kbd="Espace" side="top" align="start">
         <motion.button
           type="button"
           whileTap={{ scale: 0.9 }}
@@ -48,7 +48,7 @@ export function TimelapseBar() {
         <span className="tnum mt-1 font-mono text-[13px] text-bone">
           An {formatNumber(yearsShown)}
           <span className="text-faint">/{horizon}</span>
-          <span className="ml-1.5 text-[11px] text-mute">{CURRENT_YEAR + yearsShown}</span>
+          <span className="ml-1.5 hidden text-[11px] text-mute min-[400px]:inline">{CURRENT_YEAR + yearsShown}</span>
         </span>
       </div>
 
@@ -79,7 +79,7 @@ export function TimelapseBar() {
           setScrubbing(false);
           if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
         }}
-        className="relative mx-1 h-9 min-w-[120px] flex-1 cursor-pointer touch-none outline-none"
+        className="relative mx-1 h-9 min-w-[72px] flex-1 cursor-pointer touch-none outline-none"
       >
         <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-white/[0.08]" />
         <div
@@ -130,7 +130,7 @@ export function TimelapseBar() {
           </button>
         ))}
       </div>
-      <Tip label={live ? 'Rejouer depuis l’an 0' : 'Revenir au direct'} side="top">
+      <Tip label={live ? 'Rejouer depuis l’an 0' : 'Revenir au direct'} side="top" align="end" className="shrink-0">
         <button
           type="button"
           className="icon-btn !h-8 !w-8"

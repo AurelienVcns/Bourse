@@ -2,16 +2,19 @@ import { motion } from 'framer-motion';
 import { Activity, Banknote, Gem, Minus, Plus, Sprout, Waypoints } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
 import { LIMITS } from '../../lib/finance/defaults';
+import { annualizedReturn } from '../../lib/finance/engine';
 import { bandAt } from '../../lib/finance/montecarlo';
 import {
   CURRENT_YEAR,
   formatEuro,
   formatEuroCompact,
+  formatNumber,
   formatPercent,
   formatSignedEuro,
   formatSignedPercent,
 } from '../../lib/format';
 import { clamp, cn } from '../../lib/math';
+import { usePlayback } from '../../state/playback';
 import { useDisplaySnapshot, useDisplayTime, useSimulation } from '../../state/simulation';
 import { useAppStore } from '../../state/store';
 import { Sparkline } from '../charts/Sparkline';
@@ -21,7 +24,7 @@ import { SpotlightCard } from '../ui/SpotlightCard';
 function CardHeader({ icon, title, right }: { icon: ReactNode; title: string; right?: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-3">
-      <p className="eyebrow flex items-center gap-2 !text-mute">
+      <p className="eyebrow flex min-w-0 items-center gap-2 whitespace-nowrap !text-mute">
         <span className="grid h-6 w-6 place-items-center rounded-lg bg-white/[0.05] text-bone-dim shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors group-hover/spot:bg-volt group-hover/spot:text-ink-950">
           {icon}
         </span>
@@ -52,11 +55,16 @@ function Appear({ children, delay, className }: { children: ReactNode; delay: nu
 /* 1 ─ Final wealth ───────────────────────────────────────────────────────── */
 
 export function FinalWealthCard({ className, delay = 0 }: { className?: string; delay?: number }) {
-  const { rows, scenarioA, params } = useSimulation();
+  const { rows, scenarioA, params, result } = useSimulation();
   const snap = useDisplaySnapshot();
+  const playing = usePlayback((st) => st.playing);
   const net = useMemo(() => rows.map((r) => r.net), [rows]);
   const aFinal = scenarioA?.final.net;
   const delta = aFinal !== undefined && snap.live ? snap.net - aFinal : null;
+  const irrYear = Math.max(1, Math.floor(snap.t + 1e-6));
+  const irr = useMemo(() => annualizedReturn(result, params, irrYear), [result, params, irrYear]);
+  const inflationFactor = Math.pow(1 + params.inflation / 100, snap.t);
+  const other = params.valueMode === 'real' ? snap.net * inflationFactor : snap.net / inflationFactor;
 
   return (
     <Appear delay={delay} className={className}>
@@ -68,7 +76,7 @@ export function FinalWealthCard({ className, delay = 0 }: { className?: string; 
             delta !== null ? (
               <span
                 className={cn(
-                  'tnum rounded-full px-2 py-0.5 font-mono text-[10.5px] shadow-[inset_0_0_0_1px_var(--hairline)]',
+                  'tnum shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] shadow-[inset_0_0_0_1px_var(--hairline)]',
                   delta >= 0 ? 'bg-good/10 text-good' : 'bg-signal/10 text-signal',
                 )}
                 title="Écart avec le scénario A"
@@ -79,8 +87,20 @@ export function FinalWealthCard({ className, delay = 0 }: { className?: string; 
           }
         />
         <div className="mt-4 text-[38px] font-light leading-none tracking-[-0.03em] text-bone">
-          <Odometer value={snap.net} suffix="€" suffixClassName="ml-1.5 text-[0.55em] text-mute" />
+          <Odometer value={snap.net} live={playing} suffix="€" suffixClassName="ml-1.5 text-[0.55em] text-mute" />
         </div>
+        <dl className="mt-5 grid grid-cols-2 gap-2 text-[11.5px]">
+          <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
+            <dt className="text-faint">Rendement net annualisé</dt>
+            <dd className="tnum mt-0.5 font-mono text-[13px] text-bone">
+              {irr === null ? '—' : <Odometer value={irr} live={playing} decimals={2} suffix={"\u00a0%"} />}
+            </dd>
+          </div>
+          <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
+            <dt className="text-faint">{params.valueMode === 'real' ? 'En euros courants' : 'En euros d’aujourd’hui'}</dt>
+            <dd className="tnum mt-0.5 font-mono text-[13px] text-bone">{formatEuroCompact(other)}</dd>
+          </div>
+        </dl>
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <div className="space-y-1 text-[11.5px] text-faint">
             {params.taxMode !== 'gross' ? (
@@ -106,27 +126,40 @@ export function FinalWealthCard({ className, delay = 0 }: { className?: string; 
 export function GainsCard({ className, delay = 0 }: { className?: string; delay?: number }) {
   const { rows } = useSimulation();
   const snap = useDisplaySnapshot();
+  const playing = usePlayback((st) => st.playing);
   const gainsSeries = useMemo(() => rows.map((r) => Math.max(0, r.net - r.invested)), [rows]);
   const investedSeries = useMemo(() => rows.map((r) => r.invested), [rows]);
   const gains = snap.net - snap.invested;
   const multiple = snap.invested > 0 ? snap.net / snap.invested : 0;
   const total = Math.max(1, snap.invested + Math.max(0, gains));
   const investedShare = (snap.invested / total) * 100;
+  const yearIdx = Math.min(rows.length - 1, Math.max(1, Math.ceil(snap.t - 1e-6)));
+  const interestThisYear = rows[yearIdx]?.interestYear ?? 0;
 
   return (
     <Appear delay={delay} className={className}>
       <SpotlightCard className="flex h-full flex-col p-5" glow="rgb(243 181 74 / 0.08)">
         <CardHeader
           icon={<Sprout className="h-3.5 w-3.5" />}
-          title="Plus-value totale générée"
+          title="Plus-value générée"
           right={
             <span className="tnum rounded-full bg-gold/15 px-2 py-0.5 font-mono text-[12px] text-gold-bright shadow-[inset_0_0_0_1px_rgb(211_142_34/0.3)]">
-              <Odometer value={multiple} decimals={1} prefix="×" />
+              <Odometer value={multiple} live={playing} decimals={1} prefix="×" />
             </span>
           }
         />
         <div className={cn('mt-4 text-[38px] font-light leading-none tracking-[-0.03em]', gains >= 0 ? 'text-bone' : 'text-signal')}>
-          <Odometer value={gains} signed suffix="€" suffixClassName="ml-1.5 text-[0.55em] text-mute" />
+          <Odometer value={gains} live={playing} signed suffix="€" suffixClassName="ml-1.5 text-[0.55em] text-mute" />
+        </div>
+        <div className="mt-5 rounded-lg bg-gold/[0.06] px-3 py-2.5 shadow-[inset_0_0_0_1px_rgb(211_142_34/0.18)]">
+          <p className="text-[11.5px] text-faint">Rythme des intérêts, année {yearIdx}</p>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-bone">
+            <span className="tnum font-mono text-[15px] text-gold-bright">
+              {interestThisYear >= 0 ? '+' : '−'}
+              {formatNumber(Math.abs(interestThisYear) / 365)} €
+            </span>
+            <span className="text-[11.5px] text-faint">par jour · {formatEuroCompact(interestThisYear / 12)}/mois, sans lever le petit doigt</span>
+          </p>
         </div>
         <div className="mt-auto space-y-2.5 pt-4">
           <div className="flex h-2 w-full gap-[2px]" aria-hidden>
@@ -187,7 +220,7 @@ export function TippingCard({ className, delay = 0 }: { className?: string; dela
   } else {
     headline = (
       <span className="flex items-baseline gap-2">
-        <Odometer value={tipping.year} prefix="An " />
+        <Odometer value={tipping.year} prefix={"An\u00a0"} />
         <span className="tnum text-[0.42em] font-normal text-mute">{CURRENT_YEAR + tipping.year}</span>
       </span>
     );
@@ -253,6 +286,7 @@ export function TippingCard({ className, delay = 0 }: { className?: string; dela
 export function IncomeCard({ className, delay = 0 }: { className?: string; delay?: number }) {
   const { rows, params } = useSimulation();
   const snap = useDisplaySnapshot();
+  const playing = usePlayback((st) => st.playing);
   const setParam = useAppStore((s) => s.setParam);
   const rate = useAppStore((s) => s.params.withdrawalRate);
   const income = useMemo(() => rows.map((r) => r.income), [rows]);
@@ -264,7 +298,7 @@ export function IncomeCard({ className, delay = 0 }: { className?: string; delay
       <SpotlightCard className="flex h-full flex-col p-5">
         <CardHeader icon={<Banknote className="h-3.5 w-3.5" />} title="Rente mensuelle" />
         <div className="mt-4 text-[34px] font-light leading-none tracking-[-0.03em] text-bone">
-          <Odometer value={snap.income} suffix="€" suffixClassName="ml-1 text-[0.5em] text-mute" />
+          <Odometer value={snap.income} live={playing} suffix="€" suffixClassName="ml-1 text-[0.5em] text-mute" />
           <span className="ml-1 text-[13px] text-faint">/mois</span>
         </div>
         <p className="tnum mt-2 text-[11.5px] text-faint">soit {formatEuro(snap.income * 12)} par an</p>
@@ -315,7 +349,7 @@ export function ConeCard({ className, delay = 0 }: { className?: string; delay?:
         <CardHeader
           icon={<Activity className="h-3.5 w-3.5" />}
           title="Cône de probabilités"
-          right={<span className="tnum font-mono text-[10.5px] text-faint">{mc.paths} trajectoires</span>}
+          right={<span className="tnum shrink-0 whitespace-nowrap font-mono text-[10.5px] text-faint">{mc.paths} tirages</span>}
         />
         {deterministic ? (
           <p className="mt-4 text-[12.5px] leading-relaxed text-faint">

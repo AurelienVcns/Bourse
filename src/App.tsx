@@ -6,6 +6,7 @@ import { HeroStage } from './components/hero/HeroStage';
 import { ConeCard, FinalWealthCard, GainsCard, IncomeCard, TippingCard } from './components/kpi/KpiCards';
 import { Backdrop } from './components/layout/Backdrop';
 import { Methodology } from './components/layout/Methodology';
+import { ResultDock } from './components/layout/ResultDock';
 import { TopBar } from './components/layout/TopBar';
 import { Toaster } from './components/ui/primitives';
 import { useHotkeys } from './hooks/useHotkeys';
@@ -25,18 +26,19 @@ function Lab() {
       <TimelapseDriver />
       <Backdrop />
       <TopBar />
-      <main id="top" className="mx-auto max-w-[1680px] px-4 pb-6 pt-2 sm:px-6">
+      <main id="top" className="mx-auto max-w-[1680px] px-4 pb-28 pt-2 sm:px-6 xl:pb-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="grid gap-4 xl:grid-cols-[372px_minmax(0,1fr)] 2xl:grid-cols-[392px_minmax(0,1fr)]"
         >
-          <div className="xl:sticky xl:top-[76px] xl:max-h-[calc(100dvh-88px)] xl:self-start xl:overflow-y-auto xl:overscroll-contain xl:rounded-[22px] [scrollbar-width:none]">
+          {/* Below xl the 3D stage and KPIs lead, then the controls, then the analysis. */}
+          <div id="controls" className="order-2 xl:sticky xl:top-[76px] xl:order-none xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:max-h-[calc(100dvh-88px)] xl:self-start xl:overflow-y-auto xl:overscroll-contain xl:rounded-[22px] [scrollbar-width:none]">
             <ControlPanel />
           </div>
 
-          <div className="@container/main min-w-0 space-y-4">
+          <div className="@container/main order-1 min-w-0 xl:order-none xl:col-start-2 xl:row-start-1">
             <div className="grid grid-cols-12 gap-4">
               <div className="col-span-12 @4xl/main:col-span-8 @4xl/main:row-span-2">
                 <HeroStage />
@@ -47,11 +49,15 @@ function Lab() {
               <IncomeCard className="col-span-12 @xl/main:col-span-6 @4xl/main:col-span-3" delay={0.36} />
               <ConeCard className="col-span-12 @4xl/main:col-span-4" delay={0.43} />
             </div>
+          </div>
+
+          <div className="order-3 min-w-0 xl:order-none xl:col-start-2 xl:row-start-2">
             <AnalysisPanel />
           </div>
         </motion.div>
       </main>
       <Methodology />
+      <ResultDock />
       <CommandPalette />
       <Toaster />
     </>

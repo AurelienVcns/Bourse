@@ -31,7 +31,7 @@ interface Palette {
 
 function buildPalette(): Palette {
   const contrib = STRATA_ORDER.map((k) => new Color(ASSET_META[k].color));
-  const gain = STRATA_ORDER.map((k) => new Color(ASSET_META[k].glow).lerp(GOLD, 0.62));
+  const gain = STRATA_ORDER.map((k) => new Color(ASSET_META[k].glow).lerp(GOLD, 0.82));
   return { contrib, gain };
 }
 
@@ -59,7 +59,7 @@ export function VoxelTower({ layout, volatility, exploded, reducedMotion }: Voxe
     glowAttr.setUsage(DynamicDrawUsage);
     geometry.setAttribute('aGlow', glowAttr);
 
-    const glowUniform = { value: 1.9 };
+    const glowUniform = { value: 0.6 };
     const material = new MeshStandardMaterial({ roughness: 0.42, metalness: 0.18, envMapIntensity: 0.6 });
     material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
       shader.uniforms.uGlow = glowUniform;
@@ -238,7 +238,7 @@ export function VoxelTower({ layout, volatility, exploded, reducedMotion }: Voxe
     mesh.instanceColor!.needsUpdate = true;
     glowAttr.needsUpdate = true;
     // Soft global "heartbeat" of the compound-interest glow.
-    glowUniform.value = reducedMotion ? 1.9 : 1.75 + Math.sin(time * 1.3) * 0.25;
+    glowUniform.value = reducedMotion ? 0.6 : 0.58 + Math.sin(time * 1.3) * 0.09;
   });
 
   return <primitive object={mesh} />;
