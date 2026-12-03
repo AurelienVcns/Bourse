@@ -86,7 +86,7 @@ export function TableView() {
         </div>
       </div>
 
-      <div className="scroll-area max-h-[520px] rounded-xl shadow-[inset_0_0_0_1px_var(--hairline)]">
+      <div className="scroll-area max-h-[520px] rounded-xl">
         <table className="tnum w-full min-w-[860px] border-separate border-spacing-0 text-[12px]">
           <thead className="sticky top-0 z-10 bg-ink-800/95 backdrop-blur">
             <tr className="text-left text-[11px] text-faint">

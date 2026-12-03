@@ -284,7 +284,7 @@ export function PrecisionSlider({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.94 }}
                 transition={{ type: 'spring', stiffness: 520, damping: 32 }}
-                className="tnum absolute bottom-[46px] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-bone px-2 py-[3px] font-mono text-[11px] font-medium text-ink-950 shadow-[0_8px_24px_rgb(0_0_0/0.5)]"
+                className="tnum absolute bottom-[46px] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-bone px-2 py-[3px] font-mono text-[11px] font-medium text-ink-950 shadow-[var(--popover-shadow)]"
               >
                 {formatValue(value)}
                 {snapped !== null && <span className="ml-1 text-[9px] uppercase tracking-wider opacity-60">aimanté</span>}

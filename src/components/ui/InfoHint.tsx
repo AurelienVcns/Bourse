@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Info, X } from 'lucide-react';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HINTS, type HintKey } from '../../content/hints';
@@ -77,12 +77,12 @@ export function InfoHint({ id, className, label }: { id: HintKey; className?: st
           setOpen((o) => !o);
         }}
         className={cn(
-          'inline-grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full font-sans text-[10.5px] font-semibold normal-case leading-none tracking-normal transition-colors',
-          open ? 'bg-volt text-on-volt' : 'bg-white/[0.06] text-mute shadow-[inset_0_0_0_1px_var(--hairline-strong)] hover:bg-volt/15 hover:text-volt',
+          'inline-grid h-4 w-4 shrink-0 place-items-center rounded-full normal-case leading-none tracking-normal transition-colors',
+          open ? 'text-volt' : 'text-ghost hover:text-volt',
           className,
         )}
       >
-        ?
+        <Info className="h-[15px] w-[15px]" strokeWidth={2} />
       </button>
       {createPortal(
         <AnimatePresence>
@@ -97,7 +97,7 @@ export function InfoHint({ id, className, label }: { id: HintKey; className?: st
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.16 }}
               style={{ left: pos?.left ?? -9999, top: pos?.top ?? 0, width: Math.min(WIDTH, window.innerWidth - 24) }}
-              className="fixed z-[80] rounded-2xl bg-ink-800 p-4 text-left font-sans normal-case tracking-normal shadow-[var(--popover-shadow),inset_0_0_0_1px_var(--hairline-strong)]"
+              className="fixed z-[80] rounded-2xl bg-ink-800 p-4.5 text-left font-sans normal-case tracking-normal shadow-[var(--popover-shadow),inset_0_0_0_1px_var(--hairline-strong)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="text-[13.5px] font-semibold leading-snug text-bone">{hint.title}</p>
@@ -116,7 +116,7 @@ export function InfoHint({ id, className, label }: { id: HintKey; className?: st
                 ))}
               </div>
               {'tip' in hint && hint.tip && (
-                <p className="mt-3 rounded-xl bg-volt/[0.08] px-3 py-2 text-[12px] leading-relaxed text-bone-dim shadow-[inset_0_0_0_1px_rgb(var(--tint)/0.04)]">
+                <p className="mt-3 rounded-xl bg-volt/[0.08] px-3 py-2 text-[12px] leading-relaxed text-bone-dim ">
                   {hint.tip}
                 </p>
               )}

@@ -63,7 +63,7 @@ function ScenarioCard({ tag, color, label, p, final }: { tag: string; color: str
         </span>
         <span className="tnum shrink-0 font-mono text-[11px] text-faint">{p.years} ans</span>
       </div>
-      <p className="tnum mt-3 text-[26px] font-light tracking-tight text-bone">{formatEuro(final.net)}</p>
+      <p className="tnum mt-3 text-[26px] font-semibold tracking-tight text-bone">{formatEuro(final.net)}</p>
       <div className="mt-3 space-y-2">
         <MiniAllocation p={p} />
         <dl className="tnum grid grid-cols-3 gap-2 font-mono text-[10.5px]">
@@ -92,7 +92,7 @@ function EmptyState() {
   return (
     <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
       <div className="panel-flat flex flex-col justify-center p-6">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-sv/15 text-sv shadow-[inset_0_0_0_1px_rgb(55_172_217/0.3)]">
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-sv/15 text-sv">
           <Snowflake className="h-5 w-5" />
         </span>
         <h3 className="mt-4 font-serif text-[28px] leading-tight text-bone">
@@ -205,7 +205,7 @@ export function CompareView() {
         <ScenarioCard tag="A" color={COLOR_A} label={scenarioA.label} p={scenarioA.params} final={scenarioA.final} />
         <div className="flex flex-col items-center justify-center gap-1 px-4 py-2 text-center">
           <span className="eyebrow">Écart final</span>
-          <span className={cn('text-[30px] font-light leading-none tracking-tight', positive ? 'text-good' : 'text-signal')}>
+          <span className={cn('text-[30px] font-semibold leading-none tracking-tight', positive ? 'text-good' : 'text-signal')}>
             <Odometer value={delta} signed suffix="€" suffixClassName="ml-1 text-[0.55em]" />
           </span>
           <span

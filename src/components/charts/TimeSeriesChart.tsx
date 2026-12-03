@@ -451,7 +451,7 @@ export function TimeSeriesChart({
             animate={{ opacity: 1, scale: 1, x: tipLeft, y: pad.top }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 520, damping: 38, opacity: { duration: 0.15 } }}
-            className="pointer-events-none absolute left-0 top-0 z-20 min-w-[220px] rounded-xl bg-ink-750/95 p-3 shadow-[0_24px_50px_-12px_rgb(0_0_0/0.8),inset_0_0_0_1px_var(--hairline-strong)] backdrop-blur-xl"
+            className="pointer-events-none absolute left-0 top-0 z-20 min-w-[220px] rounded-xl bg-ink-750/95 p-3 shadow-[var(--popover-shadow),inset_0_0_0_1px_var(--hairline)] backdrop-blur-xl"
           >
             {renderTooltip(hover)}
           </motion.div>

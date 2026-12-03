@@ -184,7 +184,7 @@ function Lights({ light }: { light: boolean }) {
   return (
     <>
       <ambientLight intensity={light ? 0.32 : 0.2} />
-      <hemisphereLight args={light ? ['#ffffff', '#b8c0cc', 0.62] : ['#dfe9ff', '#1a1208', 0.38]} />
+      <hemisphereLight args={light ? ['#ffffff', '#b8c0cc', 0.62] : ['#e6ebff', '#14161b', 0.45]} />
       <directionalLight
         position={[5, 9, 4]}
         intensity={light ? 1.5 : 1.55}
@@ -200,7 +200,7 @@ function Lights({ light }: { light: boolean }) {
         shadow-bias={-0.0004}
       />
       <directionalLight position={[-6, 4, -5]} intensity={light ? 0.6 : 0.9} color="#7fc9ff" />
-      {!light && <pointLight position={[0, 1.2, 3.5]} intensity={3.5} distance={9} color="#c8f05a" />}
+      {!light && <pointLight position={[0, 1.2, 3.5]} intensity={3.5} distance={9} color="#6f87ff" />}
     </>
   );
 }
@@ -220,7 +220,7 @@ export function WealthScene({
   theme = 'dark',
 }: SceneProps) {
   const light = theme === 'light';
-  const clear = light ? '#eef1f5' : '#07080b';
+  const clear = light ? '#ffffff' : '#15171c';
   const frameHeight = Math.max(finalHeight, layout.height, 1.2);
   const explodedHeight = layout.strata.reduce((acc, s) => Math.max(acc, s.base + s.height), 0);
   const focusY = exploded ? explodedHeight * 0.45 : frameHeight * 0.42;
@@ -286,8 +286,8 @@ export function WealthScene({
       <CameraRig focusY={focusY} baseDistance={baseDistance} playing={playing} />
       <EffectComposer multisampling={4} enableNormalPass={false}>
         <Bloom mipmapBlur intensity={light ? 0.35 : 0.85} luminanceThreshold={light ? 0.96 : 0.78} luminanceSmoothing={0.18} radius={0.68} />
-        <Vignette offset={0.28} darkness={light ? 0.28 : 0.72} />
-        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+        <Vignette offset={0.28} darkness={light ? 0 : 0.6} />
+        <ToneMapping mode={light ? ToneMappingMode.NEUTRAL : ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
     </Canvas>
   );

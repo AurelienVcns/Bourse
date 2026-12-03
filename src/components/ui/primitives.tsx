@@ -72,7 +72,7 @@ export function Tip({
       <span
         role="tooltip"
         className={cn(
-          'pointer-events-none absolute z-50 flex items-center gap-2 whitespace-nowrap rounded-lg bg-ink-700/95 px-2.5 py-1.5 text-[11.5px] text-bone opacity-0 shadow-[0_10px_30px_rgb(0_0_0/0.5),inset_0_0_0_1px_var(--hairline-strong)] backdrop-blur transition-all duration-200 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100',
+          'pointer-events-none absolute z-50 flex items-center gap-2 whitespace-nowrap rounded-lg bg-ink-700/95 px-2.5 py-1.5 text-[11.5px] text-bone opacity-0 shadow-[var(--popover-shadow),inset_0_0_0_1px_var(--hairline)] backdrop-blur transition-all duration-200 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100',
           side === 'bottom' && 'translate-y-1 group-hover/tip:translate-y-0',
           side === 'top' && '-translate-y-1 group-hover/tip:translate-y-0',
           pos,
@@ -124,7 +124,7 @@ export function Toaster() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(4px)' }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className="pointer-events-auto flex w-full max-w-[420px] items-start gap-3 rounded-2xl bg-ink-750/95 px-4 py-3 shadow-[0_20px_50px_rgb(0_0_0/0.6),inset_0_0_0_1px_var(--hairline-strong)] backdrop-blur-xl"
+            className="pointer-events-auto flex w-full max-w-[420px] items-start gap-3 rounded-2xl bg-ink-750/95 px-4 py-3 shadow-[var(--popover-shadow),inset_0_0_0_1px_var(--hairline)] backdrop-blur-xl"
           >
             <span className="mt-[1px]">
               {t.tone === 'success' && <CheckCircle2 className="h-4 w-4 text-volt" />}
@@ -152,12 +152,11 @@ export function Toaster() {
 
 /* ── Section heading used throughout the lab ───────────────────────────────── */
 
-export function SectionLabel({ index, children, right, hint }: { index?: string; children: ReactNode; right?: ReactNode; hint?: HintKey }) {
+export function SectionLabel({ children, right, hint }: { index?: string; children: ReactNode; right?: ReactNode; hint?: HintKey }) {
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5">
-        {index && <span className="font-mono text-[10px] text-volt/80">{index}</span>}
-        <span className="eyebrow !text-mute">{children}</span>
+        <span className="text-[14px] font-semibold tracking-[-0.01em] text-bone">{children}</span>
         {hint && <InfoHint id={hint} />}
       </div>
       {right}

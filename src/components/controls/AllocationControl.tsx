@@ -110,7 +110,7 @@ function SegmentBar() {
           >
             <motion.span
               className={cn(
-                'grid h-[30px] w-[14px] place-items-center rounded-[5px] bg-ink-900 shadow-[0_0_0_1.5px_var(--color-bone),0_6px_16px_rgb(0_0_0/0.6)]',
+                'grid h-[30px] w-[14px] place-items-center rounded-[5px] bg-ink-900 shadow-[0_0_0_1.5px_var(--color-bone),0_4px_12px_var(--thumb-shadow)]',
                 handleDisabled[index] && 'opacity-50',
               )}
               animate={{ scale: drag === index ? 1.12 : 1 }}
@@ -247,7 +247,7 @@ export function AllocationControl() {
           <AssetRow key={k} k={k} />
         ))}
       </div>
-      <div className="flex items-center justify-between rounded-xl bg-black/25 px-3 py-2 text-[12px] shadow-[inset_0_0_0_1px_var(--hairline)]">
+      <div className="flex items-center justify-between rounded-xl bg-[rgb(var(--tint)/0.045)] px-3 py-2 text-[12px]">
         <span className="text-faint">
           Rendement attendu <span className="tnum font-medium text-bone">{formatPercent(expected)}</span>
         </span>

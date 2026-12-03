@@ -30,7 +30,7 @@ export function TimelapseBar() {
   };
 
   return (
-    <div className="flex items-center gap-2 rounded-2xl bg-ink-950/70 p-2 pr-2.5 sm:gap-3 sm:pr-3 shadow-[inset_0_0_0_1px_var(--hairline-strong),0_20px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl">
+    <div className="flex items-center gap-2 rounded-2xl bg-ink-850/85 p-2 pr-2.5 sm:gap-3 sm:pr-3 shadow-[var(--popover-shadow)] backdrop-blur-xl">
       <Tip label={playing ? 'Pause' : 'Lancer le time-lapse'} kbd="Espace" side="top" align="start">
         <motion.button
           type="button"

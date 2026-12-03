@@ -7,36 +7,38 @@
    ──────────────────────────────────────────────────────────────────────────────── */
 @theme {
   --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  /* One typeface everywhere: numbers use tabular figures instead of a monospace font. */
+  --font-mono: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --color-ink-950: #050608;
-  --color-ink-900: #08090c;
-  --color-ink-850: #0c0e12;
-  --color-ink-800: #111419;
-  --color-ink-750: #161a20;
-  --color-ink-700: #1c2028;
-  --color-ink-600: #272c35;
-  --color-ink-500: #363c47;
+  /* Dark theme (default tokens) — neutral graphite, no tint. */
+  --color-ink-950: #0a0b0e;
+  --color-ink-900: #0d0f13;
+  --color-ink-850: #15171c;
+  --color-ink-800: #1a1c22;
+  --color-ink-750: #1e2128;
+  --color-ink-700: #23262e;
+  --color-ink-600: #2e323b;
+  --color-ink-500: #3d424d;
 
-  --color-bone: #ece8df;
-  --color-bone-dim: #c9c5bc;
-  --color-mute: #9a9ea7;
-  --color-faint: #6a6f79;
-  --color-ghost: #464b55;
+  --color-bone: #f4f5f7;
+  --color-bone-dim: #c8cbd2;
+  --color-mute: #949aa5;
+  --color-faint: #737984;
+  --color-ghost: #4d525c;
 
-  --color-volt: #c8f05a;
-  --color-volt-deep: #9fd12b;
-  --color-eq: #7db20d;
-  --color-sv: #37acd9;
-  --color-bd: #7453cc;
-  --color-gold: #d38e22;
-  --color-gold-bright: #f3b54a;
-  --color-signal: #e8605b;
-  --color-good: #5fc48a;
-  --color-pill: #ece8df;
-  --color-pill-fg: #050608;
-  --color-on-volt: #0b0d06;
+  --color-volt: #6f87ff;
+  --color-volt-deep: #5670f5;
+  --color-eq: #8f7dff;
+  --color-sv: #2cc9b4;
+  --color-bd: #f5b14a;
+  --color-gold: #2fbf71;
+  --color-gold-bright: #3ddc84;
+  --color-signal: #f87171;
+  --color-good: #3ddc84;
+  --color-pill: #2b2e36;
+  --color-pill-fg: #f4f5f7;
+  --color-on-volt: #ffffff;
 
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -47,13 +49,13 @@
 
   @keyframes pulse-dot {
     0% {
-      box-shadow: 0 0 0 0 rgb(200 240 90 / 0.55);
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-gold-bright) 55%, transparent);
     }
     70% {
-      box-shadow: 0 0 0 8px rgb(200 240 90 / 0);
+      box-shadow: 0 0 0 8px transparent;
     }
     100% {
-      box-shadow: 0 0 0 0 rgb(200 240 90 / 0);
+      box-shadow: 0 0 0 0 transparent;
     }
   }
   @keyframes shimmer {
@@ -80,18 +82,18 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --surface: #0c0e12;
+    --surface: #15171c;
     --tint: 255 255 255;
-    --ink: 236 232 223;
-    --on-volt: #0b0d06;
-    --hairline: rgb(var(--ink) / 0.07);
-    --hairline-strong: rgb(var(--ink) / 0.12);
-    --panel-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
-    --pill-shadow: 0 2px 10px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.6);
-    --stage-scrim: rgb(7 8 11 / 0.82);
-    --stage-scrim-soft: rgb(7 8 11 / 0.5);
-    --on-eq: #0b0d06;
-    --on-sv: #05141c;
+    --ink: 244 245 247;
+    --on-volt: #ffffff;
+    --hairline: rgb(var(--ink) / 0.06);
+    --hairline-strong: rgb(var(--ink) / 0.1);
+    --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+    --pill-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    --stage-scrim: rgb(13 15 19 / 0.82);
+    --stage-scrim-soft: rgb(5 6 8 / 0.6);
+    --on-eq: #ffffff;
+    --on-sv: #04201c;
     --thumb-halo: rgb(0 0 0 / 0.5);
     --thumb-shadow: rgb(0 0 0 / 0.6);
     --dock-shadow: 0 18px 50px rgb(0 0 0 / 0.55);
@@ -110,14 +112,15 @@
     background: var(--color-ink-950);
     color: var(--color-bone);
     font-family: var(--font-sans);
-    font-feature-settings: 'ss01', 'cv11';
+    font-feature-settings: 'cv11';
+    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgb(200 240 90 / 0.28);
+    background: rgb(111 135 255 / 0.3);
     color: var(--color-bone);
   }
 
@@ -140,59 +143,63 @@
 }
 
 @layer components {
-  /* Glass instrument card */
+  /* Card */
   .panel {
     position: relative;
-    border-radius: 22px;
-    background:
-      linear-gradient(180deg, rgb(var(--tint) / 0.028), rgb(var(--tint) / 0.008) 42%),
-      var(--color-ink-850);
-    box-shadow:
-      inset 0 1px 0 0 rgb(var(--tint) / 0.05),
-      inset 0 0 0 1px var(--hairline),
-      var(--panel-shadow);
-  }
-
-  .panel-flat {
-    position: relative;
-    border-radius: 16px;
-    background: rgb(var(--tint) / 0.022);
+    border-radius: 24px;
+    background: var(--color-ink-850);
     box-shadow: inset 0 0 0 1px var(--hairline);
   }
 
-  /* Uppercase mono label — the "instrument" voice */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    line-height: 1.2;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-faint);
+  /* Inset tile inside a card */
+  .panel-flat {
+    position: relative;
+    border-radius: 16px;
+    background: rgb(var(--tint) / 0.035);
   }
 
+  /* Small label: sentence case, quiet. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    color: var(--color-mute);
+  }
+
+  .font-serif {
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  .font-serif em {
+    font-style: normal;
+    color: inherit !important;
+  }
+
+  .font-mono,
   .tnum {
     font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1, 'ss01';
+    font-feature-settings: 'tnum' 1;
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 26px;
-    padding: 0 10px;
+    height: 28px;
+    padding: 0 11px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--color-bone-dim);
-    background: rgb(var(--tint) / 0.04);
-    box-shadow: inset 0 0 0 1px var(--hairline);
+    background: rgb(var(--tint) / 0.06);
     transition:
       background-color 0.2s,
-      color 0.2s,
-      box-shadow 0.2s;
+      color 0.2s;
   }
   .chip:hover {
-    background: rgb(var(--tint) / 0.07);
+    background: rgb(var(--tint) / 0.1);
     color: var(--color-bone);
   }
 
@@ -201,24 +208,21 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 34px;
-    padding: 0 14px;
-    border-radius: 11px;
-    font-size: 13px;
-    font-weight: 500;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--color-bone);
-    background: rgb(var(--tint) / 0.045);
-    box-shadow:
-      inset 0 1px 0 rgb(var(--tint) / 0.05),
-      inset 0 0 0 1px var(--hairline-strong);
+    background: rgb(var(--tint) / 0.07);
     transition:
       background-color 0.2s,
-      box-shadow 0.2s,
       transform 0.2s var(--ease-spring);
     white-space: nowrap;
   }
   .btn:hover {
-    background: rgb(var(--tint) / 0.08);
+    background: rgb(var(--tint) / 0.11);
   }
   .btn:active {
     transform: scale(0.97);
@@ -231,24 +235,19 @@
   .btn-volt {
     color: var(--on-volt);
     background: var(--color-volt);
-    box-shadow:
-      inset 0 1px 0 rgb(var(--tint) / 0.45),
-      0 0 0 1px rgb(200 240 90 / 0.4),
-      0 8px 30px -8px rgb(200 240 90 / 0.55);
   }
   .btn-volt:hover {
-    background: color-mix(in oklab, var(--color-volt) 86%, var(--color-bone));
+    background: var(--color-volt-deep);
   }
 
   .icon-btn {
     display: inline-grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 11px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
     color: var(--color-bone-dim);
-    background: rgb(var(--tint) / 0.04);
-    box-shadow: inset 0 0 0 1px var(--hairline);
+    background: rgb(var(--tint) / 0.07);
     transition:
       background-color 0.2s,
       color 0.2s,
@@ -256,7 +255,7 @@
   }
   .icon-btn:hover {
     color: var(--color-bone);
-    background: rgb(var(--tint) / 0.08);
+    background: rgb(var(--tint) / 0.11);
   }
   .icon-btn:active {
     transform: scale(0.94);
@@ -264,7 +263,6 @@
   .icon-btn[data-active='true'] {
     color: var(--on-volt);
     background: var(--color-volt);
-    box-shadow: 0 0 24px -4px rgb(200 240 90 / 0.6);
   }
 
   .kbd {
@@ -274,50 +272,47 @@
     height: 20px;
     padding: 0 5px;
     border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
     color: var(--color-mute);
-    background: rgb(var(--tint) / 0.05);
-    box-shadow:
-      inset 0 -1px 0 rgb(0 0 0 / 0.4),
-      inset 0 0 0 1px var(--hairline-strong);
+    background: rgb(var(--tint) / 0.07);
   }
 
   .field {
-    height: 34px;
-    border-radius: 10px;
-    padding: 0 10px;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    height: 38px;
+    border-radius: 12px;
+    padding: 0 12px;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    font-weight: 600;
     color: var(--color-bone);
-    background: rgb(0 0 0 / 0.28);
-    box-shadow: inset 0 0 0 1px var(--hairline-strong);
+    background: rgb(var(--tint) / 0.06);
+    box-shadow: inset 0 0 0 1px transparent;
     transition:
       box-shadow 0.2s,
       background-color 0.2s;
   }
   .field:hover {
-    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.2);
+    background: rgb(var(--tint) / 0.09);
   }
   .field:focus-within,
   .field:focus {
     outline: none;
-    background: rgb(0 0 0 / 0.4);
+    background: var(--color-ink-850);
     box-shadow:
-      inset 0 0 0 1px rgb(200 240 90 / 0.55),
-      0 0 0 4px rgb(200 240 90 / 0.08);
+      inset 0 0 0 1.5px var(--color-volt),
+      0 0 0 4px color-mix(in oklab, var(--color-volt) 15%, transparent);
   }
 
   .hairline-x {
-    background: linear-gradient(90deg, transparent, var(--hairline-strong) 15%, var(--hairline-strong) 85%, transparent);
+    background: var(--hairline-strong);
     height: 1px;
   }
 
   .text-gradient-volt {
-    background: linear-gradient(100deg, #f4ffd6 0%, #c8f05a 45%, #9fd12b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-volt);
   }
 
   .mask-fade-y {
@@ -336,136 +331,100 @@
 
 
 /* ────────────────────────────────────────────────────────────────────────────────
-   Light theme — "paper instrument": cool porcelain surfaces, graphite ink, and the
-   accents deepened so every hue keeps AA contrast on white. The 3D stage becomes a
-   bright "studio" with the same instruments drawn in graphite.
+   Light theme — neobank: white cards on a soft grey page, near-black ink, one blue
+   accent. No borders on surfaces; depth comes from a whisper of shadow.
    ──────────────────────────────────────────────────────────────────────────────── */
 :root[data-theme='light'] {
   color-scheme: light;
-  --color-ink-950: #f4f5f7;
-  --color-ink-900: #f7f8fa;
+  --color-ink-950: #f2f3f6;
+  --color-ink-900: #f6f7f9;
   --color-ink-850: #ffffff;
   --color-ink-800: #ffffff;
-  --color-ink-750: #f6f7f9;
+  --color-ink-750: #f4f5f8;
   --color-ink-700: #ffffff;
-  --color-ink-600: #dfe3e8;
-  --color-ink-500: #c3c9d1;
+  --color-ink-600: #e4e6eb;
+  --color-ink-500: #c9cdd5;
 
-  --color-bone: #0f1729;
-  --color-bone-dim: #334055;
-  --color-mute: #5b6577;
-  --color-faint: #7d8696;
-  --color-ghost: #a9b0bc;
+  --color-bone: #0b0c0f;
+  --color-bone-dim: #3b404a;
+  --color-mute: #6b717d;
+  --color-faint: #8b919c;
+  --color-ghost: #b8bcc5;
 
-  --color-volt: #047857;
-  --color-volt-deep: #065f46;
-  --color-eq: #65a30d;
-  --color-sv: #0284c7;
-  --color-bd: #7c3aed;
-  --color-gold: #b45309;
-  --color-gold-bright: #c2620a;
-  --color-signal: #dc2626;
-  --color-good: #059669;
+  --color-volt: #3a5cf5;
+  --color-volt-deep: #2c4bdc;
+  --color-eq: #6d5cf6;
+  --color-sv: #12a594;
+  --color-bd: #e8952a;
+  --color-gold: #0f9f58;
+  --color-gold-bright: #0f9f58;
+  --color-signal: #e5484d;
+  --color-good: #0f9f58;
 
   --color-pill: #ffffff;
-  --color-pill-fg: #0f1729;
+  --color-pill-fg: #0b0c0f;
   --color-on-volt: #ffffff;
-  --color-white: #0f1729;
-  --color-black: #cdd5e0;
+  --color-white: #0b0c0f;
+  --color-black: #e9ebef;
 
   --surface: #ffffff;
-  --tint: 15 23 41;
-  --ink: 15 23 41;
+  --tint: 11 12 15;
+  --ink: 11 12 15;
   --on-volt: #ffffff;
-  --hairline: rgb(15 23 41 / 0.08);
-  --hairline-strong: rgb(15 23 41 / 0.13);
-  --panel-shadow: 0 1px 2px rgb(15 23 41 / 0.04), 0 10px 30px -14px rgb(15 23 41 / 0.12);
-  --pill-shadow: 0 1px 2px rgb(15 23 41 / 0.1), 0 2px 8px -2px rgb(15 23 41 / 0.12), inset 0 0 0 1px rgb(15 23 41 / 0.06);
+  --hairline: rgb(11 12 15 / 0.06);
+  --hairline-strong: rgb(11 12 15 / 0.1);
+  --panel-shadow: 0 1px 2px rgb(11 12 15 / 0.04);
+  --pill-shadow: 0 1px 2px rgb(11 12 15 / 0.08), 0 2px 6px -2px rgb(11 12 15 / 0.08);
   --stage-scrim: rgb(255 255 255 / 0.85);
-  --stage-scrim-soft: rgb(255 255 255 / 0.55);
+  --stage-scrim-soft: rgb(11 12 15 / 0.28);
   --on-eq: #ffffff;
   --on-sv: #ffffff;
-  --thumb-halo: rgb(255 255 255 / 0.95);
-  --thumb-shadow: rgb(15 23 41 / 0.18);
-  --dock-shadow: 0 18px 40px rgb(15 23 41 / 0.16);
-  --popover-shadow: 0 20px 50px rgb(15 23 41 / 0.16), 0 2px 6px rgb(15 23 41 / 0.06);
+  --thumb-halo: rgb(255 255 255 / 1);
+  --thumb-shadow: rgb(11 12 15 / 0.2);
+  --dock-shadow: 0 12px 32px rgb(11 12 15 / 0.14);
+  --popover-shadow: 0 16px 40px rgb(11 12 15 / 0.14), 0 2px 6px rgb(11 12 15 / 0.05);
 }
 
-:root[data-theme='light'] body {
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgb(16 185 129 / 0.07), transparent 60%),
-    radial-gradient(900px 500px at 95% 0%, rgb(14 165 233 / 0.06), transparent 60%),
-    var(--color-ink-950);
-  background-attachment: fixed;
-}
 :root[data-theme='light'] .panel {
-  background: #ffffff;
-  box-shadow:
-    inset 0 0 0 1px rgb(15 23 41 / 0.07),
-    var(--panel-shadow);
+  box-shadow: var(--panel-shadow);
 }
 :root[data-theme='light'] .panel-flat {
-  background: #f8f9fb;
-  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.06);
+  background: #f5f6f8;
 }
-:root[data-theme='light'] .chip {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.1);
-}
-:root[data-theme='light'] .chip:hover {
-  background: #f3f5f7;
-}
+:root[data-theme='light'] .chip,
 :root[data-theme='light'] .btn,
-:root[data-theme='light'] .icon-btn {
-  background: #ffffff;
-  box-shadow:
-    0 1px 2px rgb(15 23 41 / 0.06),
-    inset 0 0 0 1px rgb(15 23 41 / 0.11);
+:root[data-theme='light'] .icon-btn,
+:root[data-theme='light'] .kbd {
+  background: #eff0f3;
 }
+:root[data-theme='light'] .chip:hover,
 :root[data-theme='light'] .btn:hover,
 :root[data-theme='light'] .icon-btn:hover {
-  background: #f3f5f7;
+  background: #e5e7eb;
 }
 :root[data-theme='light'] .btn-volt {
   background: var(--color-volt);
   color: #ffffff;
-  box-shadow:
-    0 1px 2px rgb(4 120 87 / 0.3),
-    0 8px 20px -8px rgb(4 120 87 / 0.55);
 }
 :root[data-theme='light'] .btn-volt:hover {
-  background: #036b4d;
+  background: var(--color-volt-deep);
 }
 :root[data-theme='light'] .icon-btn[data-active='true'] {
   background: var(--color-volt);
   color: #ffffff;
-  box-shadow: 0 6px 18px -6px rgb(4 120 87 / 0.6);
 }
 :root[data-theme='light'] .field {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.12), 0 1px 2px rgb(15 23 41 / 0.04);
+  background: #f2f3f6;
 }
 :root[data-theme='light'] .field:hover {
-  box-shadow: inset 0 0 0 1px rgb(15 23 41 / 0.22);
+  background: #eceef2;
 }
 :root[data-theme='light'] .field:focus-within,
 :root[data-theme='light'] .field:focus {
   background: #ffffff;
-  box-shadow:
-    inset 0 0 0 1px rgb(4 120 87 / 0.7),
-    0 0 0 4px rgb(4 120 87 / 0.12);
-}
-:root[data-theme='light'] .kbd {
-  background: #f3f5f7;
-  box-shadow:
-    inset 0 -1px 0 rgb(15 23 41 / 0.12),
-    inset 0 0 0 1px var(--hairline-strong);
-}
-:root[data-theme='light'] .grain {
-  display: none;
 }
 :root[data-theme='light'] ::selection {
-  background: rgb(4 120 87 / 0.16);
+  background: rgb(58 92 245 / 0.18);
 }
 
 /* Film grain overlay */
@@ -474,6 +433,7 @@
   position: fixed;
   inset: -50%;
   z-index: 60;
+  display: none;
   opacity: 0.05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   mix-blend-mode: overlay;

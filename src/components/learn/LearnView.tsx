@@ -79,7 +79,7 @@ function Block({ block }: { block: LessonBlock }) {
         <div className="grid gap-2 sm:grid-cols-3">
           {block.items.map((f) => (
             <div key={f.label} className="panel-flat px-4 py-3">
-              <p className="tnum text-[22px] font-light tracking-tight text-bone">{f.value}</p>
+              <p className="tnum text-[22px] font-semibold tracking-tight text-bone">{f.value}</p>
               <p className="mt-1 text-[12px] leading-snug text-faint">{f.label}</p>
             </div>
           ))}
@@ -329,8 +329,8 @@ function Overview() {
               <section key={m.id} className="panel-flat p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10.5px] tracking-wide" style={{ color: accent }}>
-                      MODULE {String(mi + 1).padStart(2, '0')} · {m.level.toUpperCase()}
+                    <p className="text-[12px] font-semibold" style={{ color: accent }}>
+                      Module {mi + 1} · {m.level}
                     </p>
                     <h3 className="mt-1 text-[16px] font-semibold text-bone">{m.title}</h3>
                     <p className="mt-0.5 text-[12.5px] leading-snug text-faint">{m.subtitle}</p>

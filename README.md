@@ -33,7 +33,7 @@ L’application s’organise autour de cinq questions, accessibles en haut de l�
 
 Les paramètres restent à gauche, regroupés en trois onglets : **Épargne** (capital, versements, horizon), **Allocation** et **Avancé** (inflation, fiscalité, frais, retrait).
 
-**Thèmes** : clair par défaut, sombre en option (bouton lune/soleil, touche <kbd>T</kbd> ou palette ⌘K). La scène 3D suit le thème : « studio » lumineux en clair, laboratoire nocturne en sombre.
+**Thèmes** : clair par défaut, sombre en option (bouton lune/soleil, touche <kbd>T</kbd> ou palette ⌘K). Style épuré type néobanque : une seule police (Inter Tight, chiffres tabulaires), cartes sans bordure, accent bleu, intérêts en vert. La scène 3D suit le thème.
 
 ## Pour les débutants
 

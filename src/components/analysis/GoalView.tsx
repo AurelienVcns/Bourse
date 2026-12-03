@@ -52,7 +52,7 @@ function ProbabilityGauge({ value }: { value: number }) {
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">
-        <span className="text-[20px] font-light tracking-tight text-bone">
+        <span className="text-[20px] font-semibold tracking-tight text-bone">
           <Odometer value={value * 100} suffix="%" suffixClassName="ml-0.5 text-[0.6em] text-mute" />
         </span>
       </div>
@@ -68,7 +68,7 @@ function ResultTile({ icon, label, children, sub, accent, hint }: { icon: ReactN
         {label}
         {hint && <InfoHint id={hint} />}
       </p>
-      <div className="mt-2 text-[24px] font-light leading-none tracking-tight text-bone">{children}</div>
+      <div className="mt-2 text-[24px] font-semibold leading-none tracking-tight text-bone">{children}</div>
       {sub && <p className="mt-2 text-[11.5px] leading-relaxed text-faint">{sub}</p>}
     </div>
   );

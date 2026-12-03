@@ -96,8 +96,8 @@ export function LabFloor({ playing, light = false }: { playing: boolean; light?:
         uniforms: {
           uTime: { value: 0 },
           uScan: { value: 0 },
-          uInk: { value: new Color(light ? '#1b2230' : '#ece8df') },
-          uAccent: { value: new Color(light ? '#059669' : '#c8f05a') },
+          uInk: { value: new Color(light ? '#2a2e36' : '#e6e8ec') },
+          uAccent: { value: new Color(light ? '#3a5cf5' : '#6f87ff') },
         },
       }),
     [light],
@@ -165,7 +165,7 @@ export function FootprintBrackets({ size, light = false }: { size: number; light
   return (
     <group ref={group} position-y={0.004} scale={[size / 2, 1, size / 2]}>
       <lineSegments geometry={geometry}>
-        <lineBasicMaterial color={light ? '#1b2230' : '#ece8df'} transparent opacity={light ? 0.6 : 0.55} />
+        <lineBasicMaterial color={light ? '#2a2e36' : '#e6e8ec'} transparent opacity={light ? 0.6 : 0.55} />
       </lineSegments>
     </group>
   );
@@ -197,8 +197,8 @@ function ringGeometry(): BufferGeometry {
 }
 
 export function ProbabilityHalo({ p10, p50, p90, h10, h50, h90, width, visible, light = false }: HaloProps) {
-  const accent = light ? '#059669' : '#c8f05a';
-  const ink = light ? '#1b2230' : '#ece8df';
+  const accent = light ? '#3a5cf5' : '#6f87ff';
+  const ink = light ? '#2a2e36' : '#e6e8ec';
   const prism = useRef<Mesh>(null);
   const rings = useRef<(Group | null)[]>([]);
   const fade = useRef(0);
@@ -270,7 +270,7 @@ export function ProbabilityHalo({ p10, p50, p90, h10, h50, h90, width, visible, 
       p.scale.set(a.w, h, a.w);
       p.position.y = a.h10 + h / 2;
       p.visible = f > 0.01;
-      prismMat.opacity = 0.055 * f;
+      prismMat.opacity = (light ? 0.045 : 0.025) * f;
     }
   });
 
@@ -343,7 +343,7 @@ export function Dust({ count = 420, speed = 1, light = false }: { count?: number
     const material = new PointsMaterial({
       size: 0.05,
       map: dotTexture(),
-      color: light ? '#4b5563' : '#dfe6c8',
+      color: light ? '#6b717d' : '#c8cbd2',
       transparent: true,
       opacity: light ? 0.28 : 0.5,
       depthWrite: false,

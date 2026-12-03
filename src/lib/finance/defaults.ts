@@ -8,22 +8,22 @@ export const ASSET_META: Record<
     label: 'Actions / ETF Monde',
     short: 'Actions',
     description: 'ETF indiciels, actions mondiales — rendement élevé, forte volatilité.',
-    color: '#7db20d',
-    glow: '#c8f05a',
+    color: '#6d5cf6',
+    glow: '#a99bff',
   },
   savings: {
     label: 'Livrets réglementés',
     short: 'Livrets',
     description: 'Livret A, LDDS, LEP — capital garanti, aucune volatilité, sans frais.',
-    color: '#37acd9',
-    glow: '#8fd6f5',
+    color: '#14b3a0',
+    glow: '#7fe3d4',
   },
   bonds: {
     label: 'Obligations / Fonds euros',
     short: 'Obligations',
     description: 'Obligations, fonds euros, autres — rendement modéré, faible volatilité.',
-    color: '#7453cc',
-    glow: '#a68cf0',
+    color: '#f0a03a',
+    glow: '#ffd08a',
   },
 };
 

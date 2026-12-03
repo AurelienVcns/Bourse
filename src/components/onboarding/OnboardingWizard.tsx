@@ -171,7 +171,7 @@ function Recap({ a, onMonthly }: { a: Answers; onMonthly: (v: number) => void })
         <p className="text-[12.5px] text-mute">
           Dans {a.years} ans ({CURRENT_YEAR + a.years}), dans le scénario moyen
         </p>
-        <p className="tnum mt-1 text-[36px] font-light leading-none tracking-[-0.03em] text-bone">{formatEuro(result.snap.net)}</p>
+        <p className="tnum mt-1 text-[36px] font-semibold leading-none tracking-[-0.03em] text-bone">{formatEuro(result.snap.net)}</p>
         <p className="tnum mt-2 text-[12.5px] text-mute">
           dont <span className="text-bone">{formatEuroCompact(result.snap.invested)}</span> versés et{' '}
           <span className="text-gold-bright">{formatEuroCompact(result.snap.net - result.snap.invested)}</span> de gains · fourchette réaliste{' '}

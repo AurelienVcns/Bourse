@@ -180,7 +180,7 @@ export function AdvancedSettings() {
           formatValue={(v) => `${formatPercent(v, 2)} / an`}
           accent="var(--color-signal)"
         />
-        <div className="flex items-center justify-between rounded-lg bg-signal/[0.07] px-2.5 py-2 text-[11.5px] shadow-[inset_0_0_0_1px_rgb(232_96_91/0.18)]">
+        <div className="flex items-center justify-between rounded-lg bg-signal/[0.07] px-2.5 py-2 text-[11.5px] ">
           <span className="text-mute">Coût des frais sur {params.years} ans</span>
           <span className="tnum font-medium text-bone">
             −{formatEuro(feeCost)} <span className="text-faint">({formatPercent(feeShare)})</span>

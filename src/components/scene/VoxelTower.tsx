@@ -21,8 +21,8 @@ import {
   type TowerLayout,
 } from './towerLayout';
 
-const GOLD = new Color('#f3b54a');
-const LOSS = new Color('#e8605b');
+const GOLD = new Color('#22c55e');
+const LOSS = new Color('#ef5350');
 
 interface Palette {
   contrib: Color[];
@@ -31,7 +31,7 @@ interface Palette {
 
 function buildPalette(): Palette {
   const contrib = STRATA_ORDER.map((k) => new Color(ASSET_META[k].color));
-  const gain = STRATA_ORDER.map((k) => new Color(ASSET_META[k].glow).lerp(GOLD, 0.82));
+  const gain = STRATA_ORDER.map((k) => new Color(ASSET_META[k].color).lerp(GOLD, 0.78));
   return { contrib, gain };
 }
 

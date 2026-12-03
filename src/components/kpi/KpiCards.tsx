@@ -23,13 +23,10 @@ import { InfoHint } from '../ui/InfoHint';
 import { SpotlightCard } from '../ui/SpotlightCard';
 import type { HintKey } from '../../content/hints';
 
-function CardHeader({ icon, title, right, hint }: { icon: ReactNode; title: string; right?: ReactNode; hint?: HintKey }) {
+function CardHeader({ title, right, hint }: { icon?: ReactNode; title: string; right?: ReactNode; hint?: HintKey }) {
   return (
-    <div className="flex items-start justify-between gap-3">
-      <p className="eyebrow flex min-w-0 items-center gap-2 whitespace-nowrap !text-mute">
-        <span className="grid h-6 w-6 place-items-center rounded-lg bg-white/[0.05] text-bone-dim shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors group-hover/spot:bg-volt group-hover/spot:text-on-volt">
-          {icon}
-        </span>
+    <div className="flex items-center justify-between gap-3">
+      <p className="flex min-w-0 items-center gap-1.5 text-[14px] font-medium tracking-[-0.01em] text-mute">
         <span className="truncate">{title}</span>
         {hint && <InfoHint id={hint} />}
       </p>
@@ -80,7 +77,7 @@ export function FinalWealthCard({ className, delay = 0 }: { className?: string; 
             delta !== null ? (
               <span
                 className={cn(
-                  'tnum shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] shadow-[inset_0_0_0_1px_var(--hairline)]',
+                  'tnum shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px]',
                   delta >= 0 ? 'bg-good/10 text-good' : 'bg-signal/10 text-signal',
                 )}
                 title="Écart avec le scénario A"
@@ -90,17 +87,17 @@ export function FinalWealthCard({ className, delay = 0 }: { className?: string; 
             ) : null
           }
         />
-        <div className="mt-4 text-[38px] font-light leading-none tracking-[-0.03em] text-bone">
+        <div className="mt-4 text-[38px] font-semibold leading-none tracking-[-0.03em] text-bone">
           <Odometer value={snap.net} live={playing} suffix="€" suffixClassName="ml-1.5 text-[0.55em] text-mute" />
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2 text-[11.5px]">
-          <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
+          <div className="rounded-lg bg-[rgb(var(--tint)/0.045)] px-2.5 py-2">
             <dt className="flex items-center gap-1.5 text-faint">Rendement net annualisé <InfoHint id="irr" /></dt>
             <dd className="tnum mt-0.5 font-mono text-[13px] text-bone">
               {irr === null ? '—' : <Odometer value={irr} live={playing} decimals={2} suffix={"\u00a0%"} />}
             </dd>
           </div>
-          <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
+          <div className="rounded-lg bg-[rgb(var(--tint)/0.045)] px-2.5 py-2">
             <dt className="flex items-center gap-1.5 text-faint">{params.valueMode === 'real' ? 'En euros courants' : 'En euros d’aujourd’hui'} <InfoHint id="realEuros" /></dt>
             <dd className="tnum mt-0.5 font-mono text-[13px] text-bone">{formatEuroCompact(other)}</dd>
           </div>
@@ -142,21 +139,21 @@ export function GainsCard({ className, delay = 0 }: { className?: string; delay?
 
   return (
     <Appear delay={delay} className={className}>
-      <SpotlightCard className="flex h-full flex-col p-5" glow="rgb(243 181 74 / 0.08)">
+      <SpotlightCard className="flex h-full flex-col p-5" glow="color-mix(in oklab, var(--color-gold-bright) 8%, transparent)">
         <CardHeader
           icon={<Sprout className="h-3.5 w-3.5" />}
           title="Plus-value générée"
           hint="gains"
           right={
-            <span className="tnum rounded-full bg-gold/15 px-2 py-0.5 font-mono text-[12px] text-gold-bright shadow-[inset_0_0_0_1px_rgb(211_142_34/0.3)]">
+            <span className="tnum rounded-full bg-gold/15 px-2 py-0.5 font-mono text-[12px] text-gold-bright">
               <Odometer value={multiple} live={playing} decimals={1} prefix="×" />
             </span>
           }
         />
-        <div className={cn('mt-4 text-[38px] font-light leading-none tracking-[-0.03em]', gains >= 0 ? 'text-bone' : 'text-signal')}>
+        <div className={cn('mt-4 text-[38px] font-semibold leading-none tracking-[-0.03em]', gains >= 0 ? 'text-bone' : 'text-signal')}>
           <Odometer value={gains} live={playing} signed suffix="€" suffixClassName="ml-1.5 text-[0.55em] text-mute" />
         </div>
-        <div className="mt-5 rounded-lg bg-gold/[0.06] px-3 py-2.5 shadow-[inset_0_0_0_1px_rgb(211_142_34/0.18)]">
+        <div className="mt-5 rounded-lg bg-gold/[0.06] px-3 py-2.5">
           <p className="flex items-center gap-1.5 text-[11.5px] text-faint">Rythme des intérêts, année {yearIdx} <InfoHint id="interestPace" /></p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-bone">
             <span className="tnum font-mono text-[15px] text-gold-bright">
@@ -174,7 +171,7 @@ export function GainsCard({ className, delay = 0 }: { className?: string; delay?
               transition={{ type: 'spring', stiffness: 160, damping: 26 }}
             />
             <motion.div
-              className="h-full flex-1 rounded-full bg-gold-bright shadow-[0_0_12px_rgb(243_181_74/0.5)]"
+              className="h-full flex-1 rounded-full bg-gold-bright"
               animate={{ opacity: gains > 0 ? 1 : 0 }}
             />
           </div>
@@ -260,7 +257,7 @@ export function TippingCard({ className, delay = 0 }: { className?: string; dela
             ) : null
           }
         />
-        <div className="mt-4 text-[38px] font-light leading-none tracking-[-0.03em] text-bone">{headline}</div>
+        <div className="mt-4 text-[38px] font-semibold leading-none tracking-[-0.03em] text-bone">{headline}</div>
         <p className="mt-3 text-[12px] leading-relaxed text-faint">{caption}</p>
         <div className="mt-auto pt-3">
           <div className="flex items-center justify-between text-[10.5px] text-faint">
@@ -303,13 +300,13 @@ export function IncomeCard({ className, delay = 0 }: { className?: string; delay
     <Appear delay={delay} className={className}>
       <SpotlightCard className="flex h-full flex-col p-5">
         <CardHeader icon={<Banknote className="h-3.5 w-3.5" />} title="Rente mensuelle" hint="income" />
-        <div className="mt-4 text-[34px] font-light leading-none tracking-[-0.03em] text-bone">
+        <div className="mt-4 text-[34px] font-semibold leading-none tracking-[-0.03em] text-bone">
           <Odometer value={snap.income} live={playing} suffix="€" suffixClassName="ml-1 text-[0.5em] text-mute" />
           <span className="ml-1 text-[13px] text-faint">/mois</span>
         </div>
         <p className="tnum mt-2 text-[11.5px] text-faint">soit {formatEuro(snap.income * 12)} par an</p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-          <div className="flex items-center gap-1 rounded-lg bg-black/30 p-0.5 shadow-[inset_0_0_0_1px_var(--hairline)]">
+          <div className="flex items-center gap-1 rounded-lg bg-[rgb(var(--tint)/0.045)] p-0.5">
             <button
               type="button"
               aria-label="Diminuer le taux de retrait"
@@ -351,7 +348,7 @@ export function ConeCard({ className, delay = 0 }: { className?: string; delay?:
 
   return (
     <Appear delay={delay} className={className}>
-      <SpotlightCard className="flex h-full flex-col p-5" glow="rgb(55 172 217 / 0.08)">
+      <SpotlightCard className="flex h-full flex-col p-5" glow="color-mix(in oklab, var(--color-sv) 8%, transparent)">
         <CardHeader
           icon={<Activity className="h-3.5 w-3.5" />}
           title="Cône de probabilités"
@@ -402,13 +399,13 @@ export function ConeCard({ className, delay = 0 }: { className?: string; delay?:
           </>
         )}
         <div className="mt-auto grid grid-cols-2 gap-2 pt-3 text-[11.5px]">
-          <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
+          <div className="rounded-lg bg-[rgb(var(--tint)/0.045)] px-2.5 py-2">
             <p className="flex items-center gap-1.5 text-faint">Risque de perte <InfoHint id="lossRisk" /></p>
             <p className={cn('tnum mt-0.5 font-mono text-[13px]', mc.probLoss > 0.1 ? 'text-signal' : 'text-bone')}>
               {formatPercent(mc.probLoss * 100)}
             </p>
           </div>
-          <div className="rounded-lg bg-black/25 px-2.5 py-2 shadow-[inset_0_0_0_1px_var(--hairline)]">
+          <div className="rounded-lg bg-[rgb(var(--tint)/0.045)] px-2.5 py-2">
             <p className="flex items-center gap-1.5 text-faint">Volatilité <InfoHint id="volatility" /></p>
             <p className="tnum mt-0.5 font-mono text-[13px] text-bone">{formatPercent(mc.portfolioVol)}</p>
           </div>

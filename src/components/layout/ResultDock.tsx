@@ -58,12 +58,12 @@ export function ResultDock() {
               <span className="eyebrow block truncate">
                 À {params.years} ans · {CURRENT_YEAR + params.years}
               </span>
-              <span className="mt-1 block text-[24px] font-light leading-none tracking-[-0.03em] text-bone">
+              <span className="mt-1 block text-[24px] font-semibold leading-none tracking-[-0.03em] text-bone">
                 <Odometer value={final.net} suffix="€" suffixClassName="ml-1 text-[0.6em] text-mute" />
               </span>
             </span>
             <span className="flex flex-col items-end gap-1">
-              <span className="tnum rounded-full bg-white/5 px-2 py-0.5 font-mono text-[11px] text-bone shadow-[inset_0_0_0_1px_var(--hairline)]">
+              <span className="tnum rounded-full bg-white/5 px-2 py-0.5 font-mono text-[11px] text-bone">
                 ×{formatNumber(multiple, 2)}
               </span>
               <span className={gains >= 0 ? 'tnum text-[11px] text-gold-bright' : 'tnum text-[11px] text-signal'}>

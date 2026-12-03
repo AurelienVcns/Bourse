@@ -29,7 +29,7 @@ function useThemeAttribute() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#eceef1' : '#050608');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f2f3f6' : '#0a0b0e');
   }, [theme]);
 }
 

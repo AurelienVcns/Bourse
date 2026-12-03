@@ -16,17 +16,10 @@ import { IntentNav } from './IntentNav';
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="wl-top" x1="0" x2="1">
-          <stop offset="0" stopColor="#f4ffd6" />
-          <stop offset="1" stopColor="#c8f05a" />
-        </linearGradient>
-      </defs>
-      <rect x="1" y="1" width="30" height="30" rx="9" fill="#0c0e12" stroke="var(--hairline-strong)" />
-      <rect x="7" y="20" width="18" height="4" rx="1.5" fill="#37acd9" />
-      <rect x="9" y="14.5" width="14" height="4" rx="1.5" fill="#7453cc" />
-      <rect x="11" y="9" width="10" height="4" rx="1.5" fill="url(#wl-top)" />
-      <circle cx="16" cy="6" r="1.1" fill="#f3b54a" />
+      <rect width="32" height="32" rx="10" fill="var(--color-volt)" />
+      <rect x="8" y="19" width="16" height="4.5" rx="2.25" fill="#ffffff" fill-opacity="0.55" />
+      <rect x="10.5" y="13.5" width="11" height="4.5" rx="2.25" fill="#ffffff" fill-opacity="0.8" />
+      <rect x="13" y="8" width="6" height="4.5" rx="2.25" fill="#ffffff" />
     </svg>
   );
 }
@@ -58,7 +51,7 @@ function SaveIndicator() {
           : 'Sauvegarde locale active';
   return (
     <Tip label="Sauvegarde automatique dans ce navigateur (localStorage)">
-      <span className="hidden items-center gap-2 rounded-full bg-white/[0.03] px-2.5 py-1 text-[11.5px] text-faint shadow-[inset_0_0_0_1px_var(--hairline)] 2xl:inline-flex">
+      <span className="hidden items-center gap-2 rounded-full px-2.5 py-1 text-[12px] text-faint 2xl:inline-flex">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={status.status}
@@ -131,7 +124,7 @@ function ProfilesMenu() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -6, scale: 0.98, filter: 'blur(4px)' }}
             transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-            className="absolute right-0 top-[calc(100%+10px)] z-50 w-[340px] origin-top-right overflow-hidden rounded-2xl bg-ink-800/95 shadow-[0_30px_80px_-10px_rgb(0_0_0/0.85),inset_0_0_0_1px_var(--hairline-strong)] backdrop-blur-2xl"
+            className="absolute right-0 top-[calc(100%+10px)] z-50 w-[340px] origin-top-right overflow-hidden rounded-2xl bg-ink-800/95 shadow-[var(--popover-shadow),inset_0_0_0_1px_var(--hairline)] backdrop-blur-2xl"
           >
             <div className="border-b border-white/[0.07] p-3">
               <p className="eyebrow mb-2">Enregistrer la simulation</p>
@@ -213,53 +206,50 @@ export function TopBar() {
     <header
       className={cn(
         'sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300',
-        scrolled ? 'bg-ink-950/75 shadow-[0_1px_0_var(--hairline)] backdrop-blur-xl' : 'bg-transparent',
+        scrolled ? 'bg-ink-950/80 shadow-[0_1px_0_var(--hairline)] backdrop-blur-xl' : 'bg-transparent',
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6 xl:h-[72px]">
         <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="WEALTH LAB — accueil">
           <LogoMark className="h-8 w-8" />
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-[14px] font-semibold tracking-[0.22em] text-bone">WEALTH</span>
-            <span className="font-serif text-[20px] italic leading-none text-volt">Lab</span>
+          <span className="text-[17px] font-semibold tracking-[-0.03em] text-bone">
+            Wealth<span className="text-mute">Lab</span>
           </span>
         </a>
-        <IntentNav compact pillId="intent-lg" className="hidden lg:flex xl:hidden" />
-        <IntentNav pillId="intent-xl" className="hidden xl:flex" />
+        <IntentNav pillId="intent-lg" className="hidden lg:flex" />
         <div className="flex items-center gap-1.5 sm:gap-2">
           <SaveIndicator />
           <button
             type="button"
             onClick={() => openPalette(true)}
-            className="btn group max-sm:!w-[34px] max-sm:!px-0 sm:!pr-2 text-mute"
+            className="btn group max-sm:!w-9 max-sm:!px-0 sm:!pl-3 sm:!pr-2 text-mute"
             aria-label="Ouvrir la palette de commandes"
           >
             <Command className="h-4 w-4" />
-            <span className="hidden text-[12.5px] text-faint group-hover:text-bone 2xl:inline">Commandes & scénarios</span>
             <span className="hidden items-center gap-0.5 sm:flex">
-              <span className="kbd">{isMac ? '⌘' : 'Ctrl'}</span>
-              <span className="kbd">K</span>
+              <span className="kbd !bg-transparent">{isMac ? '⌘' : 'Ctrl'}</span>
+              <span className="kbd !bg-transparent">K</span>
             </span>
           </button>
           <Tip label="Premiers pas : définir mon plan" align="end">
             <button
               type="button"
-              className="btn max-xl:!w-[34px] max-xl:!px-0 text-volt"
+              className="btn btn-volt max-xl:!w-9 max-xl:!px-0"
               aria-label="Premiers pas : définir mon plan"
               onClick={() => useLearnNav.getState().setWizard(true)}
             >
               <Compass className="h-4 w-4" />
-              <span className="hidden text-[12.5px] xl:inline">Premiers pas</span>
+              <span className="hidden xl:inline">Premiers pas</span>
             </button>
           </Tip>
           <ThemeToggle />
           <ProfilesMenu />
-          <Tip label="Exporter (JSON)" align="end">
+          <Tip label="Exporter (JSON)" align="end" className="max-sm:hidden">
             <button type="button" className="icon-btn" aria-label="Exporter la simulation en JSON" onClick={exportJson}>
               <ArrowDownToLine className="h-4 w-4" />
             </button>
           </Tip>
-          <Tip label="Importer (JSON)" align="end">
+          <Tip label="Importer (JSON)" align="end" className="max-sm:hidden">
             <button type="button" className="icon-btn" aria-label="Importer une simulation JSON" onClick={importJson}>
               <ArrowUpFromLine className="h-4 w-4" />
             </button>

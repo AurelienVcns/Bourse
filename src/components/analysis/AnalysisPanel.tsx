@@ -67,7 +67,7 @@ export function AnalysisPanel() {
             <span>
               Scénario actuel : <span className="font-mono text-bone">{formatEuro(final.net)}</span> en {CURRENT_YEAR + params.years}
             </span>
-            <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[11px] text-bone shadow-[inset_0_0_0_1px_var(--hairline)]">
+            <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[11px] text-bone">
               ×{formatNumber(multiple, 2)}
             </span>
           </p>

@@ -137,12 +137,6 @@ export function HeroStage() {
       aria-label="Visualiseur 3D du patrimoine"
       className="panel relative isolate min-h-[520px] scroll-mt-24 overflow-hidden lg:min-h-[600px]"
     >
-      {/* Ambient aurora behind the canvas edges */}
-      <div aria-hidden className="pointer-events-none absolute -inset-1/4 -z-10 animate-aurora opacity-60 blur-3xl">
-        <div className="absolute left-[30%] top-[25%] h-[45%] w-[40%] rounded-full bg-volt/10" />
-        <div className="absolute left-[50%] top-[40%] h-[40%] w-[35%] rounded-full bg-sv/10" />
-      </div>
-
       <div className="absolute inset-0">
         {hasWebGL ? (
           <SceneBoundary fallback={<FlatFallback values={classValues} />}>
@@ -169,8 +163,8 @@ export function HeroStage() {
       </div>
 
       {/* Readability scrims */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-ink-900/90 via-ink-900/40 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink-900/95 via-ink-900/50 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink-850/95 via-ink-850/50 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink-850 via-ink-850/60 to-transparent" />
 
       {/* Headline figure */}
       <div className="pointer-events-none absolute left-5 top-5 max-w-[calc(100%-2.5rem)] sm:left-7 sm:top-6">
@@ -186,7 +180,7 @@ export function HeroStage() {
           </span>
           {sim.params.valueMode === 'real' && <span className="eyebrow !text-sv">· € constants</span>}
         </div>
-        <div className="mt-3 flex items-baseline gap-1 text-[44px] font-light leading-none tracking-[-0.035em] text-bone sm:text-[64px] xl:text-[76px]">
+        <div className="mt-3 flex items-baseline gap-1 text-[44px] font-semibold leading-none tracking-[-0.035em] text-bone sm:text-[64px] xl:text-[76px]">
           <Odometer value={snap.net} live={playing} rollOnMount suffix="€" suffixClassName="ml-2 text-[0.5em] text-mute" />
         </div>
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-mute">
@@ -198,7 +192,7 @@ export function HeroStage() {
             </span>{' '}
             {gains >= 0 ? 'd’intérêts composés' : 'de perte réelle'}
           </span>
-          <span className="tnum rounded-full bg-white/5 px-2 py-0.5 font-mono text-[11px] text-bone shadow-[inset_0_0_0_1px_var(--hairline)]">
+          <span className="tnum rounded-full bg-[rgb(var(--tint)/0.06)] px-2 py-0.5 text-[12px] font-semibold text-bone">
             ×{formatNumber(multiple, 2)}
           </span>
           {sim.params.taxMode !== 'gross' && <span className="text-faint">net de fiscalité</span>}
@@ -210,7 +204,7 @@ export function HeroStage() {
         <Tip label="Vue éclatée" kbd="E" side="left">
           <button
             type="button"
-            className="icon-btn backdrop-blur"
+            className="icon-btn shadow-[var(--pill-shadow)] backdrop-blur [&:not([data-active=true])]:!bg-ink-850/80"
             data-active={exploded}
             aria-pressed={exploded}
             aria-label="Vue éclatée des strates"
@@ -222,7 +216,7 @@ export function HeroStage() {
         <Tip label="Orbite automatique" kbd="O" side="left">
           <button
             type="button"
-            className="icon-btn backdrop-blur"
+            className="icon-btn shadow-[var(--pill-shadow)] backdrop-blur [&:not([data-active=true])]:!bg-ink-850/80"
             data-active={autoOrbit}
             aria-pressed={autoOrbit}
             aria-label="Orbite automatique"
@@ -231,29 +225,25 @@ export function HeroStage() {
             <Orbit className="h-4 w-4" />
           </button>
         </Tip>
-        <div className="my-0.5 h-px bg-white/10" />
+        <div className="my-0.5 h-px bg-[var(--hairline-strong)]" />
         <Tip label="Zoomer" side="left">
-          <button type="button" className="icon-btn backdrop-blur" aria-label="Zoomer" onClick={() => send('zoomIn')}>
+          <button type="button" className="icon-btn shadow-[var(--pill-shadow)] backdrop-blur [&:not([data-active=true])]:!bg-ink-850/80" aria-label="Zoomer" onClick={() => send('zoomIn')}>
             <ZoomIn className="h-4 w-4" />
           </button>
         </Tip>
         <Tip label="Dézoomer" side="left">
-          <button type="button" className="icon-btn backdrop-blur" aria-label="Dézoomer" onClick={() => send('zoomOut')}>
+          <button type="button" className="icon-btn shadow-[var(--pill-shadow)] backdrop-blur [&:not([data-active=true])]:!bg-ink-850/80" aria-label="Dézoomer" onClick={() => send('zoomOut')}>
             <ZoomOut className="h-4 w-4" />
           </button>
         </Tip>
         <Tip label="Recentrer la caméra" side="left">
-          <button type="button" className="icon-btn backdrop-blur" aria-label="Recentrer la caméra" onClick={() => send('reset')}>
+          <button type="button" className="icon-btn shadow-[var(--pill-shadow)] backdrop-blur [&:not([data-active=true])]:!bg-ink-850/80" aria-label="Recentrer la caméra" onClick={() => send('reset')}>
             <Focus className="h-4 w-4" />
           </button>
         </Tip>
       </div>
 
       {/* Strata legend + voxel key (kept in the left column, clear of the tower) */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 left-0 hidden h-[320px] w-[460px] max-w-full sm:block bg-[radial-gradient(ellipse_at_bottom_left,var(--stage-scrim)_0%,var(--stage-scrim-soft)_38%,transparent_70%)]"
-      />
       <div className={cn(
           'pointer-events-none absolute bottom-[86px] left-5 z-40 hidden space-y-3 transition-opacity duration-500 sm:left-7 sm:block',
           exploded && 'opacity-0',
@@ -272,13 +262,13 @@ export function HeroStage() {
             );
           })}
         </ul>
-        <div className="hidden space-y-1.5 border-t border-white/[0.06] pt-2.5 text-[11px] text-faint md:block">
+        <div className="hidden space-y-1.5 border-t border-[var(--hairline)] pt-2.5 text-[11px] text-faint md:block">
           <p className="flex items-center gap-3">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-[2px] bg-bone/50" /> versé
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-[2px] bg-gold-bright shadow-[0_0_8px_var(--color-gold-bright)]" /> intérêts
+              <span className="h-2 w-2 rounded-[2px] bg-gold-bright" /> intérêts
             </span>
             <span className="flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-[2px] bg-signal" /> perte

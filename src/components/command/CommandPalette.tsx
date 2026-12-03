@@ -326,7 +326,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -10, scale: 0.98, filter: 'blur(6px)' }}
             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-            className="relative w-full max-w-[640px] overflow-hidden rounded-[22px] bg-ink-800/95 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9),inset_0_0_0_1px_var(--hairline-strong)] backdrop-blur-2xl"
+            className="relative w-full max-w-[640px] overflow-hidden rounded-[22px] bg-ink-800/95 shadow-[var(--popover-shadow),inset_0_0_0_1px_var(--hairline)] backdrop-blur-2xl"
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown') {
                 e.preventDefault();
