@@ -23,16 +23,19 @@ Avec un domaine, remplissez `DOMAINE` en haut de ce fichier : adresses canonique
 
 | Fichier | Rôle |
 | --- | --- |
-| `site/css/site.css` | tout le style, couleurs au début |
-| `site/js/site.js` | transitions entre pages, défilement, galerie, film 3D, formulaire |
+| `site/css/site.css` | tout le style ; la palette de bleus est au début |
+| `site/js/site.js` | transitions entre pages, galerie, pierre, film, formulaire |
 | `site/js/composer.js` | le composeur de site |
 | `site/demos/` | les six sites de démonstration, un fichier chacun |
 | `source/3d/` | scènes 3D (Blender en Python, paquet `bpy`) : opale, taille de la pierre, images des démos |
 | `source/film/` | montage du film, rendu image par image avec Playwright |
+| `source/bleus.py` | crée les deux tables de couleurs (`.cube`) qui passent les rendus 3D et les captures en bleu |
 
 ## À savoir
 
 - Les démos sont fictives et signalées comme telles. Aucun client, avis ou chiffre n'est inventé.
 - Relisez les prestations, la FAQ et la page Confidentialité : ce sont vos engagements.
 - Pour voir le site sur votre ordinateur : `cd site && php -S localhost:8000` (ou `python3 -m http.server 8000`). En ouvrant les fichiers directement, tout marche sauf les transitions entre pages.
-- Polices sous licence SIL OFL, Lenis sous licence MIT.
+- Les démos restaurant, menuiserie, photographe et bien-être gardent leurs propres couleurs une fois ouvertes : ce sont des exemples de sites de clients. Leurs aperçus sur le site de l'agence sont en bleu.
+- Le défilement est celui du navigateur, et une vidéo ne joue que lorsqu'elle est à l'écran.
+- Polices sous licence SIL OFL.

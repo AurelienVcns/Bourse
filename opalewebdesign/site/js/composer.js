@@ -1,16 +1,16 @@
 /* Composeur : chaque choix redessine l'aperçu, puis remplit la demande de devis. */
 (() => {
   const M = {
+    architecte: { n: 'Architecte', i: ['archi-1', 'archi-2', 'archi-3'], h: 'Des maisons posées sur leur lumière', p: 'Construction, extension et rénovation.', a: 'Parler d’un terrain', s: ['Maisons', 'Extensions', 'Rénovations'], d: ['galerie', 'services', 'apropos'] },
     restaurant: { n: 'Restaurant', i: ['resto-table', 'resto-citrons', 'pot-assiette'], h: 'La carte suit le marché', p: 'Une cuisine de saison, une table à réserver en ligne.', a: 'Réserver une table', s: ['La carte', 'Le menu du midi', 'Les groupes'], d: ['services', 'galerie', 'horaires'] },
     menuiserie: { n: 'Artisan', i: ['bois-atelier', 'bois-chaise', 'bois-detail'], h: 'Du sur-mesure, au millimètre', p: 'On mesure, on dessine, on fabrique, on pose.', a: 'Décrire mon projet', s: ['Meubles', 'Agencement', 'Rénovation'], d: ['services', 'galerie', 'apropos'] },
     ceramique: { n: 'Boutique', i: ['ceramique-hero', 'pot-vase', 'pot-pichet'], h: 'Des pièces faites pour servir', p: 'La collection complète, livrée ou à retirer sur place.', a: 'Voir la collection', s: ['Nouveautés', 'Cadeaux', 'Sur commande'], d: ['boutique', 'apropos', 'horaires'] },
     photographe: { n: 'Photographe', i: ['photo-mer', 'photo-dunes', 'photo-monts'], h: 'La dernière lumière du jour', p: 'Portraits, mariages et paysages, en lumière naturelle.', a: 'Demander une date', s: ['Portrait', 'Mariage', 'Tirages'], d: ['galerie', 'services', 'apropos'] },
-    architecte: { n: 'Architecte', i: ['archi-1', 'archi-2', 'archi-3'], h: 'Des maisons posées sur leur lumière', p: 'Construction, extension et rénovation.', a: 'Parler d’un terrain', s: ['Maisons', 'Extensions', 'Rénovations'], d: ['galerie', 'services', 'apropos'] },
     'bien-etre': { n: 'Bien-être', i: ['zen-galets', 'zen-salle', 'pot-bol'], h: 'Une heure rien que pour vous', p: 'Massages et relaxation, sur rendez-vous.', a: 'Choisir un créneau', s: ['Massage', 'Réflexologie', 'Relaxation'], d: ['services', 'horaires', 'apropos'] },
     autre: { n: 'Autre activité', i: ['hero', 'gemme-podium', 'archi-3'], h: 'Ce que vous faites, dit simplement', p: 'Une phrase qui explique votre métier et donne envie d’en savoir plus.', a: 'Nous contacter', s: ['Offre principale', 'Accompagnement', 'Sur mesure'], d: ['services', 'apropos', 'horaires'] }
   };
   const STYLES = { franc: 'Franc', doux: 'Doux', classique: 'Classique', affiche: 'Affiche' };
-  const COUL = { lagon: ['Lagon', '#ffffff', '#07303a', '#0fb9b1', '#062a30', '#dff7f4'], nuit: ['Nuit bleue', '#0f1a4a', '#ffffff', '#ffc93d', '#0f1a4a', '#1c2a6b'], corail: ['Corail', '#fff', '#2a1140', '#ff6a4a', '#2a1140', '#ffe5de'], citron: ['Citron', '#ffd84a', '#2b1a05', '#d3260f', '#ffffff', '#ffe78f'], foret: ['Forêt', '#f3f1e6', '#16352c', '#1f5a49', '#ffffff', '#dfe5d3'], lilas: ['Lilas', '#e8dcff', '#28135e', '#5b35d5', '#ffffff', '#d6c4ff'], ciel: ['Ciel', '#cfe4ff', '#0b1f57', '#1a3cf0', '#ffffff', '#b4d3ff'], encre: ['Encre', '#ffffff', '#111318', '#111318', '#ffffff', '#ececee'] };
+  const COUL = { ciel: ['Ciel', '#cfe4ff', '#0b1f57', '#074bd5', '#ffffff', '#b4d3ff'], nuit: ['Nuit bleue', '#0f1a4a', '#ffffff', '#9bdcff', '#0f1a4a', '#1c2a6b'], lagon: ['Lagon', '#ffffff', '#07303a', '#20accf', '#061536', '#dff3fa'], encre: ['Encre', '#ffffff', '#111318', '#111318', '#ffffff', '#ececee'], corail: ['Corail', '#fff', '#2a1140', '#ff6a4a', '#2a1140', '#ffe5de'], citron: ['Citron', '#ffd84a', '#2b1a05', '#d3260f', '#ffffff', '#ffe78f'], foret: ['Forêt', '#f3f1e6', '#16352c', '#1f5a49', '#ffffff', '#dfe5d3'], lilas: ['Lilas', '#e8dcff', '#28135e', '#5b35d5', '#ffffff', '#d6c4ff'] };
   const RUB = { services: 'Services', galerie: 'Galerie', boutique: 'Boutique', apropos: 'À propos', horaires: 'Horaires et accès', actus: 'Actualités' };
   const FON = { resa: 'Réservation en ligne', paie: 'Paiement en ligne', langues: 'Deux langues', edition: 'Modifier le site moi-même', lettre: 'Lettre d’information' };
   const FDEF = { restaurant: ['resa'], 'bien-etre': ['resa'], ceramique: ['paie'] };
@@ -18,8 +18,8 @@
 
   Opale.module('#atelier', function (z) {
     const veut = mem.get('metier'); mem.set('metier', null);
-    let e = mem.get('compo') || { m: 'restaurant', st: 'affiche', c: 'citron', r: [...M.restaurant.d], f: ['resa'], v: 'pc' };
-    const ACC = { restaurant: ['affiche', 'citron'], menuiserie: ['classique', 'foret'], ceramique: ['doux', 'corail'], photographe: ['classique', 'encre'], architecte: ['franc', 'encre'], 'bien-etre': ['doux', 'lilas'], autre: ['franc', 'ciel'] };
+    let e = mem.get('compo') || { m: 'architecte', st: 'franc', c: 'ciel', r: [...M.architecte.d], f: [], v: 'pc' };
+    const ACC = { restaurant: ['affiche', 'citron'], menuiserie: ['classique', 'foret'], ceramique: ['doux', 'ciel'], photographe: ['classique', 'encre'], architecte: ['franc', 'ciel'], 'bien-etre': ['doux', 'lilas'], autre: ['franc', 'ciel'] };
     if (M[veut]) e = { ...e, m: veut, st: ACC[veut][0], c: ACC[veut][1], r: [...M[veut].d], f: [...FDEF[veut] || []] }; if (!M[e.m]) e.m = 'autre';
     e.nom = mem.get('nom') || '';
     const radio = (n, o, f) => Object.entries(o).map(([k, v]) => `<label><input type="radio" name="${n}" value="${k}"><span class="cut">${f(k, v)}</span></label>`).join('');

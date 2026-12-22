@@ -55,7 +55,7 @@ cam = camera((0, -6.4, .05), (0, 0, 0), 50)
 for f in frames:
     p = out % f
     if os.path.exists(p): continue
-    u = f/96
+    u = f/192
     root.rotation_euler = (math.radians(6), 0, math.radians(-34+u*62+ (ez((u-.76)/.24))*0)); root.scale = (.84+.16*ez((u-.2)/.2)+.07*ez((u-.78)/.22),)*3
     br = (u-.2)/.3
     for o, c, sd, r in pieces:
