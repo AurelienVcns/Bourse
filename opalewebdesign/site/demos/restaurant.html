@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo restaurant</title><meta name="description" content="Site de démonstration réalisé par OpaleWebDesign."><meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="demo.css">
+<style>
+@font-face{font-family:Shrik;src:url(../fonts/shrikhand.woff2);font-display:swap}@font-face{font-family:DM;src:url(../fonts/dm-sans.woff2);font-weight:100 1000;font-display:swap}
+:root{--r:#d3260f;--j:#f8bd1c;--b:#1b4fc4;--n:#3a0f0a;--c:#fff6e2}
+body{background:var(--j);color:var(--n);font:500 17px/1.55 DM,sans-serif}
+h1,h2{font:400 clamp(3rem,10vw,9.5rem)/.88 Shrik,serif;letter-spacing:-.01em}h2{font-size:clamp(2.5rem,6.4vw,5.6rem)}
+nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding:20px clamp(18px,4vw,56px);font-weight:700}nav b{font:400 1.7rem Shrik;margin-right:auto;color:var(--r)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--r);color:#fff;font-weight:750;transition:transform .25s,background .25s}.btn:hover{transform:rotate(-2deg) scale(1.05);background:var(--n)}
+.hero{position:relative;min-height:calc(100svh - var(--bar,0px));display:grid;align-items:end;overflow:clip;background:#fbb916}
+.hero img{position:absolute;inset:-4% -6% auto auto;width:80%;height:112%;object-fit:cover;object-position:60% 50%;transform:translateY(calc((var(--p) - .5)*12%)) rotate(calc((var(--p) - .5)*14deg)) scale(1.08);-webkit-mask:linear-gradient(90deg,#0000 2%,#000 30%);mask:linear-gradient(90deg,#0000 2%,#000 30%)}
+.hero div{position:relative;padding:0 clamp(18px,4vw,56px) clamp(28px,5vw,60px)}.hero h1{color:var(--r);max-width:7.2ch;font-size:clamp(3rem,9vw,8.6rem)}
+.hero p{max-width:34ch;font-size:1.2rem;margin:18px 0 24px;font-weight:600}
+.carte{background:var(--c);padding:clamp(64px,9vw,130px) clamp(18px,4vw,56px)}.carte .in{max-width:1200px;margin:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 12px}.tabs button{min-height:50px;padding:0 26px;border:3px solid var(--n);border-radius:99px;background:none;font-weight:750}.tabs [aria-selected=true]{background:var(--n);color:var(--c)}
+.plats li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 30px;align-items:baseline;padding:22px 0;border-bottom:3px dotted var(--n);animation:in .5s both cubic-bezier(.2,.9,.3,1);animation-delay:calc(var(--i)*70ms)}
+.plats h3{font:400 clamp(1.5rem,3vw,2.5rem)/1.1 Shrik;color:var(--r)}@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+.cit{position:relative;background:#c9331f;color:#fff;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;overflow:clip}.cit figure{overflow:clip;height:100%;min-height:440px;position:relative}.cit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.15 - var(--p)*.12))}.cit div{padding:40px clamp(18px,4vw,64px)}.cit h2{color:var(--j)}.cit p{margin-top:18px;max-width:36ch;font-size:1.15rem}
+.resa{background:var(--b);color:#fff;padding:clamp(64px,9vw,130px) clamp(18px,4vw,56px)}.resa .in{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:40px clamp(30px,6vw,90px)}
+.resa fieldset{border:0;padding:0;margin:0 0 24px}.resa legend{font-weight:750;margin-bottom:10px;padding:0}.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}.pick span{display:grid;place-items:center;min-width:54px;min-height:50px;padding:0 15px;border-radius:14px;background:#ffffff22;font-weight:700;transition:.2s}.pick label:hover span{background:#ffffff3d}.pick input:checked+span{background:var(--j);color:var(--n);transform:scale(1.06)}.pick input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}.pick input:disabled+span{opacity:.35;text-decoration:line-through}
+.resa .btn{background:var(--j);color:var(--n)}.ok{margin-top:18px;font-weight:650;min-height:3em}
+footer{background:var(--n);color:var(--c);padding:48px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px 60px;align-items:end}footer b{font:400 clamp(3rem,9vw,7rem)/.9 Shrik;color:var(--j);margin-right:auto}
+@media(max-width:760px){.cit,.resa .in{grid-template-columns:minmax(0,1fr)}.plats li{grid-template-columns:minmax(0,1fr)}nav a:not(.btn){display:none}.hero{padding-top:calc(52svh - var(--bar,0px))}.hero img{inset:-6% -12% auto;width:124%;height:66svh;object-position:62% 50%;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}.cit figure{min-height:300px}.btn{min-height:50px;padding:0 22px}}
+</style></head><body>
+<nav><b>Restaurant</b><a href="#carte">La carte</a><a href="#resa">Horaires</a><a class="btn" href="#resa">Réserver</a></nav>
+<header class="hero" data-p><img src="../media/resto-table.webp" alt="Assiette de tomates, mozzarella et basilic, entourée de citrons sur une nappe jaune"><div><h1>La carte suit le marché</h1><p>Une ardoise courte, des produits de saison, une table réservée en trois gestes.</p><a class="btn" href="#resa">Réserver une table</a></div></header>
+<section class="carte" id="carte"><div class="in"><h2>À table</h2><div class="tabs" role="tablist"></div><ul class="plats" role="tabpanel"></ul></div></section>
+<section class="cit" data-p><figure><img src="../media/resto-citrons.webp" alt="Coupe bleue remplie de citrons"></figure><div><h2>Tout part du cageot</h2><p>Le plat change quand le producteur change. C’est pour cela que la carte tient sur une page, et qu’elle se met à jour en deux minutes.</p></div></section>
+<section class="resa" id="resa"><div class="in"><div><h2>Votre table</h2><p style="margin-top:18px;max-width:34ch">Du mardi au samedi, midi et soir. Choisissez, c’est confirmé tout de suite.</p></div>
+<form><fieldset><legend>Quel jour ?</legend><div class="pick" id="j"></div></fieldset><fieldset><legend>À quelle heure ?</legend><div class="pick" id="h"></div></fieldset><fieldset><legend>Combien serez-vous ?</legend><div class="pick" id="n"></div></fieldset><button class="btn">Confirmer</button><p class="ok" role="status"></p></form></div></section>
+<footer><b>À bientôt</b><p>Restaurant de démonstration</p><p>Du mardi au samedi<br>12 h – 14 h et 19 h – 22 h</p></footer>
+<script>{
+const C={'Entrées':[['Tomates anciennes','Mozzarella, basilic, huile d’olive au citron'],['Velouté glacé','Concombre, menthe, amandes grillées'],['Pois chiches croustillants','Yaourt fumé, herbes, piment doux']],'Plats':[['Aubergine confite','Sésame, grenade, citron brûlé'],['Poisson du jour','Fenouil rôti, beurre d’agrumes'],['Volaille au four','Olives noires, pommes nouvelles, thym']],'Desserts':[['Tarte au citron','Meringue à la flamme'],['Pêches rôties','Verveine, crème épaisse'],['Chocolat, huile d’olive','Fleur de sel, noisettes']]};
+const T=document.querySelector('.tabs'),P=document.querySelector('.plats');T.innerHTML=Object.keys(C).map(k=>`<button role="tab">${k}</button>`).join('');
+const go=k=>{[...T.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));P.innerHTML=C[k].map(([a,b],i)=>`<li style="--i:${i}"><h3>${a}</h3><p>${b}</p></li>`).join('')};T.onclick=e=>e.target.closest('button')&&go(e.target.textContent);go('Entrées');
+const D=[],d=new Date();while(D.length<5){d.setDate(d.getDate()+1);if(d.getDay()>1)D.push(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}))}
+const mk=(id,a,off=[])=>document.getElementById(id).innerHTML=a.map((x,i)=>`<label><input type="radio" name="${id}" value="${x}" ${off.includes(i)?'disabled':''} ${i==1?'checked':''}><span>${x}</span></label>`).join('');
+mk('j',D);mk('h',['12 h','12 h 30','13 h','19 h 30','20 h','20 h 30'],[2,4]);mk('n',['1','2','3','4','5','6']);
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);document.querySelector('.ok').textContent=`Table pour ${f.get('n')}, ${f.get('j')} à ${f.get('h')}. Démonstration : aucune réservation n’est envoyée.`};
+}</script><script src="demo.js"></script></body></html>

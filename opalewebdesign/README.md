@@ -1,32 +1,38 @@
-# OpaleWebDesign
+# Site OpaleWebDesign
 
-Site statique, sans dépendance ni étape de build : HTML, CSS et JavaScript.
-La 3D est du WebGL2 écrit à la main (`js/gem.js`).
-
-## Voir le site en local
-
-Ouvrir `index.html`, ou lancer `python3 -m http.server` dans ce dossier.
-
-## Avant la mise en ligne
-
-Tout se remplit dans `js/config.js` :
-
-- `formEndpoint` ou `email` : tant que les deux sont vides, le formulaire
-  prépare le message et indique clairement qu'il n'est pas envoyé ;
-- téléphone, zone, réseaux : un champ vide n'est pas affiché ;
-- `legal` : mentions légales. Un champ vide affiche « À compléter ».
-
-Relire aussi les prestations et la méthode dans `index.html`.
+`site/` est le site fini : seize pages, six démos, vidéos, images et polices. Rien à installer ni à compiler.
 
 ## Mettre en ligne
 
-Déposer le contenu du dossier chez n'importe quel hébergeur de fichiers.
+1. **`site/js/config.js`** : e-mail, téléphone, zone, réseaux et informations légales. Un champ vide n'est pas affiché, sauf dans les mentions légales, qui signalent ce qui manque.
+2. **Recevoir les demandes**, au choix :
+   - hébergement avec PHP : indiquez votre adresse en haut de `site/contact.php`, puis `formEndpoint: 'contact.php'` dans `config.js` ;
+   - service de formulaire qui accepte du JSON en POST : mettez son adresse dans `formEndpoint` ;
+   - sinon remplissez `email` : le bouton ouvre la messagerie du visiteur, message déjà rédigé.
+3. Envoyez le **contenu** de `site/` à la racine de l'hébergement. Réglez la page d'erreur 404 sur `404.html`.
 
-## Fichiers
+Tant que rien n'est réglé, le formulaire le dit et n'affiche jamais « envoyé ».
 
-- `js/gem.js` : la gemme (logo en 3D) et son trajet entre les `data-gem`
-- `js/main.js` : navigation, démos, composition, formulaire, teintes (`TINTS`)
-- `js/demos.js`, `css/demos.css` : les cinq maquettes de démonstration
-- `img/logo.svg` : logo vectorisé d'après l'image d'origine
+## Modifier
 
-Police Mona Sans, licence dans `fonts/`.
+Les pages sont générées par `source/build.mjs`, qui contient tous les textes. Après une modification :
+
+    node source/build.mjs
+
+Avec un domaine, remplissez `DOMAINE` en haut de ce fichier : adresses canoniques, image de partage et `sitemap.xml` sont alors créés.
+
+| Fichier | Rôle |
+| --- | --- |
+| `site/css/site.css` | tout le style, couleurs au début |
+| `site/js/site.js` | transitions entre pages, défilement, galerie, film 3D, formulaire |
+| `site/js/composer.js` | le composeur de site |
+| `site/demos/` | les six sites de démonstration, un fichier chacun |
+| `source/3d/` | scènes 3D (Blender en Python, paquet `bpy`) : opale, taille de la pierre, images des démos |
+| `source/film/` | montage du film, rendu image par image avec Playwright |
+
+## À savoir
+
+- Les démos sont fictives et signalées comme telles. Aucun client, avis ou chiffre n'est inventé.
+- Relisez les prestations, la FAQ et la page Confidentialité : ce sont vos engagements.
+- Pour voir le site sur votre ordinateur : `cd site && php -S localhost:8000` (ou `python3 -m http.server 8000`). En ouvrant les fichiers directement, tout marche sauf les transitions entre pages.
+- Polices sous licence SIL OFL, Lenis sous licence MIT.

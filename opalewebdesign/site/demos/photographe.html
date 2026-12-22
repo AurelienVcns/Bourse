@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo photographe</title><meta name="description" content="Site de démonstration réalisé par OpaleWebDesign."><meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="demo.css">
+<style>
+@font-face{font-family:Ital;src:url(../fonts/italiana.woff2);font-display:swap}@font-face{font-family:Fig;src:url(../fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+body{background:#120d0b;color:#f7ece1;font:400 17px/1.6 Fig,sans-serif}h1,h2{font:400 clamp(3.2rem,12vw,12rem)/.9 Ital,serif;letter-spacing:-.02em}h2{font-size:clamp(2.4rem,6vw,5.6rem);line-height:1}.w{padding-inline:clamp(18px,4vw,60px)}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;gap:30px;align-items:center;padding-block:20px;mix-blend-mode:difference;color:#fff}nav b{font:400 1.6rem Ital;margin-right:auto}
+.hero{position:relative;height:calc(100svh - var(--bar,0px));overflow:clip;display:grid;align-items:end}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.6s;opacity:0;animation:zoom 14s linear infinite alternate}.hero img.on{opacity:1}@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero div{position:relative;padding-bottom:clamp(26px,5vw,60px);text-shadow:0 2px 40px #0008}
+.strip{padding-block:clamp(70px,10vw,150px) 0}.track{display:flex;gap:clamp(12px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px clamp(18px,4vw,60px) 40px;scrollbar-width:thin;scrollbar-color:#f7ece1 #0000}
+.track button{flex:none;border:0;padding:0;background:none;scroll-snap-align:center;width:min(74vw,860px);cursor:zoom-in;text-align:left}.track button:nth-child(even){width:min(60vw,560px)}.track img{width:100%;height:min(64vh,560px);object-fit:cover;transition:filter .5s}.track button:hover img{filter:brightness(1.12)}.track span{display:block;margin-top:12px;font:400 1.5rem Ital}
+.mots{padding-block:clamp(80px,12vw,180px);display:grid;grid-template-columns:1.4fr 1fr;gap:30px 80px;align-items:end}
+.sea{display:grid;grid-template-columns:repeat(3,1fr)}.sea li{position:relative;min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;overflow:clip;isolation:isolate}.sea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.sea li::before{content:"";position:absolute;inset:40% 0 0;z-index:-1;background:linear-gradient(#0000,#120d0be0)}.sea li:hover img{transform:scale(1.08)}.sea h3{font:400 2.4rem Ital;margin:0}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#120d0bf5;color:inherit}dialog img{width:100%;height:100%;object-fit:contain}dialog button{position:absolute;width:56px;height:56px;border:0;border-radius:50%;background:#f7ece1;color:#120d0b;font-size:1.3rem}#x{top:18px;right:18px}#pv{left:18px;top:50%}#nx{right:18px;top:50%}#cap{position:absolute;left:24px;bottom:18px;font:400 1.7rem Ital;text-shadow:0 0 12px #000}
+footer{padding-block:50px;display:flex;flex-wrap:wrap;gap:16px 50px}
+@media(max-width:760px){.mots,.sea{grid-template-columns:minmax(0,1fr)}.sea li{min-height:46vh}nav a{display:none}.track button,.track button:nth-child(even){width:84vw}}
+</style></head><body>
+<nav class="w"><b>Photographe</b><a href="#s">Images</a><a href="#t">Séances</a></nav>
+<header class="hero"><img class="on" src="../media/photo-mer.webp" alt="Rochers dans la mer au coucher du soleil"><img src="../media/photo-dunes.webp" alt=""><img src="../media/photo-monts.webp" alt=""><div class="w"><h1>La dernière lumière du jour</h1></div></header>
+<section class="strip" id="s"><h2 class="w">Une série, six paysages</h2><div class="track" id="tr" tabindex="0" aria-label="Galerie"></div></section>
+<section class="w mots"><h2>L’image passe d’abord, le reste s’efface</h2><p>Plein écran, sans cadre ni effet. Les flèches du clavier font défiler la série, et la page reste légère même avec de grandes photos.</p></section>
+<ul class="sea" id="t"><li><img src="../media/photo-aurore.webp" alt="" loading="lazy"><h3>Portrait</h3><p>Une heure en extérieur, à deux pas de chez vous.</p></li><li><img src="../media/photo-large.webp" alt="" loading="lazy"><h3>Mariage</h3><p>De la préparation à la première danse.</p></li><li><img src="../media/photo-soir.webp" alt="" loading="lazy"><h3>Tirages</h3><p>Des formats prêts à accrocher.</p></li></ul>
+<footer class="w"><b style="font:400 1.5rem Ital;margin-right:auto">Photographe</b><p>Portfolio de démonstration, images de synthèse</p></footer>
+<dialog id="d" aria-label="Photo en grand"><img id="im" alt=""><p id="cap"></p><button id="pv" type="button" aria-label="Photo précédente">←</button><button id="nx" type="button" aria-label="Photo suivante">→</button><button id="x" type="button" aria-label="Fermer">✕</button></dialog>
+<script>{
+const I=[['photo-dunes','Dunes, fin de journée'],['photo-monts','Lac de montagne'],['photo-mer','Mer, contre-jour'],['photo-soir','Dunes, dernier rayon'],['photo-large','Le large'],['photo-aurore','Collines au matin']],$=i=>document.getElementById(i);let k=0;
+$('tr').innerHTML=I.map(([f,n],i)=>`<button type="button" data-i="${i}"><img src="../media/${f}.webp" alt="${n}" loading="lazy"><span>${n}</span></button>`).join('');
+const show=i=>{k=(i+I.length)%I.length;$('im').src=`../media/${I[k][0]}.webp`;$('im').alt=$('cap').textContent=I[k][1]};
+$('tr').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);$('d').showModal()}};$('pv').onclick=()=>show(k-1);$('nx').onclick=()=>show(k+1);$('x').onclick=()=>$('d').close();$('d').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+const H=[...document.querySelectorAll('.hero img')];let h=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{H[h].classList.remove('on');h=(h+1)%H.length;H[h].classList.add('on')},4800);
+}</script><script src="demo.js"></script></body></html>

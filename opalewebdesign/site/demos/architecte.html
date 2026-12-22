@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo architecte</title><meta name="description" content="Site de démonstration réalisé par OpaleWebDesign."><meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="demo.css">
+<style>
+@font-face{font-family:Arch;src:url(../fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--n:#15181d;--b:#0f6e8a;--g:#dfe3e2;--j:#f2b632}
+body{background:#fff;color:var(--n);font:400 17px/1.55 Arch,sans-serif}h1,h2{font-weight:300;font-stretch:125%;letter-spacing:-.045em;line-height:.95}h1{font-size:clamp(2.8rem,9.6vw,9.6rem)}h2{font-size:clamp(2rem,5vw,4.6rem)}.w{padding-inline:clamp(18px,3vw,44px)}
+nav{display:flex;gap:30px;align-items:center;padding-block:18px;font-weight:550}nav b{margin-right:auto;font-stretch:125%;font-weight:700}
+.hero h1{padding-block:clamp(20px,4vw,50px)}
+.jn{position:relative;height:min(88vh,900px);overflow:clip;--x:50%;touch-action:pan-y}.jn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.jn .n{clip-path:inset(0 0 0 var(--x))}.jn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.jn i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}.jn i::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--j)}.jn span{position:absolute;bottom:22px;padding:9px 16px;background:#fff;font-weight:600;pointer-events:none}.jn span+span{right:22px}.jn span:first-of-type{left:22px}.jn:focus-within i{box-shadow:0 0 0 4px var(--n)}
+.int{display:grid;grid-template-columns:1.3fr 1fr;gap:30px 80px;padding-block:clamp(70px,10vw,150px);align-items:end}
+.pl{background:var(--b);color:#fff;display:grid;grid-template-columns:1.35fr 1fr;gap:30px 70px;padding-block:clamp(50px,7vw,100px);align-items:center}.pl svg{width:100%;overflow:visible}.pl g[tabindex]{cursor:pointer;outline-offset:6px}.pl .r{fill:#ffffff10;transition:fill .3s}.pl g:is(:hover,:focus,.on) .r{fill:var(--j)}.pl g:is(:hover,:focus,.on) text{fill:var(--n)}.pl text{fill:#fff;font:600 15px Arch;text-anchor:middle;pointer-events:none}.pl h3{font-weight:300;font-stretch:125%;font-size:clamp(1.8rem,3.4vw,3rem);margin:0 0 12px;letter-spacing:-.03em}
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(12px,2vw,28px);padding-block:clamp(60px,9vw,130px)}.duo figure{overflow:clip;height:min(74vh,720px)}.duo figure+figure{margin-top:clamp(0px,9vw,140px)}.duo img{width:100%;height:120%;object-fit:cover;transform:translateY(calc(var(--p)*-16%))}
+footer{border-top:1.5px solid var(--n);padding-block:36px;display:flex;flex-wrap:wrap;gap:14px 50px}
+@media(max-width:800px){.int,.pl,.duo{grid-template-columns:minmax(0,1fr)}nav a{display:none}.jn{height:68vh}.duo figure{height:60vw}}
+</style></head><body>
+<nav class="w"><b>Architecte</b><a href="#pj">Projet</a><a href="#plan">Plan</a><a href="#im">Images</a></nav>
+<header class="hero"><h1 class="w">Une maison posée sur sa lumière</h1>
+<div class="jn" id="pj"><img src="../media/archi-1-jour.webp" alt="Maison contemporaine avec piscine, de jour"><img class="n" src="../media/archi-1.webp" alt="La même maison au crépuscule, intérieur éclairé"><i></i><input type="range" min="0" max="100" value="50" aria-label="Comparer le jour et le soir"><span>Jour</span><span>Soir</span></div></header>
+<section class="w int"><h2>Le toit avance pour que l’été reste dehors</h2><p>Le débord protège le séjour du soleil haut, et laisse entrer celui de l’hiver. Glissez l’image pour voir la même façade à midi et au crépuscule.</p></section>
+<section class="w pl" id="plan"><svg viewBox="0 0 640 400" role="group" aria-label="Plan du rez-de-chaussée"></svg><div aria-live="polite"><h3 id="rn"></h3><p id="rt" style="max-width:38ch;min-height:6em"></p></div></section>
+<section class="w duo" id="im"><figure data-p><img src="../media/archi-2.webp" alt="Façade et terrasse au crépuscule, vues depuis la piscine" loading="lazy"></figure><figure data-p><img src="../media/archi-3.webp" alt="Vue plongeante sur le toit, la terrasse et la piscine" loading="lazy"></figure></section>
+<footer class="w"><b style="margin-right:auto;font-stretch:125%">Architecte</b><p>Projet de démonstration, images de synthèse</p></footer>
+<script>{
+const j=document.querySelector('.jn'),r=j.querySelector('input'),s=()=>j.style.setProperty('--x',r.value+'%');r.oninput=s;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t0;const go=t=>{t0??=t;const u=(t-t0)/2600;if(u<1&&!r.dataset.t){r.value=50+32*Math.sin(u*Math.PI*2)*(1-u);s();requestAnimationFrame(go)}};setTimeout(()=>requestAnimationFrame(go),900);r.onpointerdown=()=>r.dataset.t=1}
+const R=[['Séjour',[0,120,330,170],'Ouvert sur la terrasse par six panneaux coulissants. Orienté plein sud.'],['Cuisine',[330,120,170,170],'Au centre de la maison, entre le séjour et le cellier.'],['Atelier',[500,60,140,230],'Un volume en bois, indépendant, pour travailler porte fermée.'],['Entrée',[180,0,150,120],'On arrive par le nord, à l’abri du vent.'],['Bureau',[0,0,180,120],'La seule fenêtre à l’est, pour le matin.'],['Terrasse',[0,290,640,110],'Couverte sur toute sa longueur, au niveau exact du sol intérieur.']];
+const V=document.querySelector('.pl svg');V.innerHTML=R.map(([n,[x,y,w,h]],i)=>`<g tabindex="0" role="button" aria-label="${n}" data-i="${i}"><rect class="r" x="${x}" y="${y}" width="${w}" height="${h}" stroke="#fff" stroke-width="${i==5?1.5:5}" ${i==5?'stroke-dasharray="7 7"':''}/><text x="${x+w/2}" y="${y+h/2+5}">${n}</text></g>`).join('');
+const go=i=>{[...V.children].forEach((g,k)=>g.classList.toggle('on',k==i));document.getElementById('rn').textContent=R[i][0];document.getElementById('rt').textContent=R[i][2]};['click','focusin','pointerover'].forEach(e=>V.addEventListener(e,ev=>{const g=ev.target.closest('g');if(g)go(g.dataset.i)}));go(0);
+}</script><script src="demo.js"></script></body></html>
