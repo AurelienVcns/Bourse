@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpaleWebDesign, création et vente de sites web</title>
+<meta name="description" content="OpaleWebDesign conçoit et vend des sites web sur mesure : sites vitrines, boutiques en ligne, pages de vente et refontes. Composez votre site en ligne et demandez un devis.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="OpaleWebDesign">
+<meta property="og:title" content="OpaleWebDesign, création et vente de sites web">
+<meta property="og:description" content="Sites vitrines, boutiques en ligne, pages de vente et refontes. Composez votre site en ligne et demandez un devis.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas id="gem" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil"><img src="img/logo.svg" alt="" width="25" height="35"><span>OpaleWebDesign</span></a>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#prestations">Prestations</a>
+    <a href="#demos">Démos</a>
+    <a href="#methode">Méthode</a>
+    <a href="#questions">Questions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn small" href="#composer">Composer mon site</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><b>Menu</b></button>
+</header>
+
+<main id="contenu">
+
+<!-- Accueil -->
+<section class="s0 hero" id="accueil">
+  <p class="word" aria-hidden="true"><span class="o" data-gem="hero"><img src="img/logo.svg" alt=""></span><span class="pale">pale</span></p>
+  <div class="pitch">
+    <h1>Des sites web taillés à la forme de votre activité.</h1>
+    <div>
+      <p>OpaleWebDesign conçoit et vend des sites sur mesure&nbsp;: vitrines, boutiques en ligne, pages de vente et refontes.</p>
+      <p class="acts"><a class="btn" href="#composer">Composer mon site</a><a class="btn ghost" href="#demos">Essayer les démos</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Prestations -->
+<section class="s1" id="prestations">
+  <div class="wrap split">
+    <div>
+      <h2>Chaque projet a sa facette</h2>
+      <p class="lead">Six façons de travailler ensemble. Prenez-en une, ou combinez-les.</p>
+      <ul class="offers" id="offers">
+        <li><a href="#composer" data-type="vitrine"><h3>Site vitrine</h3><p>Présenter votre activité, vos horaires, votre savoir-faire, et donner envie de vous appeler.</p></a></li>
+        <li><a href="#composer" data-type="boutique"><h3>Boutique en ligne</h3><p>Un catalogue, un panier, un paiement. Vos clients commandent même quand vous êtes fermé.</p></a></li>
+        <li><a href="#composer" data-type="page"><h3>Page de vente</h3><p>Une seule page, une seule offre, un seul bouton. Pour un lancement, un événement, une campagne.</p></a></li>
+        <li><a href="#composer" data-type="refonte"><h3>Refonte</h3><p>Votre site existe mais ne vous ressemble plus. On garde ce qui marche et on retaille le reste.</p></a></li>
+        <li><a href="#contact" data-sujet="Référencement"><h3>Référencement</h3><p>Des pages structurées et des textes clairs, pour que Google comprenne ce que vous proposez.</p></a></li>
+        <li><a href="#contact" data-sujet="Suivi et maintenance"><h3>Suivi et maintenance</h3><p>Mises à jour, sauvegardes, petites retouches. Le site reste en forme après sa mise en ligne.</p></a></li>
+      </ul>
+    </div>
+    <div class="side"><div class="slot" data-gem="services"></div></div>
+  </div>
+</section>
+
+<!-- Démos -->
+<section class="s2" id="demos">
+  <div class="wrap">
+    <div class="duo">
+      <h2>Tirez, cliquez, essayez</h2>
+      <p class="lead">Cinq métiers, cinq styles. Changez la largeur de l’écran&nbsp;: la page se réorganise pour l’ordinateur, la tablette et le téléphone.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Métier de la démo" id="tabs"></div>
+    <div class="stage" id="stage">
+      <div class="halo" data-gem="demos"></div>
+      <div class="win" id="win" role="tabpanel" aria-labelledby="tab-0">
+        <div class="flip" id="flip">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span id="barname"></span></div>
+          <div class="screen" id="screen"></div>
+        </div>
+        <span class="grip" id="grip" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="sizes">
+      <div class="seg" id="sizes">
+        <button type="button" data-w="1120">Ordinateur</button><button type="button" data-w="760">Tablette</button><button type="button" data-w="380">Téléphone</button>
+      </div>
+      <label for="width">Largeur de l’écran<input type="range" id="width" min="340" max="1120" step="1" value="1120"></label>
+      <output id="widthout" for="width">1120 px</output>
+    </div>
+    <p class="note">Maquettes de démonstration, réalisées pour montrer différents styles. Ce ne sont pas des sites de clients.</p>
+  </div>
+</section>
+
+<!-- Méthode -->
+<section class="s3" id="methode">
+  <div class="wrap split method" data-pin id="pin">
+    <div class="steps">
+      <h2>De la pierre brute au site en ligne</h2>
+      <ol id="steps">
+        <li><h3>On vous écoute</h3><p>Votre activité, vos clients, ce que le site doit déclencher&nbsp;: un appel, une réservation, une commande. À ce stade, tout est encore brut.</p></li>
+        <li><h3>On trace le plan</h3><p>Les pages, leur ordre, le chemin du visiteur. Rien de décoratif&nbsp;: seulement la structure, que vous validez.</p></li>
+        <li><h3>On taille le design</h3><p>Couleurs, typographie, images. Le site prend vos traits et vous le voyez avant qu’il soit développé.</p></li>
+        <li><h3>On assemble et on vérifie</h3><p>Chaque pièce est développée puis testée séparément&nbsp;: téléphone, vitesse, formulaires, lisibilité.</p></li>
+        <li><h3>On met en ligne</h3><p>Le site est publié sous votre nom de domaine, et vous savez comment le faire vivre.</p></li>
+      </ol>
+    </div>
+    <div class="side"><div class="slot" data-gem="methode"></div></div>
+  </div>
+</section>
+
+<!-- Composer -->
+<section class="s4" id="composer">
+  <div class="wrap">
+    <div class="duo">
+      <h2>Composez votre site</h2>
+      <p class="lead">Chaque choix s’ajoute à la maquette. À la fin, envoyez-nous la composition&nbsp;: elle sert de base au devis.</p>
+    </div>
+    <form class="build" id="build">
+      <div class="opts">
+        <fieldset><legend>Type de site</legend><div class="chips" id="types"></div></fieldset>
+        <fieldset><legend><label for="pages">Nombre de pages</label></legend>
+          <div class="pages"><input type="range" id="pages" min="1" max="15" value="4"><output id="pagesout" for="pages">4</output></div></fieldset>
+        <fieldset><legend>Fonctions</legend><div class="chips" id="mods"></div></fieldset>
+        <fieldset class="tint"><legend>Teinte</legend>
+          <div><div class="chips" id="tints"></div><p>Essayez&nbsp;: toute cette page change avec vous.</p></div>
+          <div class="slot" data-gem="teinte"></div></fieldset>
+      </div>
+      <div class="view">
+        <div class="iso" id="iso" aria-hidden="true"><div class="isoscene" id="isoscene"></div></div>
+        <div class="recap"><p id="recap" aria-live="polite"></p><button class="btn" type="submit">Demander un devis pour ce site</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Preuve + questions -->
+<section class="s5" id="questions">
+  <div class="wrap">
+    <div class="duo">
+      <h2>Ce site, mesuré chez vous à l’instant</h2>
+      <p class="lead">Pas de chiffres choisis par nos soins&nbsp;: ceux-ci viennent de votre navigateur, sur votre connexion.</p>
+    </div>
+    <dl class="meas">
+      <div><dt>avant le premier affichage</dt><dd id="m-time">…</dd></div>
+      <div><dt>pour toute la page, 3D comprise</dt><dd id="m-size">…</dd></div>
+      <div><dt id="m-cookl">cookie déposé</dt><dd id="m-cook">…</dd></div>
+      <div><dt>de large&nbsp;: la page s’y est adaptée</dt><dd id="m-wide">…</dd></div>
+    </dl>
+    <div class="split faq">
+      <div class="side"><h2>Les questions à poser avant d’acheter un site</h2><div class="slot" data-gem="questions"></div></div>
+      <div class="qa">
+        <details open><summary>Combien coûte un site&nbsp;?</summary><p>Cela dépend de trois choses&nbsp;: le nombre de pages, les fonctions (paiement, réservation, espace client) et le contenu à produire. Composez votre site plus haut et envoyez-nous le résultat&nbsp;: nous établissons un devis à partir de cette base.</p></details>
+        <details><summary>Combien de temps faut-il&nbsp;?</summary><p>La taille du site compte, mais ce qui pèse le plus est souvent la réunion des textes et des photos. Le calendrier est fixé avec vous dans le devis.</p></details>
+        <details><summary>Que dois-je préparer&nbsp;?</summary><p>Une phrase qui dit ce que vous faites et pour qui, votre logo si vous en avez un, quelques photos, et deux ou trois sites que vous aimez. Le reste se construit ensemble.</p></details>
+        <details><summary>Nom de domaine, hébergement&nbsp;: qu’est-ce que c’est&nbsp;?</summary><p>Le nom de domaine est l’adresse de votre site, l’hébergement est l’endroit où il est stocké. Ce sont deux services distincts, à renouveler régulièrement. Quel que soit votre prestataire, demandez que le nom de domaine soit enregistré à votre nom.</p></details>
+        <details><summary>Mon site sera-t-il premier sur Google&nbsp;?</summary><p>Personne ne peut le garantir, et méfiez-vous de qui le promet. Ce qui se maîtrise&nbsp;: une page rapide, bien structurée, lisible sur téléphone, avec des textes qui répondent à ce que cherchent vos clients.</p></details>
+        <details><summary>J’ai déjà un site. Faut-il tout refaire&nbsp;?</summary><p>Pas forcément. On regarde d’abord ce qui fonctionne&nbsp;: vos textes, vos pages déjà bien placées, votre adresse. Une refonte garde ces acquis et redirige les anciennes pages vers les nouvelles.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="s6" id="contact">
+  <div class="wrap split contact">
+    <div class="side">
+      <h2>Parlez-nous de votre projet</h2>
+      <p class="lead">Quelques lignes suffisent. Si vous avez composé un site, le résumé est déjà dans le message.</p>
+      <ul class="coords" id="coords" hidden></ul>
+      <div class="slot" data-gem="contact"></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="f2">
+        <p><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required><small id="nom-e" class="err"></small></p>
+        <p><label for="mail">Votre e-mail</label><input id="mail" name="email" type="email" autocomplete="email" inputmode="email" required><small id="mail-e" class="err"></small></p>
+      </div>
+      <p><label for="sujet">Votre projet</label><select id="sujet" name="sujet"><option>Site vitrine</option><option>Boutique en ligne</option><option>Page de vente</option><option>Refonte</option><option>Référencement</option><option>Suivi et maintenance</option><option>Autre chose</option></select></p>
+      <p><label for="msg">Votre message</label><textarea id="msg" name="message" rows="7" required></textarea><small id="msg-e" class="err"></small></p>
+      <p class="legal">Ces informations servent uniquement à répondre à votre demande. <a href="#confidentialite" data-dialog="confidentialite">Confidentialité</a></p>
+      <button class="btn" type="submit" id="send">Envoyer ma demande</button>
+      <div class="status" id="status" role="status"></div>
+    </form>
+  </div>
+  <footer class="wrap">
+    <a class="brand" href="#accueil"><img src="img/logo.svg" alt="" width="25" height="35"><span>OpaleWebDesign</span></a>
+    <nav aria-label="Pied de page"><a href="#prestations">Prestations</a><a href="#demos">Démos</a><a href="#methode">Méthode</a><a href="#composer">Composer</a><a href="#mentions" data-dialog="mentions">Mentions légales</a><a href="#confidentialite" data-dialog="confidentialite">Confidentialité</a></nav>
+    <p>© <span id="year">2026</span> OpaleWebDesign</p>
+  </footer>
+</section>
+</main>
+
+<dialog id="mentions" aria-labelledby="mt"><h2 id="mt">Mentions légales</h2><dl id="legal"></dl>
+  <p>Police Mona Sans, sous licence SIL Open Font License.</p><form method="dialog"><button class="btn">Fermer</button></form></dialog>
+<dialog id="confidentialite" aria-labelledby="ct"><h2 id="ct">Confidentialité</h2>
+  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Les polices et les scripts sont hébergés avec le site.</p>
+  <p>Votre brouillon (composition et formulaire) est gardé dans l’onglet de votre navigateur, puis effacé à sa fermeture.</p>
+  <p>Les informations envoyées par le formulaire servent uniquement à répondre à votre demande. Vous pouvez demander à les consulter, les corriger ou les supprimer, et saisir la CNIL en cas de difficulté.</p>
+  <form method="dialog"><button class="btn">Fermer</button></form></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/gem.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
