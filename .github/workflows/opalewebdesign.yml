@@ -1,0 +1,39 @@
+# Met en ligne opalewebdesign/site sur Firebase Hosting à chaque modification du site.
+# Il faut un secret GitHub nommé FIREBASE_OPALE : la clé JSON d'un compte de service du projet Firebase.
+# L'adresse est https://<identifiant du projet>.web.app
+name: Mise en ligne OpaleWebDesign
+on:
+  push:
+    branches: [claude/wonderful-goldberg-m20p6z]
+    paths: ['opalewebdesign/site/**', 'opalewebdesign/firebase.json', '.github/workflows/opalewebdesign.yml']
+permissions:
+  contents: read
+concurrency:
+  group: opalewebdesign
+jobs:
+  en-ligne:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLE: ${{ secrets.FIREBASE_OPALE }}
+    steps:
+      - name: Clé présente ?
+        id: cle
+        run: |
+          if [ -n "$CLE" ]; then echo "ok=oui" >> "$GITHUB_OUTPUT"; else echo "::notice::Secret FIREBASE_OPALE absent : rien n'est mis en ligne."; fi
+      - if: steps.cle.outputs.ok
+        uses: actions/checkout@v5
+      - if: steps.cle.outputs.ok
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Mise en ligne
+        if: steps.cle.outputs.ok
+        working-directory: opalewebdesign
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/cle.json"
+          printf '%s' "$CLE" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          PROJET=$(jq -er .project_id "$GOOGLE_APPLICATION_CREDENTIALS")
+          npx -y firebase-tools@16.0.1 deploy --only hosting --project "$PROJET" --non-interactive
+          rm "$GOOGLE_APPLICATION_CREDENTIALS"
+          echo "En ligne : https://$PROJET.web.app" >> "$GITHUB_STEP_SUMMARY"
