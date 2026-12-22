@@ -44,11 +44,12 @@
   });
 
   /* ---------- navigation sans rechargement ---------- */
-  const cache = new Map(), nomPage = u => u.pathname.split('/').pop() || 'index.html'; let ici = nomPage(location), occupe = false, repasser = false;
+  const cache = new Map(), nomPage = u => u.pathname.split('/').pop() || 'index.html'; let ici = nomPage(location), occupe = false, repasser = false, attente = null;
   const lire = u => { const k = nomPage(u); if (!cache.has(k)) cache.set(k, fetch(u.href.split('#')[0]).then(r => { if (!r.ok) throw r.status; return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).then(d => { if (!$('main', d)) throw 'page'; return d; }).catch(e => { cache.delete(k); throw e; })); return cache.get(k); };
   const interne = a => a && a.href && a.origin === location.origin && !a.target && !a.hasAttribute('download') && /^[\w-]*(\.html)?$/.test(a.getAttribute('href').split('#')[0]);
   const naviguer = async (u, xy, retour) => {
-    if (occupe) return; occupe = true; menu(false); const but = nomPage(u);
+    if (occupe) { attente = [u, xy]; repasser = false; return; } // clic pendant une transition : gardé, puis suivi
+    occupe = true; menu(false); const but = nomPage(u);
     try {
       const attendu = lire(u); attendu.catch(() => {}); let d;
       const coul = C[$(`a[href="${but}"][data-c]`)?.dataset.c] || C.bleu;
@@ -58,12 +59,12 @@
       ici = but; const ancre = u.hash && D.getElementById(u.hash.slice(1)); lenis?.resize(); aller(ancre || (retour?.y ?? 0), true); demarrer(); neuf.tabIndex = -1; neuf.focus({ preventScroll: true });
       if (!calm) await peindre(coul, false, 620);
     } catch { vx.clearRect(0, 0, innerWidth, innerHeight); location.href = u.href; }
-    occupe = false; if (repasser) { repasser = false; histoire(); }
+    occupe = false; const a = attente; attente = null; if (repasser) { repasser = false; histoire(); } else if (a && nomPage(a[0]) !== ici) naviguer(...a);
   };
   Opale.naviguer = p => naviguer(new URL(p, location.href));
   try { history.scrollRestoration = 'manual'; } catch { /* sans effet */ }
   // bouton Retour pendant une transition : on termine, puis on y va
-  const histoire = () => { if (occupe) repasser = true; else if (nomPage(location) !== ici) naviguer(new URL(location.href), null, { y: 0 }); };
+  const histoire = () => { if (occupe) { repasser = true; attente = null; } else if (nomPage(location) !== ici) naviguer(new URL(location.href), null, { y: 0 }); };
   addEventListener('popstate', histoire);
   addEventListener('click', e => {
     const a = e.target.closest?.('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
