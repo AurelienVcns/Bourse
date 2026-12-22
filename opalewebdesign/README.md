@@ -28,7 +28,7 @@ Avec un domaine, remplissez `DOMAINE` en haut de ce fichier : adresses canonique
 | `site/js/composer.js` | le composeur de site |
 | `site/demos/` | les six sites de démonstration, un fichier chacun |
 | `source/3d/` | scènes 3D (Blender en Python, paquet `bpy`) : opale, taille de la pierre, images des démos |
-| `source/film/` | montage du film, rendu image par image avec Playwright |
+| `source/film/` | montage du film, rendu image par image avec Playwright ; l'option `fond` donne la version sans titres qui tourne en boucle derrière l'accueil |
 | `source/bleus.py` | crée les deux tables de couleurs (`.cube`) qui passent les rendus 3D et les captures en bleu |
 
 ## À savoir
