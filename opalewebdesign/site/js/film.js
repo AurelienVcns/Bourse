@@ -98,9 +98,17 @@
 
   /* ---------- seulement ce qui est à l'écran ---------- */
   window.Films = (racine, signal) => {
-    const L = new Map(), vues = new Set();
-    const maj = () => L.forEach((b, e) => { if (vues.has(e) && !document.hidden) b.jouer(); else b.arreter(); });
-    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && e.intersectionRatio >= .2) vues.add(e.target); else vues.delete(e.target); maj(); }, { threshold: [0, .2, .4] });
+    const L = new Map(), part = new Map(); // part visible de chaque film
+    // les panneaux empilés de l'accueil restent « visibles » quand le suivant les recouvre : on arrête leur film,
+    // puis on ne dessine plus du tout leur scène. Quand le film est décodé ici, un seul joue à la fois.
+    const P = [...racine.querySelectorAll('.pan')], cache = e => {
+      const i = P.indexOf(e.parentElement); if (i < 0) return false;
+      const y = P[i].getBoundingClientRect().top, reste = P[i + 1] ? P[i + 1].getBoundingClientRect().top - y : innerHeight; e.classList.toggle('dessous', reste < 1);
+      return refusee ? reste < innerHeight * .5 || y > innerHeight * .5 : reste < innerHeight * .1;
+    };
+    const maj = () => L.forEach((b, e) => { const c = cache(e), v = part.get(e) || 0; if (v >= (refusee && e.closest('.piste') ? .55 : .2) && !document.hidden && !c) b.jouer(); else b.arreter(); });
+    if (P.length) { let att = 0; addEventListener('scroll', () => { att ||= requestAnimationFrame(() => { att = 0; maj(); }); }, { passive: true, signal }); }
+    const io = new IntersectionObserver(es => { for (const e of es) part.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); maj(); }, { threshold: [0, .2, .4, .55, .7] });
     for (const e of racine.querySelectorAll('[data-boucle]')) { if (calme && e.dataset.boucle !== 'fond') continue; L.set(e, new Boucle(e)); io.observe(e); }
     document.addEventListener('visibilitychange', maj, { signal }); addEventListener('pageshow', maj, { signal });
     signal.addEventListener('abort', () => { io.disconnect(); L.forEach(b => b.arreter()); });

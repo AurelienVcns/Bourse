@@ -112,7 +112,7 @@ def gem(m, name='gem', bevel=.006):
         b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 2; b.limit_method = 'ANGLE'; b.angle_limit = .05
     return o
 
-def opal(name='opale', density=1.0, scale=5.0, attr=None):
+def opal(name='opale', density=1.0, scale=5.0, attr=None, cols=None):
     """Verre taillé + feu interne : des éclats dont la couleur dépend de l'angle, comme une opale noble."""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
     b = N['Principled BSDF']; b.inputs['Roughness'].default_value = .015; b.inputs['IOR'].default_value = 1.62
@@ -131,7 +131,7 @@ def opal(name='opale', density=1.0, scale=5.0, attr=None):
     a1 = N.new('ShaderNodeMath'); a1.operation = 'MULTIPLY_ADD'; L.new(dot.outputs['Value'], a1.inputs[0]); a1.inputs[1].default_value = 1.6; L.new(sep.outputs[0], a1.inputs[2])
     fr = N.new('ShaderNodeMath'); fr.operation = 'FRACT'; L.new(a1.outputs[0], fr.inputs[0])
     ramp = N.new('ShaderNodeValToRGB'); e = ramp.color_ramp.elements
-    cols = ['#0fd9d2', '#1f6bff', '#6a4bff', '#ff4f8b', '#ff7a3d', '#ffd23d', '#26e39a', '#0fd9d2']
+    cols = cols or ['#0fd9d2', '#1f6bff', '#6a4bff', '#ff4f8b', '#ff7a3d', '#ffd23d', '#26e39a', '#0fd9d2']
     e[0].position = 0; e[0].color = hexc(cols[0]); e[1].position = 1; e[1].color = hexc(cols[-1])
     for i in range(1, len(cols)-1): q = e.new(i/(len(cols)-1)); q.color = hexc(cols[i])
     L.new(fr.outputs[0], ramp.inputs[0])

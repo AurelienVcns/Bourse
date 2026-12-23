@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Mur de sites, en-tête de la page Exemples</title>
+<style>*{box-sizing:border-box;margin:0}body{width:1600px;height:800px;overflow:hidden;background:#0a3aa6;perspective:1700px}.mur{position:absolute;left:-60px;top:-620px;display:flex;gap:28px;transform:rotateX(34deg) rotateZ(-18deg)}.co{display:grid;gap:28px;width:470px;align-content:start}.co div{overflow:hidden;border-radius:18px;background:#061536}img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block}</style><body><div class="mur"></div><script>{
+// Chaque colonne avance d'exactement trois vignettes pendant la durée du film : la dernière image rejoint la première.
+const N=396,FPS=60,D=['restaurant','ceramique','menuiserie','bien-etre','architecte','photographe'],H=[294,560,294],L=H.reduce((a,b)=>a+b+28,0),p3=n=>String(n).padStart(3,'0'),cap=(m,d,i)=>`/bleu/cap6/${m}-${d}/${p3(((i%N)+N)%N)}.jpg`;
+document.querySelector('.mur').innerHTML=[0,1,2,3,4].map(c=>`<div class="co">${[...Array(9)].map((_,r)=>`<div style="height:${H[(r+c)%3]}px"><img></div>`).join('')}</div>`).join('');
+window.total=N*2;const C=[...document.querySelectorAll('.co')];
+window.frame=async f=>{C.forEach((c,i)=>{const u=f/total;c.style.transform=`translateY(${-(i%2?1-u:u)*L}px)`;[...c.children].forEach((b,r)=>{const k=(r%3)+i*3,m=b.firstChild,s=cap(H[(r+i)%3]>400?'tel':'bureau',D[(k*5+i)%6],f+k*61);if(m.dataset.s!==s){m.dataset.s=s;m.src=s}})});await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))};
+}</script></body></html>

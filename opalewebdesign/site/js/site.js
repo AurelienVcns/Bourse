@@ -43,12 +43,14 @@
 
   /* ---------- éléments de page : sélecteur, puis fonction (le signal s'arrête quand on quitte la page) ---------- */
   const Modules = {
-    // galerie : défilement natif, flèches pour la souris
+    // galerie : défilement natif, flèches pour la souris ; l'inclinaison des écrans suit le défilement (en CSS quand le navigateur sait le faire)
     '.gal'(g) {
-      const piste = $('.piste', g), K = $$('.carte', piste), B = $$('[data-sens]', g); let att = false;
-      const maj = () => { att = false; B[0].disabled = piste.scrollLeft < 4; B[1].disabled = piste.scrollLeft > piste.scrollWidth - piste.clientWidth - 4; };
+      const piste = $('.piste', g), K = $$('.vue', piste), B = $$('[data-sens]', g); let att = false;
+      const incliner = calme || CSS.supports('animation-timeline', 'view()') ? () => {} : () => { const m = piste.scrollLeft + piste.clientWidth / 2; for (const k of K) { const d = borne((k.offsetLeft - piste.offsetLeft + k.offsetWidth / 2 - m) / ((piste.clientWidth + k.offsetWidth) / 2), -1, 1); k.firstElementChild.style.transform = `perspective(1500px) translateX(${-d * 34}%) rotateY(${-d * 52}deg) scale(${1 - Math.abs(d) * .2})`; } };
+      const maj = () => { att = false; incliner(); B[0].disabled = piste.scrollLeft < 4; B[1].disabled = piste.scrollLeft > piste.scrollWidth - piste.clientWidth - 4; };
       piste.addEventListener('scroll', () => { if (!att) { att = true; requestAnimationFrame(maj); } }, { passive: true });
-      for (const b of B) b.addEventListener('click', () => piste.scrollBy({ left: b.dataset.sens * (K[1].offsetLeft - K[0].offsetLeft), behavior: calme ? 'instant' : 'smooth' })); maj();
+      for (const b of B) b.addEventListener('click', () => piste.scrollBy({ left: b.dataset.sens * (K[1].offsetLeft - K[0].offsetLeft), behavior: calme ? 'instant' : 'smooth' }));
+      piste.scrollLeft = K[1].offsetLeft - K[0].offsetLeft; maj(); // on arrive sur le deuxième : un voisin de chaque côté
     },
     '.aa'(a) { const i = $('input', a), maj = () => a.style.setProperty('--x', i.value + '%'); i.addEventListener('input', maj); maj(); },
     // un site dans une fenêtre que l'on peut rétrécir

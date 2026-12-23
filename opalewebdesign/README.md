@@ -37,15 +37,25 @@ Avec un domaine, remplissez `DOMAINE` en haut de ce fichier : adresses canonique
 | `site/js/site.js` | menu, changement de page, galerie, essai des exemples, formulaire |
 | `site/js/film.js` | films en boucle, sans bouton de lecture |
 | `site/demos/` | les six sites de démonstration, un fichier chacun |
-| `source/3d/` | scènes 3D (Blender en Python, paquet `bpy`) : pierre, taille de la pierre, images des exemples |
+| `source/3d/` | scènes 3D (Blender en Python, paquet `bpy`) : pierre, taille de la pierre, images des exemples, scènes des prestations (`scenes.py`) |
 | `source/bleus.py`, `source/violet.py` | tables de couleurs (`.cube`) : captures et rendus en bleu, pierre en violet et bleu |
-| `source/film/` | captures des exemples, montage du film de fond, encodage, images des prestations |
+| `source/film/` | captures des exemples, montage du film de fond, mur de la page Exemples, écrans animés des scènes 3D, encodage |
 
 ## Les films
 
 Tous sont en H.264 à 60 images par seconde, encodés par `source/film/encoder.sh`. `site/js/film.js` les lance de trois façons, dans l'ordre : vidéo normale, décodage dans la page si le téléphone refuse la lecture automatique (mode économie d'énergie, navigateur intégré à une application), puis fichier affiché comme une image. Une vidéo n'est jamais montrée avant d'avoir démarré, donc jamais avec un bouton de lecture. Sans tout cela, l'image fixe reste en place.
 
 N'utilisez pas d'images animées WebP ou GIF à la place : Safari les lit par à-coups sur iPhone.
+
+### Les scènes des prestations
+
+Chaque prestation a une scène 3D fixe dont seuls les écrans bougent, en deux cadrages (ordinateur et téléphone). Pour en refaire une :
+
+1. `source/film/capture.cjs` et `source/film/textures.cjs` filment ce qui s'affiche sur les écrans ;
+2. `OPALE_TRAVAIL=<dossier> python source/3d/scenes.py <rendus> 36 1 refonte-l refonte-p` rend la scène, le contour des écrans et leurs coordonnées ;
+3. `python source/film/scenes.py <rendus> <dossier> site/media refonte-l refonte-p` pose les images sur les écrans et encode les films `s-….mp4`.
+
+Sur l'accueil, `film.js` arrête le film d'un panneau dès que le suivant le recouvre : un seul film tourne à la fois.
 
 ## À savoir
 
