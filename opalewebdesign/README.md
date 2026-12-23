@@ -48,4 +48,5 @@ Avec un domaine, remplissez `DOMAINE` en haut de ce fichier : adresses canonique
 - Pour voir le site sur votre ordinateur : `cd site && php -S localhost:8000` (ou `python3 -m http.server 8000`). En ouvrant les fichiers directement, tout marche sauf les transitions entre pages.
 - Les démos restaurant, menuiserie, photographe et bien-être gardent leurs propres couleurs une fois ouvertes : ce sont des exemples de sites de clients. Leurs aperçus sur le site de l'agence sont en bleu.
 - Le défilement est celui du navigateur, et une vidéo ne joue que lorsqu'elle est à l'écran.
+- Sur téléphone et tablette, aucune vidéo d'ambiance : `media/*-anime.webp` sont des images animées, comme des gifs. Un iPhone peut bloquer une vidéo et lui coller un bouton de lecture, jamais une image. La seule vraie vidéo y est « Voir le film ». Si une vidéo change, refaire son image avec `ffmpeg -i x.mp4 -vf fps=12,scale=640:-2 -c:v libwebp_anim -q:v 38 -loop 0 x-anime.webp`.
 - Polices sous licence SIL OFL.

@@ -3,6 +3,8 @@
 (() => {
   const D = document, R = D.documentElement, $ = (s, p = D) => p.querySelector(s), $$ = (s, p = D) => [...p.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, petit = matchMedia('(max-width: 820px)');
+  // téléphones et tablettes : aucune vidéo d'ambiance, seulement des images animées (comme des gifs), que rien ne peut bloquer ni couvrir d'un bouton de lecture
+  const gif = petit.matches || matchMedia('(hover: none) and (pointer: coarse)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lisse = t => t * t * (3 - 2 * t);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
   const cfg = window.OPALE || {}, C = { bleu: '#074bd5', lagon: '#20accf', ciel: '#9bdcff', azur: '#4da3ff', brume: '#cfe0ff', glace: '#d5f3fa', nuit: '#061536' };
@@ -85,14 +87,28 @@
   let fermer; const TEINTES = ['ciel', 'azur', 'lagon', 'brume', 'glace', 'bleu'];
   const mots = h => { if (h.classList.contains('mots')) return; const fond = h.closest('.bleu,.lagon,.ciel,.azur,.brume,.glace,.nuit')?.classList || []; const t = TEINTES.filter(c => ![...fond].includes(c) && !(c === 'bleu' && [...fond].includes('nuit'))); h.setAttribute('aria-label', h.textContent); h.innerHTML = h.textContent.trim().split(/\s+/).map((m, i) => `<span class="mot" aria-hidden="true" style="--i:${i};--mc:var(--${t[i * 2 % t.length]})"><span>${esc(m)}</span></span>`).join(' '); h.classList.add('mots'); };
   const chercherVideo = v => { if (v.dataset.ok) return; v.dataset.ok = 1; const s = v.dataset.v; v.innerHTML = `<source src="media/${s}.mp4" type="video/mp4"><source src="media/${s}.webm" type="video/webm">`; v.load(); };
+  const enImages = m => { if (gif) $$('video[data-v]', m).forEach(v => { const i = new Image(); i.alt = ''; i.dataset.v = v.dataset.v; i.style.cssText = v.style.cssText; i.src = `media/${v.dataset.v}.webp`; if ('pierre' in v.dataset) i.dataset.pierre = ''; v.replaceWith(i); }); };
+  const jouer = e => { if (calm) return; if (e.tagName === 'VIDEO') { chercherVideo(e); e.play().catch(() => {}); return; } if (e.dataset.joue) return; e.dataset.joue = 1; const n = new Image(); n.onload = () => { if (e.dataset.joue) e.src = n.src; }; n.src = `media/${e.dataset.v}-anime.webp`; };
+  const arreter = e => { if (e.tagName === 'VIDEO') { if (!e.paused) e.pause(); } else if (e.dataset.joue) { delete e.dataset.joue; e.src = `media/${e.dataset.v}.webp`; } };
+
+  // la pierre sur téléphone : une image animée par étape, qui se joue une fois puis passe à la suivante
+  const pierreEnImages = (sig, s, L) => { const DUREES = [1583, 2042, 3000, 2958], B = []; let im = $('[data-pierre]', s), k = 0, vu = false, tour = 0, h;
+    // relire une image animée depuis son début demande une adresse neuve : on garde le fichier et on lui en crée une à chaque passage
+    const fichier = i => B[i] ||= fetch(`media/pierre-${i}-anime.webp`).then(r => { if (!r.ok) throw 0; return r.blob(); }).catch(() => null);
+    const etape = async i => { const moi = ++tour; k = i; clearTimeout(h); L.forEach((l, j) => { l.classList.toggle('on', j === i); $('button', l).toggleAttribute('aria-current', j === i); }); if (calm) return;
+      const b = await fichier(i), n = new Image(), u = b && URL.createObjectURL(b), net = `media/pierre-${i}-anime.webp`; if (moi !== tour) { if (u) URL.revokeObjectURL(u); return; }
+      n.alt = ''; n.dataset.pierre = i; await new Promise(r => { n.onload = r; n.onerror = () => { if (n.src.startsWith('blob:')) n.src = net; else r(); }; n.src = u || net; }); if (u) setTimeout(() => URL.revokeObjectURL(u), 9000);
+      if (moi !== tour || !n.naturalWidth) return; im.replaceWith(n); im = n; fichier((i + 1) % 4); if (vu) h = setTimeout(() => etape((i + 1) % 4), DUREES[i]); };
+    L.forEach((l, i) => $('button', l).addEventListener('click', () => etape(i)));
+    const io = new IntersectionObserver(e => { const a = e.at(-1).isIntersecting; if (a === vu) return; vu = a; if (vu) etape(k); else { tour++; clearTimeout(h); } }, { threshold: .15 }); io.observe(s); L[0].classList.add('on'); sig.addEventListener('abort', () => { tour++; clearTimeout(h); io.disconnect(); }); };
 
   const Commun = (m, sig) => {
-    $$('h1,h2', m).forEach(mots);
+    enImages(m); $$('h1,h2', m).forEach(mots);
     const vu = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); vu.unobserve(e.target); } }), { threshold: .25, rootMargin: '999999px 0px -6% 0px' }); $$('.mots', m).forEach(h => vu.observe(h));
-    // les vidéos ne se chargent et ne jouent que lorsqu'elles sont visibles
-    const vid = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: i }) => { if (i && !calm) { chercherVideo(v); v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 }); $$('video[data-v]', m).forEach(v => { if (!v.closest('.piste') && !v.closest(petit.matches ? '.carte .ord' : '.carte .tel')) vid.observe(v); });
+    // les animations ne se chargent et ne jouent que lorsqu'elles sont visibles
+    const vid = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: i }) => i ? jouer(v) : arreter(v)), { threshold: .3 }); $$('[data-v]', m).forEach(v => { if (!v.closest('.piste') && !(gif && 'pierre' in v.dataset) && !v.closest(petit.matches ? '.carte .ord' : '.carte .tel')) vid.observe(v); });
     sig.addEventListener('abort', () => { vu.disconnect(); vid.disconnect(); });
-    $$('[data-film]', m).forEach(b => b.addEventListener('click', () => { const v = $('video', cine), fd = $('[data-fond]', m); chercherVideo(v); cine.showModal(); if (fd) { const dit = d => fd.dispatchEvent(new CustomEvent('fond', { detail: d })); dit(false); cine.addEventListener('close', () => dit(true), { once: true }); } v.currentTime = 0; v.play().catch(() => {}); }));
+    $$('[data-film]', m).forEach(b => b.addEventListener('click', () => { const v = $('video', cine), fd = $('.hero .fond', m); chercherVideo(v); cine.showModal(); if (fd) { const dit = d => fd.dispatchEvent(new CustomEvent('fond', { detail: d })); dit(false); cine.addEventListener('close', () => dit(true), { once: true }); } v.currentTime = 0; v.play().catch(() => {}); }));
     $$('.aa', m).forEach(a => { const i = $('input', a), s = () => a.style.setProperty('--x', i.value + '%'); let touche = calm; i.addEventListener('input', s); for (const ev of ['pointerdown', 'keydown']) i.addEventListener(ev, () => { touche = true; }); s();
       // premier passage : la poignée balaie l'image une fois, pour montrer qu'elle bouge
       const io = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; io.disconnect(); let t0; const K = [[0, 50], [.32, 92], [.74, 9], [1, 40]], p = t => { t0 ??= t; const u = clamp((t - t0) / 3000), k = Math.max(1, K.findIndex(x => x[0] >= u)), [a0, v0] = K[k - 1], [a1, v1] = K[k]; if (touche || sig.aborted) return; i.value = v0 + (v1 - v0) * lisse((u - a0) / (a1 - a0)); s(); if (u < 1) requestAnimationFrame(p); }; if (!touche) requestAnimationFrame(p); }, { threshold: .5 }); io.observe(a); sig.addEventListener('abort', () => io.disconnect()); });
@@ -116,24 +132,20 @@
     '.page'(s) { Lumiere.call(this, s); },
     // phrase qui s'allume mot à mot
     '.phrase p'(p) { let n = 0; const w = D.createTreeWalker(p, 4), T = []; while (w.nextNode()) if (!w.currentNode.parentElement.closest('a')) T.push(w.currentNode); T.forEach(t => { const f = D.createElement('span'); f.innerHTML = t.data.split(/(\s+)/).map(s => s.trim() ? `<span class="p" style="--i:${n++}">${esc(s)}</span>` : s).join(''); t.replaceWith(...f.childNodes); }); const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { p.classList.add('vu'); io.disconnect(); } }, { threshold: .35 }); io.observe(p); this.addEventListener('abort', () => io.disconnect()); },
-    // film en fond de l'accueil : on peut l'arrêter, et il le reste
-    '.hero .fond'(f) { const v = $('video', f), b = $('.hero .pause'); let vu = true, im = null; // im : image animée de secours
-      const arret = () => 'arret' in v.dataset, maj = () => { b.classList.toggle('arret', arret()); b.setAttribute('aria-label', arret() ? 'Lancer le film' : 'Mettre le film en pause'); };
-      const secours = o => { if (o && !im) { im = new Image(); im.alt = ''; im.src = 'media/fond-anime.webp'; f.append(im); } else if (!o && im) { im.remove(); im = null; } };
-      // le film part tout seul ; si le téléphone refuse les vidéos (économie d'énergie), l'image animée prend le relais jusqu'au premier toucher
-      const lancer = () => { if (!vu || arret() || D.hidden || $('dialog[open]')) return; v.muted = true; v.play().then(() => secours(false), e => { if (e.name !== 'AbortError' && vu && !arret()) secours(true); }); };
-      const stop = () => { v.pause(); secours(false); };
-      const o = { signal: this, passive: true }; ['touchend', 'click', 'keydown'].forEach(e => D.addEventListener(e, () => { if (v.paused) lancer(); }, o)); D.addEventListener('visibilitychange', lancer, o); addEventListener('pageshow', lancer, o);
-      v.addEventListener('fond', e => e.detail ? lancer() : stop()); b.addEventListener('click', e => { e.stopPropagation(); if (arret()) { delete v.dataset.arret; lancer(); } else { v.dataset.arret = ''; stop(); } maj(); });
-      const io = new IntersectionObserver(e => { vu = e.at(-1).isIntersecting; vu ? lancer() : stop(); }, { threshold: .15 }); io.observe(f); this.addEventListener('abort', () => { io.disconnect(); stop(); }); maj(); lancer(); },
+    // film en fond de l'accueil : une image animée écrite dans la page. Sur ordinateur, la vidéo, plus nette, se pose dessus une fois lancée ; si elle est refusée, l'image animée la remplace
+    '.hero .fond'(f) { if (gif) return; const v = D.createElement('video'); let vu = true, cache = false; v.muted = v.loop = v.playsInline = true; v.setAttribute('aria-hidden', 'true');
+      v.innerHTML = '<source src="media/fond.mp4" type="video/mp4"><source src="media/fond.webm" type="video/webm">'; v.addEventListener('playing', () => v.classList.add('joue')); f.append(v);
+      const maj = () => { if (vu && !cache && !D.hidden) v.play().catch(e => { if (e.name === 'NotAllowedError') { v.remove(); $('img', f).src = 'media/fond-anime.webp'; } }); else v.pause(); };
+      f.addEventListener('fond', e => { cache = !e.detail; maj(); }); D.addEventListener('visibilitychange', maj, { signal: this });
+      const io = new IntersectionObserver(e => { vu = e.at(-1).isIntersecting; maj(); }, { threshold: .15 }); io.observe(f); this.addEventListener('abort', () => { io.disconnect(); v.pause(); }); maj(); },
     // galerie : défilement natif, flèches, et une seule vidéo à la fois
     '.gal'(g) { const piste = $('.piste', g), K = $$('.carte', piste), B = $$('[data-sens]', g), J = $('.jauge i', g); let vu = false, cur = -1, att = false;
-      const joue = () => K.forEach((c, i) => { const v = $(petit.matches ? '.tel video' : '.ord video', c); if (vu && i === cur && !calm) { chercherVideo(v); v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+      const joue = () => K.forEach((c, i) => (vu && i === cur ? jouer : arreter)($(petit.matches ? '.tel [data-v]' : '.ord [data-v]', c)));
       const maj = () => { att = false; const max = piste.scrollWidth - piste.clientWidth, x = piste.scrollLeft, m = x + piste.clientWidth / 2, n = x < 4 ? 0 : x > max - 4 ? K.length - 1 : K.reduce((b, c, i) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - m) < Math.abs(K[b].offsetLeft + K[b].offsetWidth / 2 - m) ? i : b, 0); J.style.transform = `scaleX(${max > 0 ? clamp(x / max, .06, 1) : 1})`; B[0].disabled = x < 4; B[1].disabled = x > max - 4; if (n !== cur) { cur = n; joue(); } };
       piste.addEventListener('scroll', () => { if (!att) { att = true; requestAnimationFrame(maj); } }, { passive: true }); B.forEach(b => b.addEventListener('click', () => piste.scrollBy({ left: b.dataset.sens * (K[1].offsetLeft - K[0].offsetLeft), behavior: calm ? 'instant' : 'smooth' })));
       const io = new IntersectionObserver(e => { vu = e[0].isIntersecting; joue(); }, { threshold: .35 }); io.observe(piste); const ro = new ResizeObserver(maj); ro.observe(piste); this.addEventListener('abort', () => { io.disconnect(); ro.disconnect(); }); },
     // la pierre se taille : une vidéo, et les étapes suivent (ou commandent) la lecture
-    '.pierre'(s) { const v = $('video', s), L = $$('li', s), T = [0, 1.55, 3.6, 6.6]; const maj = () => { const k = T.findLastIndex(t => v.currentTime >= t - .05); L.forEach((l, i) => { l.classList.toggle('on', i === k); $('button', l).toggleAttribute('aria-current', i === k); }); }; v.addEventListener('timeupdate', maj); const pret = () => v.readyState ? 0 : new Promise(r => v.addEventListener('loadedmetadata', r, { once: true }));
+    '.pierre'(s) { const L = $$('li', s); if (gif) { pierreEnImages(this, s, L); return; } const v = $('video', s), T = [0, 1.55, 3.6, 6.6]; const maj = () => { const k = T.findLastIndex(t => v.currentTime >= t - .05); L.forEach((l, i) => { l.classList.toggle('on', i === k); $('button', l).toggleAttribute('aria-current', i === k); }); }; v.addEventListener('timeupdate', maj); const pret = () => v.readyState ? 0 : new Promise(r => v.addEventListener('loadedmetadata', r, { once: true }));
       const rejoindre = async i => { chercherVideo(v); await pret(); // certains hébergeurs ne savent pas envoyer un morceau de vidéo : on la charge alors en entier
         if (!(v.seekable.length && v.seekable.end(v.seekable.length - 1) > T[i])) try { const f = await (await fetch(v.currentSrc)).blob(); v.src = URL.createObjectURL(f); await new Promise(r => v.addEventListener('loadedmetadata', r, { once: true })); } catch { return; }
         v.currentTime = T[i] + .02; maj(); if (!calm) v.play().catch(() => {}); };
