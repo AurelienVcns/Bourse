@@ -9,7 +9,7 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ] },
       { "source": "**/*.@(html|css|js)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] },
-      { "source": "**/*.@(mp4|webm|webp|jpg|svg|woff2)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+      { "source": "**/*.@(mp4|webp|jpg|svg|woff2)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
     ]
   }
 }

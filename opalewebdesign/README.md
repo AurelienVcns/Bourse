@@ -1,6 +1,6 @@
 # Site OpaleWebDesign
 
-`site/` est le site fini : seize pages, six démos, vidéos, images et polices. Rien à installer ni à compiler.
+`site/` est le site fini : quinze pages, six sites de démonstration, films, images et polices. Rien à installer ni à compiler.
 
 ## Mettre en ligne
 
@@ -34,19 +34,23 @@ Avec un domaine, remplissez `DOMAINE` en haut de ce fichier : adresses canonique
 | Fichier | Rôle |
 | --- | --- |
 | `site/css/site.css` | tout le style ; la palette de bleus est au début |
-| `site/js/site.js` | transitions entre pages, galerie, pierre, film, formulaire |
-| `site/js/composer.js` | le composeur de site |
+| `site/js/site.js` | menu, changement de page, galerie, essai des exemples, formulaire |
+| `site/js/film.js` | films en boucle, sans bouton de lecture |
 | `site/demos/` | les six sites de démonstration, un fichier chacun |
-| `source/3d/` | scènes 3D (Blender en Python, paquet `bpy`) : opale, taille de la pierre, images des démos |
-| `source/film/` | montage du film, rendu image par image avec Playwright ; l'option `fond` donne la version sans titres qui tourne en boucle derrière l'accueil |
-| `source/bleus.py` | crée les deux tables de couleurs (`.cube`) qui passent les rendus 3D et les captures en bleu |
+| `source/3d/` | scènes 3D (Blender en Python, paquet `bpy`) : pierre, taille de la pierre, images des exemples |
+| `source/bleus.py`, `source/violet.py` | tables de couleurs (`.cube`) : captures et rendus en bleu, pierre en violet et bleu |
+| `source/film/` | captures des exemples, montage du film de fond, encodage, images des prestations |
+
+## Les films
+
+Tous sont en H.264 à 60 images par seconde, encodés par `source/film/encoder.sh`. `site/js/film.js` les lance de trois façons, dans l'ordre : vidéo normale, décodage dans la page si le téléphone refuse la lecture automatique (mode économie d'énergie, navigateur intégré à une application), puis fichier affiché comme une image. Une vidéo n'est jamais montrée avant d'avoir démarré, donc jamais avec un bouton de lecture. Sans tout cela, l'image fixe reste en place.
+
+N'utilisez pas d'images animées WebP ou GIF à la place : Safari les lit par à-coups sur iPhone.
 
 ## À savoir
 
-- Les démos sont fictives et signalées comme telles. Aucun client, avis ou chiffre n'est inventé.
-- Relisez les prestations, la FAQ et la page Confidentialité : ce sont vos engagements.
-- Pour voir le site sur votre ordinateur : `cd site && php -S localhost:8000` (ou `python3 -m http.server 8000`). En ouvrant les fichiers directement, tout marche sauf les transitions entre pages.
-- Les démos restaurant, menuiserie, photographe et bien-être gardent leurs propres couleurs une fois ouvertes : ce sont des exemples de sites de clients. Leurs aperçus sur le site de l'agence sont en bleu.
-- Le défilement est celui du navigateur, et une vidéo ne joue que lorsqu'elle est à l'écran.
-- Sur téléphone et tablette, aucune vidéo d'ambiance : `media/*-anime.webp` sont des images animées, comme des gifs. Un iPhone peut bloquer une vidéo et lui coller un bouton de lecture, jamais une image. La seule vraie vidéo y est « Voir le film ». Si une vidéo change, refaire son image avec `ffmpeg -i x.mp4 -vf fps=12,scale=640:-2 -c:v libwebp_anim -q:v 38 -loop 0 x-anime.webp`.
+- Les exemples sont fictifs et signalés comme tels. Aucun client, avis ou chiffre n'est inventé.
+- Relisez les prestations, les questions et la page Confidentialité : ce sont vos engagements.
+- Pour voir le site sur votre ordinateur : `cd site && php -S localhost:8000` (ou `python3 -m http.server 8000`).
+- Les exemples restaurant, menuiserie, photographe et massage gardent leurs propres couleurs une fois ouverts. Leurs aperçus sur le site de l'agence sont en bleu.
 - Polices sous licence SIL OFL.
